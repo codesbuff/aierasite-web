@@ -1,0 +1,114 @@
+/* Yosemite Motion Kit · Companion Styles (MIT)
+ * Works alongside assets/motion-kit.js and Anime.js v4.
+ * Non-invasive: only targets elements with [data-motion] attributes.
+ */
+
+[data-motion="split-title"] .ym-char {
+  display: inline-block;
+  transform-origin: 50% 80%;
+  will-change: transform, opacity;
+}
+
+[data-motion="nav-pill"] {
+  position: relative;
+}
+
+[data-motion="nav-pill"] .ym-nav-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 10px;
+  background: currentColor;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, width;
+}
+
+[data-motion="nav-pill"] [data-motion-tab] {
+  position: relative;
+  z-index: 1;
+}
+
+[data-motion="hover-pill"] {
+  position: relative;
+}
+
+[data-motion="hover-pill"] .ym-hover-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: var(--ym-hover-pill-radius, 10px);
+  background: var(--ym-hover-pill-bg, currentColor);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, width, height, opacity;
+}
+
+[data-motion="hover-pill"] > :not(.ym-hover-pill) {
+  position: relative;
+  z-index: 1;
+}
+
+[data-motion="like-burst"] {
+  position: relative;
+  overflow: visible;
+}
+
+.ym-burst-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.ym-burst-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.ym-burst-toast {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+}
+
+[data-motion="draggable"] {
+  touch-action: none;
+  cursor: grab;
+  will-change: transform;
+}
+
+[data-motion="draggable"]:active {
+  cursor: grabbing;
+}
+
+[data-motion="accordion"] [data-motion-body] {
+  overflow: hidden;
+}
+
+[data-motion="accordion"] [data-motion-chevron] {
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion],
+  [data-motion] * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

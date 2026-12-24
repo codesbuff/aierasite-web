@@ -1,0 +1,19 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# Local tooling
+node_modules/
+.npm/
+.idea/
+.vscode/
+*.log
+
+# Local env / secrets
+.env
+.env.*
+*.pem
+*.key

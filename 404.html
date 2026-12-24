@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>页面正在建设中 — AI Era Site</title>
+<meta name="description" content="这个地址暂时没有内容。先回首页，或者查看已经开放的 Butler 插件介绍页。">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#05070b">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234066ff'/%3E%3Cpath d='M20 46L32 17l12 29M24.2 37h15.6' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#05070b;--panel:#0b1019;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.18);
+  --text:#eef2f8;--muted:#8e99ab;--dim:#5d6778;--accent:#4066ff;--accent-2:#7a95ff;
+  --accent-soft:rgba(64,102,255,.13);--accent-line:rgba(64,102,255,.42);
+  --font-sans:"Inter","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M64 0H0V64' fill='none' stroke='%23ffffff' stroke-opacity='.045'/%3E%3C/svg%3E");background-size:64px 64px}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:4px}
+.wrap{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;width:min(100% - 40px,1120px);margin-inline:auto;padding:26px 0 30px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.brand b{font-size:15px;font-weight:700;letter-spacing:-.02em}
+.brand small{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.09em;color:var(--dim);line-height:1.2}
+.loc{height:34px;padding:0 30px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238e99ab' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center;font-size:12.5px;-webkit-appearance:none;appearance:none;cursor:pointer}
+.loc:hover{border-color:var(--line-2)}
+.main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:56px 0 64px;position:relative}
+.ghost{position:absolute;right:-2vw;top:50%;transform:translateY(-50%);font-size:clamp(12rem,34vw,30rem);font-weight:800;letter-spacing:-.07em;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.055);pointer-events:none;user-select:none}
+.k{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.18em;color:var(--accent-2);text-transform:uppercase}
+.k::before{content:"";width:18px;height:1px;background:currentColor}
+h1{margin:16px 0 16px;font-size:clamp(2.3rem,5.6vw,4.6rem);font-weight:800;line-height:1.04;letter-spacing:-.045em;max-width:13ch;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent-2)}
+p{margin:0;max-width:46ch;font-size:16px;line-height:1.7;color:var(--muted);text-wrap:pretty}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 21px;border:1px solid transparent;border-radius:14px;font-size:15px;font-weight:600;transition:transform .18s cubic-bezier(.2,0,0,1),background-color .18s,border-color .18s}
+.btn svg{width:16px;height:16px;transition:transform .2s ease}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 28px -16px rgba(64,102,255,.9)}
+.btn-primary:hover{background:#4d72ff;transform:translateY(-2px)}
+.btn-primary:hover svg{transform:translateX(3px)}
+.btn-ghost{border-color:var(--line-2);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.055);transform:translateY(-2px)}
+.btn:active{transform:scale(.96)}
+.foot{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+@media (max-width:720px){.wrap{width:min(100% - 32px,1120px)}.ghost{font-size:70vw;right:-8vw}.foot{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" id="brand" href="/" aria-label="AI Era Site">
+      <span class="mark" aria-hidden="true">A</span>
+      <span><b>AI Era Site</b><small>aierasite.com</small></span>
+    </a>
+    <select class="loc" id="loc" aria-label="Language">
+      <option value="zh-CN">简体中文</option>
+      <option value="zh-TW">繁體中文</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+      <option value="de">Deutsch</option>
+    </select>
+  </header>
+
+  <main class="main">
+    <span class="ghost" aria-hidden="true">404</span>
+    <span class="k" id="k">404 · UNDER CONSTRUCTION</span>
+    <h1 id="title">这个页面<em>还在建设中</em></h1>
+    <p id="desc">你要找的地址暂时没有内容。先回首页，或者去看看已经开放的 Butler 插件介绍页。</p>
+    <div class="actions">
+      <a class="btn btn-primary" id="home" href="/"><span id="homeTxt">回到首页</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-ghost" id="butler" href="/wordpress/plugins/butler/"><span id="butlerTxt">查看 Butler 插件页</span></a>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span id="fNote">© 2026 AI Era Site · 保留所有权利</span>
+    <span id="fLegal">未经书面许可，禁止复制、修改、分发或商用。</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var I18N = {
+    'zh-CN':{title:'页面正在建设中 — AI Era Site',k:'404 · 页面未找到',h:'这个页面<em>还在建设中</em>',d:'你要找的地址暂时没有内容。先回首页，或者去看看已经开放的 Butler 插件介绍页。',home:'回到首页',butler:'查看 Butler 插件页',note:'© 2026 AI Era Site · 保留所有权利',legal:'未经书面许可，禁止复制、修改、分发或商用。'},
+    'zh-TW':{title:'頁面正在建置中 — AI Era Site',k:'404 · 找不到頁面',h:'這個頁面<em>還在建設中</em>',d:'你要找的網址暫時沒有內容。先回首頁，或者去看看已經開放的 Butler 外掛介紹頁。',home:'回到首頁',butler:'查看 Butler 外掛頁',note:'© 2026 AI Era Site · 保留所有權利',legal:'未經書面許可，禁止複製、修改、分發或商用。'},
+    'ja':{title:'ページは準備中です — AI Era Site',k:'404 · ページが見つかりません',h:'このページは<em>まだ準備中です</em>',d:'お探しの場所にはまだコンテンツがありません。トップへ戻るか、公開中の Butler プラグイン紹介ページをご覧ください。',home:'トップへ戻る',butler:'Butler 紹介ページを見る',note:'© 2026 AI Era Site · All rights reserved',legal:'書面による許可なく、複製・改変・配布・商用利用を禁止します。'},
+    'ko':{title:'페이지 준비 중 — AI Era Site',k:'404 · 페이지를 찾을 수 없음',h:'이 페이지는 <em>아직 준비 중입니다</em>',d:'찾으시는 주소에는 아직 내용이 없습니다. 홈으로 돌아가거나 공개된 Butler 플러그인 소개 페이지를 둘러보세요.',home:'홈으로',butler:'Butler 플러그인 보기',note:'© 2026 AI Era Site · 모든 권리 보유',legal:'서면 허가 없이 복제, 수정, 배포, 상업적 이용을 금지합니다.'},
+    'en':{title:'Page under construction — AI Era Site',k:'404 · Page not found',h:'This page is <em>still being built</em>',d:'There is nothing at this address yet. Head back home, or preview the Butler plugin page that is already live.',home:'Back home',butler:'View Butler plugin',note:'© 2026 AI Era Site · All rights reserved',legal:'No copying, modifying, distributing or commercial use without written permission.'},
+    'fr':{title:'Page en construction — AI Era Site',k:'404 · Page introuvable',h:'Cette page est <em>encore en chantier</em>',d:'Cette adresse n’a pas encore de contenu. Revenez à l’accueil ou découvrez la page du plugin Butler, déjà en ligne.',home:'Retour à l’accueil',butler:'Voir le plugin Butler',note:'© 2026 AI Era Site · Tous droits réservés',legal:'Interdit de copier, modifier, distribuer ou utiliser à des fins commerciales sans autorisation écrite.'},
+    'de':{title:'Seite im Aufbau — AI Era Site',k:'404 · Seite nicht gefunden',h:'Diese Seite ist <em>noch im Aufbau</em>',d:'Unter dieser Adresse gibt es noch keine Inhalte. Zurück zur Startseite oder die bereits verfügbare Butler-Plugin-Seite ansehen.',home:'Zur Startseite',butler:'Butler-Plugin ansehen',note:'© 2026 AI Era Site · Alle Rechte vorbehalten',legal:'Ohne schriftliche Genehmigung ist Kopieren, Ändern, Verbreiten oder kommerzielle Nutzung untersagt.'}
+  };
+
+  function base() {
+    if (location.protocol === 'file:') return './';
+    var host = location.hostname || '';
+    if (host.slice(-10) === '.github.io') {
+      var first = location.pathname.split('/').filter(Boolean)[0];
+      return first ? '/' + first + '/' : '/';
+    }
+    return '/';
+  }
+  var b = base();
+
+  function apply(code) {
+    var p = I18N[code] || I18N['zh-CN'];
+    document.documentElement.lang = code;
+    document.title = p.title;
+    document.getElementById('k').textContent = p.k;
+    document.getElementById('title').innerHTML = p.h;
+    document.getElementById('desc').textContent = p.d;
+    document.getElementById('homeTxt').textContent = p.home;
+    document.getElementById('butlerTxt').textContent = p.butler;
+    document.getElementById('fNote').textContent = p.note;
+    document.getElementById('fLegal').textContent = p.legal;
+    document.getElementById('brand').href = b;
+    document.getElementById('home').href = b;
+    document.getElementById('butler').href = b + 'wordpress/plugins/butler/';
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', p.d);
+    try { localStorage.setItem('aierasite-lang', code); } catch (e) {}
+  }
+
+  var init = 'zh-CN';
+  try {
+    var saved = localStorage.getItem('aierasite-lang');
+    if (saved && I18N[saved]) init = saved;
+  } catch (e) {}
+  var sel = document.getElementById('loc');
+  sel.value = init;
+  sel.addEventListener('change', function () { apply(sel.value); });
+  apply(init);
+})();
+</script>
+</body>
+</html>
