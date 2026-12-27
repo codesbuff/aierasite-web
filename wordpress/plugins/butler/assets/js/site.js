@@ -19,12 +19,22 @@
   var currentLang = 'zh-CN';
   var langHooks = [];
   var richRecords = [], textRecords = [], attrRecords = [];
+  var OG_LOCALES = { 'zh-CN': 'zh_CN', 'zh-TW': 'zh_TW', ja: 'ja_JP', ko: 'ko_KR', en: 'en_US', fr: 'fr_FR', de: 'de_DE' };
   var metaEls = {
     desc: document.querySelector('meta[name="description"]'),
     kw: document.querySelector('meta[name="keywords"]'),
     ogt: document.querySelector('meta[property="og:title"]'),
-    ogd: document.querySelector('meta[property="og:description"]')
+    ogd: document.querySelector('meta[property="og:description"]'),
+    ogl: document.querySelector('meta[property="og:locale"]'),
+    ogia: document.querySelector('meta[property="og:image:alt"]'),
+    twt: document.querySelector('meta[name="twitter:title"]'),
+    twd: document.querySelector('meta[name="twitter:description"]'),
+    twia: document.querySelector('meta[name="twitter:image:alt"]')
   };
+  var canonEl = document.querySelector('link[rel="canonical"]');
+  if (canonEl && /^https?:$/.test(location.protocol)) {
+    canonEl.setAttribute('href', location.origin + location.pathname.replace(/index\.html$/, ''));
+  }
   function langPack(code) {
     return (I18N && code !== 'zh-CN' && I18N.locales && I18N.locales[code]) || null;
   }
@@ -87,6 +97,11 @@
       if (metaEls.kw) metaEls.kw.setAttribute('content', meta.kw);
       if (metaEls.ogt) metaEls.ogt.setAttribute('content', meta.ogt);
       if (metaEls.ogd) metaEls.ogd.setAttribute('content', meta.ogd);
+      if (metaEls.ogl) metaEls.ogl.setAttribute('content', OG_LOCALES[code] || 'zh_CN');
+      if (metaEls.ogia) metaEls.ogia.setAttribute('content', meta.ogt || meta.title);
+      if (metaEls.twt) metaEls.twt.setAttribute('content', meta.ogt || meta.title);
+      if (metaEls.twd) metaEls.twd.setAttribute('content', meta.ogd || meta.desc);
+      if (metaEls.twia) metaEls.twia.setAttribute('content', meta.ogt || meta.title);
     }
     richRecords.forEach(function (r) {
       var html = pack && pack.rich && pack.rich[r.key] != null ? pack.rich[r.key] : r.html;
@@ -305,7 +320,7 @@
         if (a) { a.classList.add('on'); a.setAttribute('aria-current', 'location'); }
       });
     }, { rootMargin: '-38% 0px -55% 0px' });
-    ['top', 'models', 'help', 'inside', 'showcase', 'install'].forEach(function (id) {
+    ['top', 'models', 'help', 'inside', 'subplugins', 'showcase', 'install'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) no.observe(el);
     });
@@ -681,6 +696,408 @@
     toastHover = false;
     armToast();
   });
+
+  /* ---------- Sub-plugins: load ../plugins.json + each plugin.json ---------- */
+  var spGrid = document.getElementById('spGrid');
+  var spState = 'loading';
+  var spItems = [];
+  function pluginsBaseUrl() {
+    var loc = window.location;
+    var path = loc.pathname || '/';
+    if (!/\/$/.test(path) && !/\.[^/]*$/.test(path)) path += '/';
+    try { return new URL('../', loc.origin + path).href; }
+    catch (e) { return new URL('../', loc.href).href; }
+  }
+  var spBase = pluginsBaseUrl();
+  function spUrl(rel) {
+    return new URL(String(rel).replace(/^\/+/, ''), spBase).href;
+  }
+  function pluginAssetUrl(value, folder) {
+    if (!value || typeof value !== 'string') return '';
+    var v = value.trim();
+    if (!v || /^(javascript|data|vbscript):/i.test(v)) return '';
+    if (/^https?:\/\//i.test(v) || v.indexOf('//') === 0) return v;
+    var marker = '/wordpress/plugins/';
+    var at = spBase.indexOf(marker);
+    var sitePrefix = at >= 0 ? spBase.slice(0, at) : window.location.origin;
+    if (v.indexOf(marker) === 0) return sitePrefix + v;
+    if (v.charAt(0) === '/') return sitePrefix + v;
+    return spUrl(folder + '/' + v.replace(/^\.\//, '').replace(/^\/+/, ''));
+  }
+  function requiresButler(meta) {
+    if (!meta || meta.id === 'aierasite') return false;
+    var req = meta.requires;
+    if (!req) return false;
+    if (typeof req === 'string') return req === 'aierasite';
+    if (Array.isArray(req)) {
+      return req.some(function (x) { return x === 'aierasite' || (x && x.id === 'aierasite'); });
+    }
+    return req.id === 'aierasite';
+  }
+  function spStateNode(text, cls) {
+    var p = document.createElement('p');
+    p.className = 'sp-state' + (cls ? ' ' + cls : '');
+    p.textContent = text;
+    return p;
+  }
+  function i18nMapText(text) {
+    var pack = langPack(currentLang);
+    return pack && pack.map && Object.prototype.hasOwnProperty.call(pack.map, text) ? pack.map[text] : text;
+  }
+  function pluginField(meta, field, fallback) {
+    var pack = langPack(currentLang);
+    var locs = meta && (meta.locales || meta.i18n);
+    var loc = locs && pack && locs[currentLang];
+    if (loc && typeof loc[field] === 'string' && loc[field].trim()) return loc[field];
+    var base = fallback != null ? String(fallback) : (meta && meta[field] != null ? String(meta[field]) : '');
+    return i18nMapText(base);
+  }
+  function buildSpCard(meta, folder, index) {
+    var baseName = String(meta.name || meta.short_name || folder);
+    var name = pluginField(meta, 'name', baseName);
+    var baseDesc = String(meta.description || meta.tagline || '');
+    var descText = pluginField(meta, 'description', baseDesc);
+    var href = pluginAssetUrl(meta.link, folder) || spUrl(folder + '/');
+    var coverUrl = pluginAssetUrl(meta.cover, folder);
+    var viewLabel = uiText('spView', null, '查看插件');
+    var badgeLabel = uiText('spBadge', null, '独立子插件');
+
+    var card = document.createElement('a');
+    card.className = 'sp-card';
+    card.href = href;
+    card.setAttribute('aria-label', viewLabel + ': ' + name);
+    card.style.setProperty('--sp-i', String(index));
+    if (/^https?:\/\//i.test(href) && href.indexOf(window.location.origin) !== 0) {
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+    }
+
+    var cover = document.createElement('div');
+    cover.className = 'sp-cover';
+    if (coverUrl) {
+      var img = document.createElement('img');
+      img.src = coverUrl;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('error', function () {
+        cover.classList.add('is-fallback');
+        if (img.parentNode) img.parentNode.removeChild(img);
+      });
+      cover.appendChild(img);
+    } else {
+      cover.classList.add('is-fallback');
+    }
+    var mark = document.createElement('span');
+    mark.className = 'sp-mark';
+    mark.setAttribute('aria-hidden', 'true');
+    mark.textContent = (String(meta.short_name || name).trim().charAt(0) || 'P').toUpperCase();
+    cover.appendChild(mark);
+    var badge = document.createElement('span');
+    badge.className = 'sp-badge';
+    badge.textContent = badgeLabel;
+
+    var body = document.createElement('div');
+    body.className = 'sp-body';
+    var title = document.createElement('h3');
+    title.className = 'sp-name';
+    title.textContent = name;
+    body.appendChild(title);
+    if (descText) {
+      var desc = document.createElement('p');
+      desc.className = 'sp-desc';
+      desc.textContent = descText;
+      body.appendChild(desc);
+    }
+    var foot = document.createElement('div');
+    foot.className = 'sp-foot';
+    var go = document.createElement('span');
+    go.className = 'sp-go';
+    var goText = document.createElement('span');
+    goText.textContent = viewLabel;
+    var arrow = document.createElement('span');
+    arrow.className = 'sp-arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '→';
+    go.appendChild(goText);
+    go.appendChild(arrow);
+    foot.appendChild(badge);
+    foot.appendChild(go);
+    body.appendChild(foot);
+
+    card.appendChild(cover);
+    card.appendChild(body);
+    return card;
+  }
+  function renderSubplugins() {
+    if (!spGrid) return;
+    spGrid.setAttribute('aria-busy', spState === 'loading' ? 'true' : 'false');
+    if (spState === 'loading') {
+      spGrid.replaceChildren(spStateNode(uiText('spLoading', null, '正在读取子插件…'), 'is-loading'));
+      return;
+    }
+    if (spState === 'error') {
+      spGrid.replaceChildren(spStateNode(uiText('spError', null, '子插件列表暂时没加载出来。'), 'is-error'));
+      return;
+    }
+    if (!spItems.length) {
+      spGrid.replaceChildren(spStateNode(uiText('spEmpty', null, '还没有依赖 Butler 的子插件。')));
+      return;
+    }
+    var frag = document.createDocumentFragment();
+    spItems.forEach(function (item, i) { frag.appendChild(buildSpCard(item.meta, item.folder, i)); });
+    spGrid.replaceChildren(frag);
+  }
+  function spFetchJson(url) {
+    var bust = (url.indexOf('?') >= 0 ? '&' : '?') + '_=' + Date.now();
+    return fetch(url + bust, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  function loadSubplugins(attempt) {
+    if (!spGrid) return;
+    if (typeof window.fetch !== 'function') { spState = 'error'; renderSubplugins(); return; }
+    attempt = attempt || 0;
+    renderSubplugins();
+    spFetchJson(spUrl('plugins.json'))
+      .then(function (manifest) {
+        var dirs = Array.isArray(manifest) ? manifest : (manifest && Array.isArray(manifest.plugins) ? manifest.plugins : []);
+        dirs = dirs.filter(function (d, i, arr) {
+          return typeof d === 'string' && /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(d) && arr.indexOf(d) === i;
+        });
+        return Promise.all(dirs.map(function (folder) {
+          return spFetchJson(spUrl(folder + '/plugin.json'))
+            .then(function (meta) {
+              if (!meta || typeof meta !== 'object' || !requiresButler(meta)) return null;
+              return { folder: folder, meta: meta };
+            })
+            .catch(function () { return null; });
+        }));
+      })
+      .then(function (items) {
+        spItems = items.filter(Boolean);
+        spState = 'ready';
+        renderSubplugins();
+      })
+      .catch(function (err) {
+        if (attempt < 1) {
+          window.setTimeout(function () { loadSubplugins(attempt + 1); }, 700);
+          return;
+        }
+        spState = 'error';
+        spItems = [];
+        renderSubplugins();
+        if (window.console && console.warn) console.warn('Sub-plugin list failed to load:', err && err.message ? err.message : err);
+      });
+  }
+  if (spGrid) {
+    langHooks.push(renderSubplugins);
+    loadSubplugins();
+  }
+
+  /* ---------- Capability cards carousel ---------- */
+  var spCaps = document.getElementById('spCaps');
+  var spCapsPrev = document.getElementById('spCapsPrev');
+  var spCapsNext = document.getElementById('spCapsNext');
+  var spCapsCount = document.getElementById('spCapsCount');
+  var spCapsBar = document.getElementById('spCapsBar');
+  var spCapsPage = 0;
+  var spCapsPages = 1;
+  var spCapsHoldUntil = 0;
+  var spCapsSettleTimer = 0;
+  var spCapsScrollTick = 0;
+  var spCapsLastW = 0;
+  function spCapsMetrics() {
+    if (!spCaps) return null;
+    var cards = spCaps.children;
+    if (!cards || !cards.length) return null;
+    var cs = window.getComputedStyle(spCaps);
+    var gap = parseFloat(cs.columnGap || cs.gap) || 0;
+    var cardW = cards[0].getBoundingClientRect().width;
+    var step = cardW + gap;
+    if (step <= 0) return null;
+    var trackW = spCaps.clientWidth;
+    var perView = Math.max(1, Math.floor((trackW + gap + 1) / step));
+    var max = Math.max(0, spCaps.scrollWidth - trackW);
+    var pages = Math.max(1, Math.ceil(cards.length / perView));
+    return { gap: gap, cardW: cardW, step: step, perView: perView, max: max, pages: pages };
+  }
+  function spCapsTarget(page, m) {
+    var left = page * m.perView * m.step;
+    return Math.max(0, Math.min(left, m.max));
+  }
+  function spCapsPageFromScroll(m) {
+    if (m.max <= 1) return 0;
+    if (spCaps.scrollLeft >= m.max - 2) return m.pages - 1;
+    var raw = Math.round(spCaps.scrollLeft / (m.perView * m.step));
+    return Math.max(0, Math.min(raw, m.pages - 1));
+  }
+  function setSpCapsUI(page, m) {
+    if (!m) m = spCapsMetrics();
+    if (!m) return;
+    spCapsPages = m.pages;
+    spCapsPage = Math.max(0, Math.min(page, m.pages - 1));
+    if (spCapsCount) spCapsCount.textContent = (spCapsPage + 1) + ' / ' + m.pages;
+    if (spCapsPrev) spCapsPrev.disabled = spCapsPage <= 0;
+    if (spCapsNext) spCapsNext.disabled = spCapsPage >= m.pages - 1;
+    if (spCapsBar) spCapsBar.style.transform = 'scaleX(' + ((spCapsPage + 1) / m.pages).toFixed(4) + ')';
+  }
+  function markSpCapsSnaps(m) {
+    var cards = spCaps.children;
+    for (var i = 0; i < cards.length; i++) {
+      if (i % m.perView === 0) cards[i].classList.add('is-page-start');
+      else cards[i].classList.remove('is-page-start');
+    }
+  }
+  function syncSpCapsFromScroll() {
+    if (!spCaps || Date.now() < spCapsHoldUntil) return;
+    var m = spCapsMetrics();
+    if (!m) return;
+    var page = spCapsPageFromScroll(m);
+    if (page !== spCapsPage) setSpCapsUI(page, m);
+  }
+  function scrollSpCapsToPage(page) {
+    var m = spCapsMetrics();
+    if (!m) return;
+    page = Math.max(0, Math.min(page, m.pages - 1));
+    spCapsPage = page;
+    setSpCapsUI(page, m);
+    var smooth = !reduceMQ.matches;
+    spCapsHoldUntil = smooth ? Date.now() + 520 : 0;
+    window.clearTimeout(spCapsSettleTimer);
+    var left = spCapsTarget(page, m);
+    if (typeof spCaps.scrollTo === 'function') {
+      spCaps.scrollTo({ left: left, behavior: smooth ? 'smooth' : 'auto' });
+    } else {
+      spCaps.scrollLeft = left;
+    }
+    if (smooth) {
+      spCapsSettleTimer = window.setTimeout(function () {
+        spCapsHoldUntil = 0;
+        syncSpCapsFromScroll();
+      }, 560);
+    }
+  }
+  function layoutSpCaps(force) {
+    if (!spCaps) return;
+    var m = spCapsMetrics();
+    if (!m) return;
+    var w = spCaps.clientWidth;
+    if (!force && Math.abs(w - spCapsLastW) < 1) {
+      setSpCapsUI(spCapsPage, m);
+      return;
+    }
+    spCapsLastW = w;
+    markSpCapsSnaps(m);
+    spCapsHoldUntil = 0;
+    window.clearTimeout(spCapsSettleTimer);
+    spCapsPage = Math.max(0, Math.min(spCapsPage, m.pages - 1));
+    setSpCapsUI(spCapsPage, m);
+    var left = spCapsTarget(spCapsPage, m);
+    if (Math.abs(spCaps.scrollLeft - left) > 1) {
+      if (typeof spCaps.scrollTo === 'function') spCaps.scrollTo({ left: left, behavior: 'auto' });
+      else spCaps.scrollLeft = left;
+    }
+  }
+  if (spCaps) {
+    var spCapsResizeTimer = 0;
+    var onSpCapsResize = function () {
+      window.clearTimeout(spCapsResizeTimer);
+      spCapsResizeTimer = window.setTimeout(function () { layoutSpCaps(false); }, 80);
+    };
+    spCaps.addEventListener('scroll', function () {
+      if (spCapsScrollTick) return;
+      spCapsScrollTick = window.requestAnimationFrame(function () {
+        spCapsScrollTick = 0;
+        syncSpCapsFromScroll();
+      });
+    }, { passive: true });
+    if (typeof window.ResizeObserver === 'function') {
+      new ResizeObserver(onSpCapsResize).observe(spCaps);
+    }
+    window.addEventListener('resize', onSpCapsResize);
+    if (spCapsPrev) spCapsPrev.addEventListener('click', function () { scrollSpCapsToPage(spCapsPage - 1); });
+    if (spCapsNext) spCapsNext.addEventListener('click', function () { scrollSpCapsToPage(spCapsPage + 1); });
+    spCaps.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k === 'ArrowRight') { e.preventDefault(); scrollSpCapsToPage(spCapsPage + 1); }
+      else if (k === 'ArrowLeft') { e.preventDefault(); scrollSpCapsToPage(spCapsPage - 1); }
+      else if (k === 'Home') { e.preventDefault(); scrollSpCapsToPage(0); }
+      else if (k === 'End') { e.preventDefault(); scrollSpCapsToPage(spCapsPages - 1); }
+    });
+    langHooks.push(function () {
+      window.requestAnimationFrame(function () { layoutSpCaps(false); });
+    });
+    layoutSpCaps(true);
+  }
+
+  /* ---------- Sub-plugin dev prompt + one-click copy ---------- */
+  var spPrompt = document.getElementById('spPrompt');
+  var spCopy = document.getElementById('spCopy');
+  var spCopyLabel = document.getElementById('spCopyLabel');
+  var spCopyLive = document.getElementById('spCopyLive');
+  var spCopyTimer = 0;
+  function subPromptText() {
+    var prompts = I18N && I18N.prompts;
+    return prompts ? (prompts[currentLang] || prompts['zh-CN'] || '') : '';
+  }
+  function resetCopyBtn() {
+    window.clearTimeout(spCopyTimer);
+    if (spCopy) spCopy.classList.remove('is-copied', 'is-failed');
+    if (spCopyLabel) spCopyLabel.textContent = uiText('spCopy', null, '一键复制提示词');
+    if (spCopyLive) spCopyLive.textContent = '';
+  }
+  function updatePromptUI() {
+    if (spPrompt) spPrompt.textContent = subPromptText();
+    resetCopyBtn();
+  }
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) resolve(); else reject(new Error('copy failed'));
+    });
+  }
+  function copyTextToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  if (spPrompt) {
+    updatePromptUI();
+    langHooks.push(updatePromptUI);
+  }
+  if (spCopy && spPrompt) {
+    spCopy.addEventListener('click', function () {
+      var text = subPromptText();
+      if (!text) return;
+      window.clearTimeout(spCopyTimer);
+      spCopy.classList.remove('is-copied', 'is-failed');
+      copyTextToClipboard(text).then(function () {
+        spCopy.classList.add('is-copied');
+        if (spCopyLabel) spCopyLabel.textContent = uiText('spCopied', null, '已复制');
+        if (spCopyLive) spCopyLive.textContent = uiText('spCopied', null, '已复制');
+        spCopyTimer = window.setTimeout(resetCopyBtn, 2000);
+      }).catch(function () {
+        spCopy.classList.add('is-failed');
+        if (spCopyLabel) spCopyLabel.textContent = uiText('spCopyFail', null, '复制失败，请手动选择');
+        if (spCopyLive) spCopyLive.textContent = uiText('spCopyFail', null, '复制失败，请手动选择');
+        spCopyTimer = window.setTimeout(resetCopyBtn, 2800);
+      });
+    });
+  }
 
   /* ---------- Motion layer (Anime.js v4 + Yosemite motion-kit, linear preset) ---------- */
   function initHeroMotion() {

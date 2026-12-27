@@ -1,65 +1,2151 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-page="autopost">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Auto Publisher by AI Era Site · 页面建设中 — AI Era Site</title>
-<meta name="description" content="这个栏目还没建好。先回首页看看，或者去预览已经开放的 Butler 插件介绍页。">
-<meta name="robots" content="noindex,follow">
-<meta name="theme-color" content="#05070b">
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234066ff'/%3E%3Cpath d='M20 46L32 17l12 29M24.2 37h15.6' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../../../assets/css/site.css">
-<script>(function(){var d=document.documentElement;try{var c=localStorage.getItem('aierasite-lang');if(c&&c!=='zh-CN'&&['zh-TW','ja','ko','en','fr','de'].indexOf(c)>-1){d.lang=c;d.classList.add('lang-booting');setTimeout(function(){d.classList.remove('lang-booting')},2000)}}catch(e){}})();</script>
-</head>
-<body class="page-ph" id="top">
-<a class="skip" href="#main" data-i18n="skip">跳到主要内容</a>
+<title>Auto Publisher — WordPress 智能文章采集插件｜AI 伪原创、定时自动发布</title>
+<meta name="description" content="WordPress 智能文章采集插件：贴一个列表页网址，自动认出文章和翻页，定时采回新文章；AI 抽正文、照站长口吻伪原创、核对事实，图片存进媒体库，排在原文发布前 6–72 小时定时发出。免写规则、免配代理，需先装 Butler 主插件。">
+<meta name="keywords" content="WordPress采集插件,WordPress文章采集插件,智能采集器,自动采集插件,AI伪原创插件,WordPress定时发布,免配置采集,内容采集器,Auto Publisher,AI Era Site">
+<meta name="author" content="AI Era Site">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://aierasite.com/wordpress/plugins/aiera-autopost/">
+<meta name="theme-color" content="#eeecff">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="AI Era Site">
+<meta property="og:url" content="https://aierasite.com/wordpress/plugins/aiera-autopost/">
+<meta property="og:title" content="Auto Publisher — WordPress 智能文章采集插件">
+<meta property="og:description" content="贴一个列表页网址，自动采文章、AI 伪原创、存图，排在原文发布前定时发出。免写规则、免配代理，需先装主插件 Butler by AI Era Site。">
+<meta property="og:image" content="https://aierasite.com/wordpress/plugins/aiera-autopost/assets/img/overview.webp">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="968">
+<meta property="og:image:alt" content="Auto Publisher 插件后台概览页截图">
+<meta property="og:image:type" content="image/webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Auto Publisher — WordPress 智能文章采集插件">
+<meta name="twitter:description" content="贴一个列表页网址，自动采文章、AI 伪原创、存图，排在原文发布前定时发出。">
+<meta name="twitter:image" content="https://aierasite.com/wordpress/plugins/aiera-autopost/assets/img/overview.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://aierasite.com/wordpress/plugins/aiera-autopost/#webpage",
+      "url": "https://aierasite.com/wordpress/plugins/aiera-autopost/",
+      "name": "Auto Publisher — WordPress 智能文章采集插件",
+      "description": "WordPress 智能文章采集插件：贴一个列表页网址，自动认出文章和翻页，定时采回新文章；AI 抽正文、照站长口吻伪原创、核对事实，图片存进媒体库，排在原文发布前 6–72 小时定时发出。免写规则、免配代理，需先装 Butler 主插件。",
+      "inLanguage": "zh-CN",
+      "isPartOf": { "@type": "WebSite", "@id": "https://aierasite.com/#website", "name": "AI Era Site", "url": "https://aierasite.com/" },
+      "about": { "@id": "https://aierasite.com/wordpress/plugins/aiera-autopost/#software" },
+      "primaryImageOfPage": { "@type": "ImageObject", "url": "https://aierasite.com/wordpress/plugins/aiera-autopost/assets/img/overview.webp", "width": 1440, "height": 968, "caption": "Auto Publisher 插件后台概览页截图" },
+      "breadcrumb": { "@id": "https://aierasite.com/wordpress/plugins/aiera-autopost/#breadcrumb" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://aierasite.com/wordpress/plugins/aiera-autopost/#software",
+      "name": "Auto Publisher",
+      "alternateName": "Auto Publisher by AI Era Site",
+      "url": "https://aierasite.com/wordpress/plugins/aiera-autopost/",
+      "description": "WordPress 智能文章采集插件，AI 加持采集到发布全流程：贴一个列表页网址，自动抓新文章、去广告抽正文、照站长口吻伪原创、图片入库，排在原文发布前 6–72 小时定时发出。免写规则、免配代理。",
+      "applicationCategory": "WebApplication",
+      "applicationSubCategory": "WordPress 插件",
+      "operatingSystem": "WordPress 7.0+ · PHP 8.0+",
+      "softwareRequirements": "WordPress 7.0+、PHP 8.0+，并先安装启用主插件 Butler by AI Era Site 2.2.0 或更高版本",
+      "image": "https://aierasite.com/wordpress/plugins/aiera-autopost/assets/img/overview.webp",
+      "license": "https://spdx.org/licenses/GPL-2.0-or-later.html",
+      "isAccessibleForFree": true,
+      "inLanguage": "zh-CN",
+      "publisher": { "@type": "Organization", "name": "AI Era Site", "url": "https://aierasite.com/" },
+      "isRelatedTo": { "@type": "SoftwareApplication", "name": "Butler by AI Era Site", "url": "https://aierasite.com/wordpress/plugins/butler/" },
+      "featureList": [
+        "贴一个文章列表页网址，自动识别文章与翻页，免写采集规则",
+        "定时自动采集新文章，内置 20 条浏览器 UA 与本地代理池，按域名限速、被拦退避重试",
+        "AI 抽取正文，剔除评论、广告与推荐位，SimHash 查重跳过重复文章",
+        "参照站长画像做轻 / 中 / 深三档伪原创，事实清单核对，篇幅与句级重合质检",
+        "正文图片与原文封面下载进媒体库，自动过滤统计像素、二维码等无效图片",
+        "排在原文发布时间前 6–72 小时定时发布，并与站内已有排期错开",
+        "新来源默认先存草稿，连续 3 篇过检自动转定时发布",
+        "单来源与全站每日发布数量、AI 预算上限保护，与主插件 Butler 打通 SEO 和自动封面"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://aierasite.com/wordpress/plugins/aiera-autopost/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "AI Era Site", "item": "https://aierasite.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Auto Publisher — WordPress 智能文章采集插件", "item": "https://aierasite.com/wordpress/plugins/aiera-autopost/" }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="alternate" type="application/json" href="plugin.json" title="Auto Publisher 插件信息">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23493bf0'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='800' fill='%23fff' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;600;700&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============================================================
+   Auto Publisher by AI Era Site — 插件介绍页
+   设计语言：冷调紫白画布 / 分区色带 / 轻描边软投影 / 靛蓝信号色
+   ============================================================ */
+:root{
+  --bg:#f3f2fc;--bg-2:#e9e7f9;--surface:#ffffff;
+  --tint-1:#eeecff;--tint-2:#e7e3ff;--tint-3:#e2f6ee;
+  --ink:#0c0d1e;--ink-2:#15172c;
+  --text:#12132a;--soft:#3d4160;--muted:#656a89;
+  --line:rgba(22,24,64,.10);--line-2:rgba(22,24,64,.20);
+  --acc:#493bf0;--acc-deep:#3427c9;--acc-soft:#dfdbff;--acc-tint:#efedff;
+  --mint:#0c9a6c;--mint-soft:#d9f5ea;
+  --amber:#b86c08;--amber-soft:#fdf0dc;
+  --red:#c63d35;--red-soft:#fde9e7;
+  --dk:#0b0c1f;--dk-2:#13152f;--dk-line:rgba(255,255,255,.13);--dk-soft:rgba(255,255,255,.72);--dk-muted:#a0a4bd;
+  --sh-card:0 1px 2px rgba(18,20,70,.04),0 22px 48px -26px rgba(28,24,110,.32);
+  --sh-pop:0 1px 2px rgba(18,20,70,.05),0 30px 64px -30px rgba(28,24,110,.42);
+  --serif:'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',serif;
+  --sans:'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --pad:clamp(20px,4.2vw,56px);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.34,1.36,.64,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font:400 16px/1.7 var(--sans);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input{font:inherit;color:inherit}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+::selection{background:var(--acc);color:#fff}
+:focus-visible{outline:2.5px solid var(--acc);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:fixed;left:16px;top:-70px;z-index:300;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-size:14px;transition:top .2s}
+.skip-link:focus{top:12px}
+.container{width:100%;max-width:1280px;margin-inline:auto;padding-inline:var(--pad)}
+section[id],footer[id]{scroll-margin-top:72px}
+main{display:block}
+[hidden]{display:none !important}
 
+/* 顶部阅读进度细条 */
+.readbar{position:fixed;inset:0 0 auto 0;height:3px;z-index:120;pointer-events:none}
+.readbar i{display:block;height:100%;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+
+/* ============ 顶栏 ============ */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:110;border-bottom:1px solid transparent;transition:background-color .3s,border-color .3s,backdrop-filter .3s}
+.topbar.is-scrolled{background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border-bottom-color:var(--line)}
+.topbar-in{max-width:1280px;margin-inline:auto;padding:0 var(--pad);height:64px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 14px/1 var(--mono);letter-spacing:.01em;box-shadow:2px 2px 0 var(--ink);transition:transform .35s var(--spring)}
+.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.06)}
+.brand-text{display:flex;flex-direction:column;line-height:1.12}
+.brand-text b{font:800 15.5px/1.1 var(--sans);letter-spacing:-.01em;color:var(--ink)}
+.brand-text small{font:600 10px/1.2 var(--mono);color:var(--muted);letter-spacing:.02em;margin-top:3px}
+.top-ver{font:600 10.5px/1 var(--mono);color:var(--muted);border:1px solid var(--line-2);border-radius:6px;padding:4px 7px;flex:none}
+.nav{display:flex;align-items:center;gap:0;margin-inline:auto}
+.nav a{position:relative;padding:9px 11px;border-radius:999px;font:600 13.5px/1 var(--sans);color:var(--soft);text-decoration:none;transition:color .2s,background-color .2s}
+.nav a::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:2px;border-radius:2px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .32s var(--spring)}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1)}
+.nav a.on{color:var(--ink);background:rgba(13,14,18,.055)}
+.nav a.on::after{transform:scaleX(1)}
+.nav .nav-home{display:inline-flex;align-items:center;gap:5px;margin-left:10px;color:var(--acc);font-weight:700}
+.nav .nav-home::before{content:"";width:1px;height:14px;margin-right:6px;background:var(--line-2)}
+.nav .nav-home::after{display:none}
+.nav .nav-home:hover{color:var(--acc-deep);background:var(--acc-tint)}
+.nav .nav-home svg{width:12px;height:12px;flex:none;transition:transform .3s var(--spring)}
+.nav .nav-home:hover svg{transform:translate(2px,-2px)}
+.top-act{display:flex;align-items:center;gap:10px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:50px;padding:0 24px;border-radius:999px;border:1.5px solid var(--ink);font:700 14.5px/1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .18s var(--ease),background-color .2s,color .2s,border-color .2s,box-shadow .25s}
+.btn svg{width:17px;height:17px;flex:none;transition:transform .25s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn:active{transform:scale(.96)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:var(--acc);border-color:var(--acc);transform:translateY(-2px)}
+.btn-acc{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:4px 4px 0 var(--ink)}
+.btn-acc:hover{background:var(--acc-deep);transform:translateY(-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:#fff;transform:translateY(-2px)}
+.btn-sm{height:38px;padding:0 16px;font-size:13px;border-width:1.5px}
+.magnet{will-change:transform;transition:transform .3s var(--ease),background-color .2s,color .2s,border-color .2s,box-shadow .25s}
+.menu-btn{display:none;width:42px;height:42px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;place-items:center}
+.menu-btn svg{width:20px;height:20px}
+.mobile-menu{display:none;position:fixed;left:0;right:0;top:64px;z-index:109;background:var(--surface);border-bottom:1.5px solid var(--ink);padding:8px var(--pad) 22px;transform:translateY(-10px);opacity:0;pointer-events:none;transition:transform .32s var(--ease),opacity .25s;max-height:calc(100dvh - 64px);overflow:auto}
+.mobile-menu.open{transform:none;opacity:1;pointer-events:auto}
+.mobile-menu>a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 2px;border-top:1px solid var(--line);text-decoration:none;font:700 22px/1.2 var(--serif);color:var(--ink)}
+.mobile-menu>a:first-child{border-top:0}
+.mobile-menu>a span{font:600 11px/1 var(--mono);color:var(--muted)}
+.mobile-menu>a.mm-home{color:var(--acc)}
+.mobile-menu>a.mm-home span{color:var(--acc);font:700 15px/1 var(--sans)}
+.mobile-menu .mm-cta{display:flex;gap:10px;margin-top:16px}
+.mobile-menu .mm-cta .btn{flex:1;height:48px;font-size:14px;padding:0 14px}
+.mobile-menu .mm-cta .btn-ink{color:#fff}
+.mobile-menu .mm-cta .btn-ghost{color:var(--ink)}
+html.menu-open,html.menu-open body{overflow:hidden}
+
+/* ============ 首屏 ============ */
+.hero{
+  position:relative;padding:calc(64px + clamp(44px,6vw,84px)) 0 clamp(44px,5.4vw,76px);
+  overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:-48px;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M56 0H0V56' fill='none' stroke='%230d0e12' stroke-opacity='.055'/%3E%3C/svg%3E");
+  transform:translate3d(calc(var(--px,0) * 30px),calc(var(--py,0) * 30px),0);
+  transition:transform .3s ease-out;will-change:transform;
+}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,4vw,60px);align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;padding:8px 14px 8px 12px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font:600 11.5px/1.2 var(--mono);color:var(--ink);letter-spacing:.01em;box-shadow:3px 3px 0 var(--acc-soft)}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--mint);flex:none;box-shadow:0 0 0 0 rgba(13,145,102,.5);animation:ping 2.6s ease-out infinite}
+.hb-short{display:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(13,145,102,.45)}70%,100%{box-shadow:0 0 0 7px rgba(13,145,102,0)}}
+.hero-copy{min-width:0}
+.hero h1{margin-top:24px;font:900 clamp(40px,5.5vw,80px)/1.08 var(--serif);letter-spacing:-.022em;color:var(--ink);transform-origin:0 30%;will-change:transform,opacity}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.hero h1 .line>span{display:inline-block;will-change:transform}
+.hero h1 mark{background:var(--acc);color:#fff;padding:0 .1em .03em;border-radius:.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.js .hero h1 .line>span{transform:translateY(112%);opacity:0}
+.hero.ready h1 .line>span{transform:none;opacity:1;transition:transform 1s var(--ease) var(--d,0s),opacity .5s ease var(--d,0s)}
+.js .hero-fade{opacity:0;transform:translateY(16px)}
+.hero.ready .hero-fade{opacity:1;transform:none;transition:opacity .7s ease var(--d,0s),transform .85s var(--ease) var(--d,0s)}
+.hero-lead{margin-top:24px;max-width:35em;color:var(--soft);font-size:16.5px;line-height:1.85}
+.hero-lead strong{color:var(--ink);font-weight:700}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:0 clamp(22px,3.2vw,44px);margin-top:40px;padding-top:22px;border-top:1.5px solid var(--ink)}
+.hero-stats div{display:flex;flex-direction:column-reverse;gap:4px}
+.hero-stats b{font:700 28px/1 var(--mono);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hero-stats span{font-size:12.5px;color:var(--muted);white-space:nowrap}
+
+.hero-visual{position:relative;min-width:0;padding:18px 16px 20px 10px;will-change:transform}
+.hv-stage{position:relative;perspective:1200px}
+.hv-tilt{transform-style:preserve-3d;transform:rotateX(calc(var(--py,0) * -6deg)) rotateY(calc(var(--px,0) * 8deg));transition:transform .28s ease-out;will-change:transform}
+.hv-frame{position:relative;background:#fff;border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:11px 11px 0 var(--acc)}
+.win-top{display:flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-bottom:1.5px solid var(--ink);background:#fff}
+.win-top i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);flex:none}
+.win-top i:first-child{background:var(--acc);border-color:var(--acc)}
+.win-top span{margin-left:8px;font:600 11px/1 var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win-top em{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:700 10px/1 var(--mono);font-style:normal;color:var(--mint);letter-spacing:.06em;flex:none}
+.win-top em i{width:6px;height:6px;border:0;background:var(--mint);animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.hv-frame img{width:100%;height:auto;aspect-ratio:1440/968;object-fit:cover;object-position:top center}
+.fc{position:absolute;background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:11px 13px;box-shadow:5px 5px 0 var(--ink);z-index:2;transition:transform .28s ease-out;will-change:transform}
+.fc small{display:block;font:600 10px/1.2 var(--mono);color:var(--muted);letter-spacing:.04em;margin-bottom:6px}
+.fc-1{left:-18px;top:54px;min-width:196px;transform:translate3d(calc(var(--px,0) * -26px),calc(var(--py,0) * -16px),0)}
+.fc-1 b{display:flex;align-items:baseline;gap:6px;font:700 22px/1 var(--mono);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fc-1 b em{font:600 12px/1 var(--mono);color:var(--muted);font-style:normal;letter-spacing:0}
+.fc-1>span{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
+.fc-2{right:-8px;bottom:2px;min-width:236px;transform:translate3d(calc(var(--px,0) * 24px),calc(var(--py,0) * 16px),0)}
+.qmini{display:flex;gap:14px}
+.qmini span{display:flex;flex-direction:column-reverse;gap:3px;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.qmini b{font:700 16px/1 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.hero-reg{position:absolute;width:18px;height:18px;color:var(--ink);opacity:.5;pointer-events:none;transition:transform .3s ease-out}
+.hero-reg::before,.hero-reg::after{content:"";position:absolute;background:currentColor}
+.hero-reg::before{left:50%;top:0;bottom:0;width:1.5px;transform:translateX(-50%)}
+.hero-reg::after{top:50%;left:0;right:0;height:1.5px;transform:translateY(-50%)}
+.reg-a{left:2px;top:4px;transform:translate3d(calc(var(--px,0) * 12px),calc(var(--py,0) * 12px),0)}
+.reg-b{right:0;bottom:-2px;transform:translate3d(calc(var(--px,0) * -12px),calc(var(--py,0) * -12px),0)}
+
+/* ============ 流程走马灯 ============ */
+.ticker-band{display:flex;align-items:stretch;height:58px;background:var(--ink);color:#fff;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);overflow:hidden}
+.ticker-view{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;position:relative}
+.ticker-view::before,.ticker-view::after{content:"";position:absolute;top:0;bottom:0;width:56px;z-index:2;pointer-events:none}
+.ticker-view::before{left:0;background:var(--ink);-webkit-mask-image:linear-gradient(90deg,#000 20%,transparent);mask-image:linear-gradient(90deg,#000 20%,transparent)}
+.ticker-view::after{right:0;background:var(--ink);-webkit-mask-image:linear-gradient(270deg,#000 20%,transparent);mask-image:linear-gradient(270deg,#000 20%,transparent)}
+.ticker-track{display:flex;width:max-content;will-change:transform}
+.ticker-group{display:flex;align-items:center;flex:none}
+.ticker-group span{display:inline-flex;align-items:center;gap:10px;padding:0 24px;font:600 12.5px/1 var(--sans);letter-spacing:.06em;white-space:nowrap;color:rgba(255,255,255,.88)}
+.ticker-group span i{font:600 10px/1 var(--mono);font-style:normal;color:#a9a2ff}
+.ticker-group span::after{content:"";width:5px;height:5px;background:rgba(255,255,255,.35);transform:rotate(45deg);margin-left:14px}
+.ticker-toggle{flex:none;display:inline-flex;align-items:center;gap:8px;padding:0 20px;border-left:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font:600 11.5px/1 var(--mono);letter-spacing:.04em;transition:background-color .2s}
+.ticker-toggle:hover{background:rgba(255,255,255,.1)}
+.ticker-toggle svg{width:13px;height:13px;fill:currentColor}
+.ticker-toggle .ic-play{display:none}
+.ticker-band.paused .ic-pause{display:none}
+.ticker-band.paused .ic-play{display:block}
+
+/* ============ 通用区块标题 ============ */
+.sec-head .kicker{display:inline-flex;align-items:center;gap:10px;font:700 12px/1 var(--mono);letter-spacing:.15em;color:var(--acc);text-transform:uppercase}
+.sec-head .kicker::before{content:"";width:24px;height:2px;background:currentColor}
+.sec-head h2{margin-top:14px;font:900 clamp(32px,4.1vw,54px)/1.12 var(--serif);letter-spacing:-.016em;color:var(--ink);text-wrap:balance}
+.sec-head p{margin-top:14px;max-width:46em;color:var(--soft);font-size:15.5px;line-height:1.8;text-wrap:pretty}
+
+/* 滚动显现 */
+.js .rv{opacity:0;transform:translateY(22px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .7s ease var(--d,0s),transform .85s var(--ease) var(--d,0s)}
+
+/* ============ 亲手试一下（交互演示） ============ */
+.demo{padding:clamp(56px,6.8vw,94px) 0 clamp(26px,3.6vw,48px)}
+.demo-panel{margin-top:clamp(30px,3.6vw,46px);background:#fff;border:1.5px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:12px 12px 0 var(--acc)}
+.dp-bar{display:flex;align-items:center;gap:6px;height:46px;padding:0 16px;border-bottom:1.5px solid var(--ink);background:#fff}
+.dp-bar>i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);flex:none}
+.dp-bar>i:first-child{background:var(--acc);border-color:var(--acc)}
+.dp-bar>span:nth-child(4){margin-left:8px;font:600 11.5px/1 var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp-state{margin-left:auto;flex:none;font:700 10.5px/1 var(--mono);padding:6px 10px;border-radius:999px;letter-spacing:.03em;background:#eceef2;color:var(--muted);transition:background-color .25s,color .25s;white-space:nowrap}
+.dp-state[data-k="run"]{background:var(--amber-soft);color:var(--amber)}
+.dp-state[data-k="ok"]{background:var(--mint-soft);color:#0b6e4f}
+.dp-body{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr)}
+.dp-left{min-width:0;border-right:1.5px solid var(--ink);display:flex;flex-direction:column}
+.dp-form{padding:18px 20px 12px;display:grid;gap:9px}
+.dp-input{display:flex;gap:8px;align-items:center;border:1.5px solid var(--ink);border-radius:12px;padding:5px 5px 5px 13px;background:#fbfbfd;transition:border-color .2s,box-shadow .2s}
+.dp-input:focus-within{border-color:var(--acc);box-shadow:4px 4px 0 var(--acc-soft)}
+.dp-input input{flex:1;min-width:0;border:0;background:transparent;font:600 13px/1.4 var(--mono);color:var(--ink);outline:none;height:36px}
+.dp-input .btn{height:38px;padding:0 16px;box-shadow:3px 3px 0 var(--ink);font-size:13px}
+.dp-input .btn:disabled{opacity:.65;cursor:progress}
+.dp-samples{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.dp-samples button{font:600 11px/1 var(--mono);padding:6px 10px;border-radius:999px;border:1px solid var(--line-2);color:var(--soft);transition:background-color .2s,color .2s,border-color .2s,transform .2s var(--spring)}
+.dp-samples button:hover{border-color:var(--ink);color:var(--ink);transform:translateY(-1px)}
+.dp-samples button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.dp-prog{height:3px;background:var(--line);overflow:hidden}
+.dp-prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .55s var(--ease)}
+.dp-steps{padding:8px 20px 20px;display:grid}
+.dp-steps li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px dashed var(--line);opacity:.42;transition:opacity .3s}
+.dp-steps li:first-child{border-top:0}
+.dp-steps li.run,.dp-steps li.done{opacity:1}
+.st-ic{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;margin-top:2px;position:relative;transition:background-color .2s,border-color .2s}
+.dp-steps li.run .st-ic{border-color:var(--acc);border-top-color:transparent;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dp-steps li.done .st-ic{background:var(--mint);border-color:var(--mint);animation:none}
+.dp-steps li.done .st-ic::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.dp-steps b{display:block;font:700 13.5px/1.35 var(--sans);color:var(--ink)}
+.dp-steps em{display:block;margin-top:3px;font:500 11.5px/1.55 var(--mono);font-style:normal;color:var(--muted);min-height:1.55em;overflow-wrap:anywhere}
+.dp-steps li.done em{color:var(--soft)}
+.dp-paper{padding:18px 20px 20px;background:#fbfbfd;display:flex;flex-direction:column;gap:14px;min-width:0}
+.dp-paper-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dp-src{display:inline-flex;align-items:center;gap:7px;font:600 11px/1 var(--mono);color:var(--muted);min-width:0}
+.dp-src i{width:7px;height:7px;border-radius:50%;background:var(--mint);flex:none}
+.dp-src span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dp-status{flex:none;font:700 10.5px/1 var(--mono);padding:6px 10px;border-radius:999px;background:#e9ebf0;color:var(--soft);letter-spacing:.03em;transition:background-color .25s,color .25s}
+.dp-status[data-k="run"]{background:var(--amber-soft);color:var(--amber)}
+.dp-status[data-k="ok"]{background:var(--mint-soft);color:#0b6e4f}
+.dp-idle{display:grid;gap:10px;padding:8px 0 4px}
+.dp-sk{display:block;height:13px;border-radius:6px;background:#e3e6ec;animation:pulse 1.3s ease-in-out infinite}
+.dp-sk:nth-child(2){height:24px}
+@keyframes pulse{50%{opacity:.45}}
+.dp-idle p{margin-top:6px;font-size:13px;color:var(--muted)}
+.dp-done{display:grid;gap:15px}
+.dp-block{display:grid;gap:8px;padding-top:14px;border-top:1px dashed var(--line)}
+.dp-block:first-child{padding-top:0;border-top:0}
+.dp-flag{font:600 10px/1 var(--mono);letter-spacing:.08em;color:var(--muted)}
+.dp-title{font:800 19px/1.4 var(--serif);color:var(--ink);text-wrap:balance}
+.dp-media{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dp-thumb{width:52px;height:42px;border-radius:8px;border:1.5px solid var(--ink);background:var(--acc-tint);display:grid;place-items:center;color:var(--acc);flex:none}
+.dp-thumb.cv{background:var(--mint-soft);color:var(--mint)}
+.dp-thumb svg{width:18px;height:18px}
+.dp-media-note{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dp-media-note b{font:600 12px/1.3 var(--mono);color:var(--ink)}
+.dp-media-note em{font:500 10.5px/1.4 var(--mono);font-style:normal;color:var(--muted)}
+.dp-note{font-size:13px;line-height:1.7;color:var(--soft);background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px;box-shadow:3px 3px 0 var(--mint-soft)}
+.pop{animation:popIn .5s var(--ease) both}
+@keyframes popIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* —— 正文内链 / GitHub 按钮 / 轻提示 —— */
+.lnk{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:var(--acc);transition:color .2s,text-decoration-color .2s}
+.lnk:hover{color:var(--acc)}
+.lnk:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.hero-badge .lnk{text-underline-offset:2px}
+.hero-lead .lnk{color:var(--ink);font-weight:700}
+.foot .lnk{text-decoration-color:#8f87ff}
+.foot .lnk:hover{color:#fff;text-decoration-color:#fff}
+.gh-ic{fill:currentColor;stroke:none !important}
+.toast{position:fixed;left:50%;bottom:30px;z-index:140;display:flex;align-items:center;gap:10px;width:max-content;max-width:min(560px,calc(100vw - 32px));padding:12px 18px 12px 15px;border-radius:22px;background:var(--ink);color:#fff;font:600 13px/1.5 var(--sans);box-shadow:4px 4px 0 var(--acc);opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .25s ease,transform .4s var(--spring)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast svg{width:16px;height:16px;flex:none;fill:#a9a2ff}
+.foot-copy{font:500 12px/1.6 var(--sans);letter-spacing:.005em}
+
+/* ============ 六站流水线（竖 tab） ============ */
+.stations{padding:clamp(56px,7vw,100px) 0 clamp(40px,5vw,74px)}
+.st-layout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:clamp(26px,3.6vw,56px);margin-top:clamp(34px,4vw,52px);align-items:start}
+.st-rail{position:sticky;top:92px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.st-ring{position:relative;width:92px;height:92px;flex:none}
+.st-ring svg{width:92px;height:92px;display:block}
+.ring-track{fill:none;stroke:var(--line-2);stroke-width:5}
+.ring-prog{fill:none;stroke:var(--acc);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .6s var(--ease),stroke .3s ease}
+.st-ring-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.st-ring-txt b{font:700 22px/1 var(--mono);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.st-ring-txt small{font:600 10px/1 var(--mono);color:var(--muted);margin-top:5px}
+.st-list{display:flex;flex-direction:column;gap:6px}
+.st-item button{position:relative;display:flex;align-items:center;gap:11px;width:100%;padding:9px 14px 9px 9px;border-radius:14px;border:1.5px solid transparent;color:var(--muted);text-align:left;transition:background-color .28s var(--ease),color .28s,border-color .28s,transform .28s var(--spring),box-shadow .28s var(--ease)}
+.st-item .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;font:700 11px/1 var(--mono);border:1.5px solid var(--line-2);color:var(--soft);transition:background-color .28s,color .28s,border-color .28s}
+.st-item b{font:600 14.5px/1.2 var(--sans);letter-spacing:.01em;white-space:nowrap}
+.st-item button:hover{color:var(--ink);background:#fff;border-color:var(--line-2)}
+.st-item.on button{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateX(4px);box-shadow:5px 5px 0 var(--sc)}
+.st-item.on .n{background:var(--sc);border-color:var(--sc);color:#fff}
+.st-item.on button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.st-main{min-width:0}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.94fr);gap:clamp(22px,3vw,44px);align-items:center}
+.js .st{display:none}
+.js .st.active{display:grid}
+.st-kicker{display:inline-flex;align-items:center;gap:9px;font:700 12px/1 var(--mono);letter-spacing:.1em;color:var(--sc-deep,var(--sc))}
+.st-kicker i{font-style:normal;display:inline-grid;place-items:center;min-width:28px;height:22px;padding:0 7px;border-radius:6px;background:var(--sc);color:#fff;font:700 11px/1 var(--mono);letter-spacing:.02em}
+.st h3{margin-top:14px;font:800 clamp(24px,2.55vw,35px)/1.24 var(--serif);letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+.st-p{margin-top:14px;color:var(--soft);font-size:15.5px;line-height:1.82;text-wrap:pretty}
+.st-list2{margin-top:18px;display:grid;gap:9px}
+.st-list2 li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.72;color:var(--soft);text-wrap:pretty}
+.st-list2 li::before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;background:var(--sc);transform:rotate(45deg)}
+.st-list2 strong{color:var(--ink);font-weight:700}
+.st-list2 code{font:600 12.5px/1 var(--mono);background:rgba(13,14,18,.06);padding:2px 5px;border-radius:4px;color:var(--ink);white-space:nowrap}
+.js .st .st-head{opacity:0;transform:translateY(20px)}
+.js .st .viz{opacity:0;transform:translateY(24px)}
+.js .st.in .st-head{opacity:1;transform:none;transition:opacity .65s ease,transform .8s var(--ease)}
+.js .st.in .viz{opacity:1;transform:none;transition:opacity .65s ease .08s,transform .85s var(--ease) .08s}
+
+/* —— 示意图公共件 —— */
+.viz{background:#fff;border:1.5px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:9px 9px 0 var(--sc);font-size:13px;line-height:1.5;min-width:0}
+.viz.tilting{transition:transform .24s ease-out !important;will-change:transform}
+.m-chrome{display:flex;align-items:center;gap:6px;padding:0 13px;height:38px;border-bottom:1.5px solid var(--ink);background:#fff;min-width:0}
+.m-chrome>i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ink);flex:none}
+.m-chrome>i:first-child{background:var(--sc-soft);border-color:var(--sc)}
+.m-chrome>span{margin-left:6px;font:600 10.5px/1 var(--mono);letter-spacing:.03em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-chrome>em{margin-left:auto;flex:none;font:700 10px/1 var(--mono);font-style:normal;padding:4px 8px;border-radius:999px;background:var(--sc);color:#fff;letter-spacing:.02em;white-space:nowrap}
+.m-body{padding:15px;display:grid;gap:11px}
+.f-label{font:600 10px/1 var(--mono);color:var(--muted);letter-spacing:.08em}
+.f-input{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid var(--ink);border-radius:10px;padding:9px 9px 9px 12px;background:#fbfbfd}
+.f-input span{font:600 11.5px/1.3 var(--mono);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.f-go{flex:none;font:700 11px/1 var(--sans);background:var(--ink);color:#fff;border-radius:7px;padding:7px 10px}
+.pill{display:inline-flex;align-items:center;gap:5px;font:600 10.5px/1 var(--mono);padding:5px 9px;border-radius:999px;border:1px solid var(--line-2);background:#fff;color:var(--soft);white-space:nowrap}
+.pill.ok{background:var(--mint-soft);border-color:#a6dcc5;color:#0b6e4f}
+.pill.drop{background:var(--red-soft);border-color:#efb9b4;color:#9b2f28}
+.pill.acc{background:var(--sc-soft);border-color:transparent;color:var(--ink)}
+.pill.wait{background:var(--amber-soft);border-color:#eed3a6;color:#845205}
+.m-tags{display:flex;flex-wrap:wrap;gap:6px}
+
+/* 示意图 01 */
+.detect{border:1px solid var(--line);border-radius:12px;padding:11px;background:#fbfbfd}
+.detect-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.detect-top b{font:700 12px/1.2 var(--sans);color:var(--ink)}
+.d-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}
+.d-row i.d-thumb{width:30px;height:30px;border-radius:7px;background:var(--sc-soft);border:1px solid var(--sc);flex:none}
+.d-row div{flex:1;display:grid;gap:6px}
+.d-row b{display:block;height:8px;border-radius:4px;background:#d9dce4;width:var(--w,66%)}
+.d-row em{display:block;height:6px;border-radius:3px;background:#e7e9ee;width:38%}
+
+/* 示意图 02 */
+.req-head{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fbfbfd}
+.req-head b{font:700 10.5px/1 var(--mono);background:var(--sc);color:#fff;border-radius:5px;padding:4px 6px;letter-spacing:.04em}
+.req-head span{font:600 11.5px/1 var(--mono);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.req-head em{margin-left:auto;font:600 10.5px/1 var(--mono);font-style:normal;color:var(--mint);flex:none}
+.kv-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:9px;padding:8px 1px;border-top:1px dashed var(--line)}
+.kv-row span{font:600 10px/1 var(--mono);color:var(--muted);letter-spacing:.03em}
+.kv-row b{font:600 12px/1.3 var(--sans);color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kv-row em{font:500 10px/1.2 var(--mono);font-style:normal;color:var(--muted);white-space:nowrap}
+.lat{display:flex;align-items:center;gap:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.lat-bar{flex:1;height:6px;border-radius:99px;background:var(--sc-soft);overflow:hidden}
+.lat-bar i{display:block;height:100%;border-radius:99px;background:var(--sc)}
+.lat span{font:600 10px/1 var(--mono);color:var(--muted);white-space:nowrap}
+
+/* 示意图 03 */
+.dom-row{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fbfbfd}
+.dom-row + .dom-row{margin-top:-4px}
+.dom-row.keep{border-left:4px solid var(--sc)}
+.dom-row.drop{background:#fff;opacity:.78}
+.dom-row.drop b{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px}
+.dom-tag{flex:none;font:600 9.5px/1 var(--mono);padding:4px 6px;border-radius:5px;background:var(--sc-soft);color:var(--ink)}
+.dom-row.drop .dom-tag{background:#f2e4e2;color:#9b2f28}
+.dom-row b{font:600 12px/1.3 var(--sans);color:var(--ink);white-space:nowrap}
+.dom-row i{height:7px;border-radius:4px;background:#e0e3ea;flex:none;margin-left:auto}
+.dom-foot{display:flex;align-items:center;gap:9px;padding-top:4px}
+.dom-foot em{font:500 10.5px/1.3 var(--mono);font-style:normal;color:var(--muted)}
+
+/* 示意图 04：分段控件 + 可拖拽对比 */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border:1.5px solid var(--ink);border-radius:11px;background:#fbfbfd}
+.seg button{height:32px;border-radius:8px;font:700 12.5px/1 var(--sans);color:var(--soft);transition:background-color .2s,color .2s,transform .18s}
+.seg button:hover{color:var(--ink)}
+.seg button:active{transform:scale(.96)}
+.seg button.on{background:var(--ink);color:#fff}
+.seg-desc{font-size:12px;line-height:1.65;color:var(--soft);min-height:1.65em}
+.cmp{position:relative;display:block;width:100%;min-height:132px;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none;background:#fff}
+.cmp-after,.cmp-before{position:absolute;inset:0;padding:12px 14px 14px}
+.cmp-after{background:#fff;color:var(--ink)}
+.cmp-before{background:#e9ebf0;color:var(--soft);clip-path:inset(0 calc(100% - var(--p,52%)) 0 0);z-index:2}
+.cmp-tag{display:inline-block;font:600 9.5px/1 var(--mono);letter-spacing:.08em;padding:4px 7px;border-radius:5px;margin-bottom:7px}
+.cmp-after .cmp-tag{background:var(--sc-soft);color:var(--ink)}
+.cmp-before .cmp-tag{background:#d8dbe3;color:#4d525f}
+.cmp-after p,.cmp-before p{font-size:13px;line-height:1.78;text-wrap:pretty}
+.cmp-after.swap p,.cmp-before.swap p{animation:cmpIn .32s ease both}
+@keyframes cmpIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.cmp-line{position:absolute;top:0;bottom:0;left:var(--p,52%);width:2px;margin-left:-1px;background:var(--ink);z-index:3;pointer-events:none}
+.cmp-knob{position:absolute;top:50%;left:var(--p,52%);z-index:4;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:var(--ink);color:#fff;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--ink),3px 3px 0 var(--sc);display:grid;place-items:center;cursor:ew-resize;transition:transform .2s var(--spring),background-color .2s}
+.cmp-knob svg{width:16px;height:16px}
+.cmp.drag .cmp-knob,.cmp-knob:hover,.cmp-knob:focus-visible{transform:scale(1.12);background:var(--sc)}
+.cmp-hint{font:600 10.5px/1.4 var(--mono);color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:-2px}
+.cmp-hint svg{width:13px;height:13px;flex:none}
+.q-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.q{display:flex;flex-direction:column;gap:5px;min-width:0}
+.q span{font:600 10px/1.2 var(--mono);color:var(--muted);white-space:nowrap}
+.q b{font:700 18px/1 var(--mono);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.q .bar{display:block;height:5px;border-radius:99px;background:var(--sc-soft);overflow:hidden}
+.q .bar u{display:block;height:100%;width:0;border-radius:99px;background:var(--sc);transition:width 1.1s var(--ease) .15s}
+.st.in .bar u{width:var(--w)}
+
+/* 示意图 05 */
+.media-row{display:flex;align-items:center;gap:9px;padding:8px 9px;border:1px solid var(--line);border-radius:10px;background:#fbfbfd}
+.media-row + .media-row{margin-top:-3px}
+.media-row.skip{opacity:.72;background:#fff}
+.media-thumb{width:30px;height:30px;border-radius:7px;flex:none;display:grid;place-items:center;background:var(--sc-soft);color:var(--sc);border:1px solid var(--sc)}
+.media-thumb svg{width:15px;height:15px}
+.media-thumb.x{background:#f4e6e4;border-color:#e2b3ad;color:#a2352d;font:700 13px/1 var(--mono)}
+.media-row div{flex:1;min-width:0}
+.media-row b{display:block;font:600 11.5px/1.35 var(--mono);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.media-row em{display:block;font:500 10px/1.3 var(--mono);font-style:normal;color:var(--muted);margin-top:2px}
+.media-row .pill{flex:none}
+
+/* 示意图 06 */
+.flow{display:flex;align-items:stretch;gap:6px}
+.flow-node{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:9px 8px;border:1.5px solid var(--ink);border-radius:10px;background:#fbfbfd;font:700 12px/1.15 var(--sans);color:var(--ink);text-align:center}
+.flow-node small{font:500 9.5px/1.2 var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flow-node.now{background:var(--sc);color:#fff;border-color:var(--sc)}
+.flow-node.now small{color:rgba(255,255,255,.78)}
+.flow-arrow{align-self:center;font:700 12px/1 var(--mono);color:var(--muted);flex:none}
+.time-card{border:1px solid var(--line);border-radius:12px;padding:11px;background:#fbfbfd;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.time-card div{display:flex;flex-direction:column;gap:4px}
+.time-card small{font:600 9.5px/1 var(--mono);color:var(--muted)}
+.time-card b{font:700 12px/1 var(--mono);color:var(--ink);white-space:nowrap}
+.time-shift{font:700 10px/1 var(--mono);color:#fff;background:var(--acc);padding:5px 8px;border-radius:999px;white-space:nowrap}
+.time-card em{grid-column:1/-1;font:500 10px/1.4 var(--mono);font-style:normal;color:var(--muted);border-top:1px dashed var(--line);padding-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.push-list{display:grid;gap:7px}
+.push-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fbfbfd;min-width:0}
+.push-row b{font:700 11.5px/1 var(--sans);color:var(--ink);flex:none}
+.push-row span{font:500 10px/1.2 var(--mono);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.push-row em{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:5px;font:600 10px/1 var(--mono);font-style:normal;color:var(--muted);white-space:nowrap}
+.push-row em i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.push-row em.ok{color:var(--mint)}
+.push-row em.wait{color:var(--amber)}
+
+/* ============ 对比：传统采集器 vs 这里 ============ */
+.why{padding:clamp(16px,2.4vw,34px) 0 clamp(60px,7.4vw,104px)}
+.why-table{margin-top:clamp(30px,3.6vw,46px);border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;box-shadow:10px 10px 0 var(--ink)}
+.why-headrow{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid var(--ink)}
+.why-h{padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.why-h.old{background:#e7e9ee}
+.why-h.new{background:var(--ink);color:#fff;border-left:1.5px solid var(--ink)}
+.why-h b{font:800 16px/1.2 var(--serif);letter-spacing:-.01em}
+.why-h span{font:600 10px/1 var(--mono);letter-spacing:.08em;opacity:.62}
+.why-pair{display:grid;grid-template-columns:1fr 1fr}
+.why-pair + .why-pair{border-top:1px solid var(--line)}
+.why-cell{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;padding:16px 22px;font-size:14.5px;line-height:1.72;color:var(--soft);transition:background-color .28s ease,color .28s ease}
+.why-cell.new{border-left:1.5px solid var(--ink);color:var(--ink)}
+.why-cell i{font:700 11px/2.25 var(--mono);font-style:normal;color:#a2342c;transition:transform .3s var(--spring)}
+.why-cell.new i{color:var(--acc)}
+.why-cell p{text-wrap:pretty}
+.why-pair:hover .why-cell.old,.why-pair:focus-within .why-cell.old{background:#f3f4f7}
+.why-pair:hover .why-cell.new,.why-pair:focus-within .why-cell.new{background:var(--acc-tint)}
+.why-pair:hover .why-cell i{transform:translateX(3px)}
+
+/* ============ 后台截图 ============ */
+.shots{padding:clamp(68px,8vw,112px) 0 clamp(48px,6vw,84px)}
+.gal{display:grid;grid-template-columns:minmax(0,1fr) 256px;gap:clamp(22px,3vw,40px);align-items:start;margin-top:clamp(32px,4vw,48px)}
+.gal-stage{min-width:0;will-change:transform}
+.gal-open-btn{display:block;width:100%;text-align:left;border:1.5px solid var(--ink);border-radius:18px;background:#fff;overflow:hidden;cursor:zoom-in;box-shadow:10px 10px 0 var(--acc-soft),10px 10px 0 1.5px var(--ink);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.gal-open-btn:hover{transform:translate(-3px,-3px);box-shadow:13px 13px 0 var(--acc),13px 13px 0 1.5px var(--ink)}
+.gal-bar{display:flex;align-items:center;gap:6px;height:42px;padding:0 14px;border-bottom:1.5px solid var(--ink);background:#fff}
+.gal-bar i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);flex:none}
+.gal-bar i:first-child{background:var(--acc);border-color:var(--acc)}
+.gal-bar em{margin-left:8px;font:600 11.5px/1 var(--mono);font-style:normal;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gal-zoom{margin-left:auto;flex:none;font:700 10.5px/1 var(--mono);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:5px 10px;transition:background-color .2s,color .2s}
+.gal-open-btn:hover .gal-zoom{background:var(--ink);color:#fff}
+.gal-img{display:block;background:#f6f7f9;overflow:hidden}
+.gal-img img{width:100%;height:auto;aspect-ratio:1440/968;object-fit:cover;object-position:top center;transition:opacity .25s ease,transform .3s var(--ease);will-change:transform}
+.gal-img img.swap{opacity:0}
+.gal-meta{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px}
+.gal-cap{font-size:13.5px;color:var(--muted);min-width:0}
+.gal-cap b{color:var(--ink);font-weight:700;margin-right:8px}
+.gal-count{font:600 12px/1 var(--mono);color:var(--muted);white-space:nowrap;flex:none}
+.gal-count b{font-size:19px;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.gal-thumbs{display:flex;flex-direction:column;gap:8px}
+.gal-thumbs button{width:100%;display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:center;padding:7px;text-align:left;border:1px solid transparent;border-radius:12px;opacity:.76;transition:opacity .2s,background-color .2s,border-color .2s,box-shadow .2s,transform .2s var(--ease)}
+.gal-thumbs button:hover{opacity:1;background:rgba(255,255,255,.7);transform:translateX(-3px)}
+.gal-thumbs button.on{opacity:1;background:#fff;border-color:var(--ink);box-shadow:4px 4px 0 var(--acc-soft)}
+.gal-thumbs img{width:88px;height:59px;object-fit:cover;object-position:top center;border:1px solid var(--line);border-radius:7px;background:#fff}
+.gal-thumbs span{display:flex;flex-direction:column;gap:4px;min-width:0}
+.gal-thumbs i{font:600 10px/1 var(--mono);font-style:normal;color:var(--muted);letter-spacing:.04em}
+.gal-thumbs b{font:700 13.5px/1.2 var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 灯箱 */
+.lb{border:0;padding:0;margin:auto;background:transparent;color:#fff;width:min(1280px,94vw);max-width:94vw;max-height:94dvh;overflow:visible}
+.lb::backdrop{background:rgba(8,9,13,.9)}
+.lb-in{background:var(--dk);border:1px solid rgba(255,255,255,.22);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;max-height:94dvh}
+.lb-bar{display:flex;align-items:center;gap:14px;height:52px;padding:0 14px 0 18px;border-bottom:1px solid var(--dk-line);flex:none;min-width:0}
+.lb-bar span:first-child{font:600 12px/1 var(--mono);color:var(--dk-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-bar span:nth-child(2){margin-left:auto;font:600 12px/1 var(--mono);color:var(--dk-muted);white-space:nowrap}
+.lb-close{flex:none;height:34px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.3);font:600 12px/1 var(--mono);color:#fff;transition:background-color .2s,color .2s}
+.lb-close:hover{background:#fff;color:var(--ink)}
+.lb-stage{display:grid;grid-template-columns:58px minmax(0,1fr) 58px;align-items:center;gap:8px;padding:12px;min-height:0;flex:1}
+.lb-stage img{width:auto;height:auto;max-width:100%;max-height:calc(94dvh - 168px);object-fit:contain;justify-self:center;align-self:center;border-radius:8px;background:#fff;min-height:0;display:block}
+.lb-nav{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;justify-self:center;color:#fff;transition:background-color .2s,color .2s,transform .18s}
+.lb-nav:hover{background:#fff;color:var(--ink)}
+.lb-nav:active{transform:scale(.94)}
+.lb-nav svg{width:18px;height:18px}
+.lb-cap{padding:0 20px 16px;font-size:13px;color:var(--dk-muted);text-align:center;flex:none}
+.lb-cap b{color:#fff;margin-right:6px}
+html.lb-open,html.lb-open body{overflow:hidden}
+
+/* ============ 安装 ============ */
+.install{padding:clamp(64px,7.6vw,106px) 0 clamp(64px,8vw,110px);border-top:1px solid var(--line)}
+.inst-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(30px,5vw,74px);align-items:start}
+.env-card{margin-top:28px;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:4px 18px;box-shadow:8px 8px 0 var(--acc-soft)}
+.env-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px dashed var(--line-2);font-size:13.5px}
+.env-row:first-child{border-top:0}
+.env-row span{font:600 10.5px/1.4 var(--mono);letter-spacing:.05em;color:var(--muted);white-space:nowrap}
+.env-row b{font-weight:600;color:var(--ink);text-align:right}
+.env-row b a{color:var(--acc);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.steps{border-top:1.5px solid var(--ink)}
+.step{border-bottom:1px solid var(--line-2)}
+.step-btn{width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) 34px;align-items:center;gap:12px;padding:20px 2px;text-align:left}
+.step-btn>i{font:700 13px/1 var(--mono);font-style:normal;color:var(--acc);letter-spacing:.02em}
+.step-btn>b{font:700 clamp(19px,2vw,23px)/1.3 var(--serif);color:var(--ink);letter-spacing:-.01em;text-wrap:balance}
+.step-sign{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);position:relative;justify-self:end;transition:background-color .25s,border-color .25s}
+.step-sign::before,.step-sign::after{content:"";position:absolute;left:50%;top:50%;background:var(--ink);transform:translate(-50%,-50%);transition:transform .3s var(--ease),background-color .25s}
+.step-sign::before{width:12px;height:2px}
+.step-sign::after{width:2px;height:12px}
+.step.open .step-sign{background:var(--ink)}
+.step.open .step-sign::before,.step.open .step-sign::after{background:#fff}
+.step.open .step-sign::after{transform:translate(-50%,-50%) rotate(90deg)}
+.step-btn:hover .step-sign{background:var(--acc-soft)}
+.step-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.step.open .step-body{grid-template-rows:1fr}
+.step-inner{overflow:hidden;min-height:0}
+.step-inner p{margin:0 46px 22px 66px;font-size:14.5px;line-height:1.85;color:var(--soft);text-wrap:pretty}
+.step-inner p strong{color:var(--ink);font-weight:700}
+.step-inner code{font:600 12.5px/1 var(--mono);background:rgba(13,14,18,.06);padding:2px 5px;border-radius:4px;color:var(--ink);white-space:nowrap}
+.step-tags{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 46px 24px 66px}
+.step-tags span{font:600 10.5px/1 var(--mono);padding:6px 9px;border-radius:999px;background:#fff;border:1px solid var(--line-2);color:var(--soft);white-space:nowrap}
+
+/* ============ 页脚 ============ */
+.foot{position:relative;background-color:var(--dk);color:var(--dk-text);padding:clamp(64px,8vw,104px) 0 26px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M56 0H0V56' fill='none' stroke='%23ffffff' stroke-opacity='.045'/%3E%3C/svg%3E")}
+.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--acc)}
+.foot .kicker{color:#a9a2ff}
+.foot h2{margin-top:16px;font:900 clamp(34px,4.7vw,64px)/1.12 var(--serif);letter-spacing:-.02em;color:#fff;text-wrap:balance;will-change:transform}
+.foot-lead{margin-top:20px;max-width:40em;font-size:15.5px;line-height:1.85;color:var(--dk-soft);text-wrap:pretty}
+.foot-lead strong{color:#fff;font-weight:600}
+.foot-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn-light{background:#fff;border-color:#fff;color:var(--ink)}
+.btn-light:hover{background:#e6e4ff;border-color:#e6e4ff;transform:translateY(-2px)}
+.btn-outline-light{background:transparent;border-color:rgba(255,255,255,.42);color:#fff}
+.btn-outline-light:hover{background:rgba(255,255,255,.1);border-color:#fff;transform:translateY(-2px)}
+.foot-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(44px,5vw,64px);border-top:1px solid var(--dk-line);border-bottom:1px solid var(--dk-line)}
+.foot-meta div{padding:18px 20px 18px 0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.foot-meta div + div{padding-left:20px;border-left:1px solid var(--dk-line)}
+.foot-meta span{font:600 10px/1.3 var(--mono);letter-spacing:.08em;color:var(--dk-muted)}
+.foot-meta b{font:600 13px/1.45 var(--sans);color:#fff;text-wrap:pretty}
+.foot-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:22px;font:500 11.5px/1.5 var(--mono);color:var(--dk-muted)}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap}
+.foot-links a{text-decoration:none;transition:color .2s}
+.foot-links a:hover{color:#fff}
+
+/* 回到顶部 */
+.totop{position:fixed;right:20px;bottom:20px;z-index:80;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;border:1.5px solid var(--ink);display:grid;place-items:center;box-shadow:4px 4px 0 var(--acc);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s ease,transform .3s var(--ease),background-color .2s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--acc)}
+.totop svg{width:18px;height:18px}
+
+/* ============================================================
+   v4 主题：冷调紫白画布 + 分区分区色带 + 轻描边软投影
+   ============================================================ */
+.readbar i{background:var(--acc)}
+.topbar.is-scrolled{background:rgba(255,255,255,.84)}
+.brand-mark{box-shadow:none;border-radius:10px}
+.top-ver{display:none}
+.menu-btn{border:1px solid var(--line-2)}
+.mobile-menu{border-bottom:1px solid var(--line);box-shadow:0 26px 50px -24px rgba(14,15,50,.35)}
+
+/* 按钮：软投影代替硬投影 */
+.btn{border-width:1px;border-color:var(--line-2)}
+.btn-ink{background:var(--ink);border-color:var(--ink);box-shadow:0 10px 20px -12px rgba(12,13,30,.6)}
+.btn-ink:hover{background:var(--acc);border-color:var(--acc);box-shadow:0 14px 26px -12px rgba(73,59,240,.65)}
+.btn-acc{background:var(--acc);border-color:var(--acc);box-shadow:0 14px 28px -12px rgba(73,59,240,.75)}
+.btn-acc:hover{background:var(--acc-deep);border-color:var(--acc-deep);box-shadow:0 18px 34px -12px rgba(73,59,240,.8)}
+.btn-ghost{background:#fff;color:var(--ink);box-shadow:0 10px 22px -16px rgba(20,22,70,.5)}
+.btn-ghost:hover{background:#fff;border-color:var(--acc-soft);box-shadow:0 14px 26px -14px rgba(73,59,240,.45)}
+
+/* 首屏：淡紫画布 + 靛蓝网格 */
+.hero{background:var(--tint-1)}
+.hero-grid{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M56 0H0V56' fill='none' stroke='%23493bf0' stroke-opacity='.08'/%3E%3C/svg%3E")}
+.hero-badge{border:1px solid rgba(73,59,240,.22);background:#fff;box-shadow:0 8px 20px -12px rgba(50,40,160,.4)}
+.hero-sub{margin-top:22px;font:800 clamp(20px,2.05vw,27px)/1.42 var(--sans);letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.hero-lead{margin-top:14px}
+.hero-stats{border-top:1px solid var(--line-2)}
+.hero-stats span{font-size:13px;color:var(--muted)}
+.hv-frame{border:1px solid rgba(22,24,64,.10);border-radius:20px;box-shadow:0 0 0 6px rgba(73,59,240,.09),0 36px 70px -32px rgba(30,24,130,.5)}
+.win-top{border-bottom:1px solid var(--line)}
+.win-top i{border:0;background:#dcdcf0}
+.win-top i:first-child{background:var(--acc)}
+.fc{border:1px solid var(--line);border-radius:14px;box-shadow:0 22px 44px -20px rgba(24,20,100,.42)}
+.hero-reg{opacity:.34;color:var(--acc)}
+
+/* 流程走马灯：靛蓝底 */
+.ticker-band{background:var(--acc);border:0}
+.ticker-view::before,.ticker-view::after{background:var(--acc)}
+.ticker-group span{color:rgba(255,255,255,.94)}
+.ticker-group span i{color:#d6d2ff}
+.ticker-group span::after{background:rgba(255,255,255,.42)}
+.ticker-toggle{border-left:1px solid rgba(255,255,255,.25)}
+
+/* 分区色带 */
+.demo{background:#fff;padding:clamp(64px,7.4vw,104px) 0}
+.stations{background:var(--bg);padding:clamp(64px,7.4vw,104px) 0}
+.why{background:var(--tint-2);padding:clamp(64px,7.4vw,104px) 0}
+.shots{background:#fff;padding:clamp(64px,7.4vw,104px) 0}
+.install{background:var(--tint-3);border-top:0;padding:clamp(64px,7.4vw,104px) 0}
+
+/* 演示面板 */
+.demo-panel{border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh-pop)}
+.dp-bar{border-bottom:1px solid var(--line)}
+.dp-bar>i{border:0;background:#dcdcf0}
+.dp-bar>i:first-child{background:var(--acc)}
+.dp-left{border-right:1px solid var(--line)}
+.dp-input{background:#f6f6fd;border:1px solid var(--line-2)}
+.dp-input:focus-within{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-soft)}
+.dp-input .btn{box-shadow:0 10px 18px -10px rgba(73,59,240,.75)}
+.dp-paper{background:#f7f6ff}
+.dp-state,.dp-status{background:#ecebf7}
+.dp-thumb{border:1px solid var(--line-2);border-radius:10px}
+.dp-note{border:1px solid var(--line);border-left:3px solid var(--mint);border-radius:12px;box-shadow:none}
+
+/* 六站 */
+.st-item button:hover{background:#fff;border-color:var(--line)}
+.st-item.on button{background:var(--sc);border-color:var(--sc);color:#fff;box-shadow:0 14px 26px -14px var(--sc)}
+.st-item.on .n{background:rgba(255,255,255,.24);border-color:transparent}
+.st-item.on button:hover{background:var(--sc);border-color:var(--sc);color:#fff}
+.viz{border:1px solid var(--line);border-radius:18px;box-shadow:0 0 0 5px var(--sc-soft),var(--sh-card)}
+.m-chrome{border-bottom:1px solid var(--line)}
+.m-chrome>i{border:0;background:#dcdcf0}
+.m-chrome>i:first-child{background:var(--sc)}
+.f-input,.seg,.cmp,.flow-node{border-width:1px;border-color:var(--line-2);background:#f6f6fd}
+.f-input{padding:9px 9px 9px 12px}
+.seg{background:#f1f0fb}
+.cmp-before{background:#eae9f8}
+.cmp-before .cmp-tag{background:#dcdbf0;color:#4b4f68}
+.cmp-knob{box-shadow:0 8px 18px -6px rgba(12,13,30,.55)}
+.flow-node.now{background:var(--sc);border-color:var(--sc)}
+
+/* 对比 */
+.why-table{border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh-pop)}
+.why-headrow{border-bottom:1px solid var(--line)}
+.why-h.old{background:#f2f1fa;color:var(--soft)}
+.why-h.new{border-left:1px solid var(--ink)}
+.why-cell.new{border-left:1px solid var(--line)}
+.why-pair:hover .why-cell.old,.why-pair:focus-within .why-cell.old{background:#f7f6fd}
+.why-pair:hover .why-cell.new,.why-pair:focus-within .why-cell.new{background:#f0edff}
+
+/* 后台截图 */
+.gal-open-btn{border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh-pop)}
+.gal-open-btn:hover{transform:translateY(-3px);box-shadow:0 1px 2px rgba(18,20,70,.05),0 38px 72px -30px rgba(28,24,110,.5)}
+.gal-bar{border-bottom:1px solid var(--line)}
+.gal-bar i{border:0;background:#dcdcf0}
+.gal-bar i:first-child{background:var(--acc)}
+.gal-zoom{border:1px solid var(--line-2)}
+.gal-img{background:#f4f5fc}
+.gal-thumbs button:hover{background:#f7f6ff}
+.gal-thumbs button.on{background:#f1efff;border-color:var(--acc-soft);box-shadow:none}
+
+/* 安装 */
+.env-card{border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-card)}
+.steps{border-top:1px solid var(--line-2)}
+.step{border-bottom:1px solid var(--line)}
+.step-sign{border:1px solid var(--line-2)}
+.step-btn:hover .step-sign{background:var(--acc-soft);border-color:var(--acc-soft)}
+.step-tags span{background:#fff;border-color:var(--line)}
+
+/* 页脚 */
+.foot .lnk{text-decoration-color:#a9a2ff}
+.foot-meta{grid-template-columns:repeat(3,1fr)}
+.foot-meta div:nth-child(1){padding-left:0}
+.totop{box-shadow:0 12px 24px -10px rgba(12,13,30,.55)}
+.toast{box-shadow:0 20px 40px -16px rgba(12,13,30,.6)}
+
+/* ============ 响应式 ============ */
+@media (max-width:1180px){
+  .brand-text small{display:none}
+  .brand-text b{font-size:15px}
+  .nav a{padding:9px 9px}
+  .nav a::after{left:9px;right:9px}
+}
+@media (max-width:1020px){
+  .nav{display:none}
+  .menu-btn{display:grid}
+  .mobile-menu{display:block}
+  .top-act{margin-left:auto}
+  .hero-in{grid-template-columns:1fr;gap:44px}
+  .hero-lead{max-width:40em}
+  .hero-visual{max-width:680px;width:100%;margin-inline:auto;transform:none !important}
+  .st-layout{grid-template-columns:1fr}
+  .st-rail{top:64px;z-index:40;flex-direction:row;align-items:center;gap:10px;background:var(--bg);padding:10px 0 10px;border-bottom:1px solid var(--line);box-shadow:0 8px 12px -10px rgba(13,14,18,.25)}
+  .st-ring{display:none}
+  .st-list{position:relative;flex-direction:row;gap:6px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:1px}
+  .st-list::-webkit-scrollbar{display:none}
+  .st-item button{padding:6px 12px 6px 7px;border-radius:12px}
+  .st-item .n{width:24px;height:24px;font-size:10px;border-radius:7px}
+  .st-item b{font-size:13px}
+  .st-item.on button{transform:none;box-shadow:0 10px 20px -12px var(--sc)}
+  .st{grid-template-columns:1fr;gap:26px}
+  .st .viz{max-width:560px;width:100%}
+  .gal{grid-template-columns:1fr}
+  .gal-thumbs{flex-direction:row;overflow-x:auto;scrollbar-width:thin;gap:8px;padding:2px 2px 10px;scroll-snap-type:x proximity}
+  .gal-thumbs li{flex:0 0 auto;scroll-snap-align:start}
+  .gal-thumbs button{grid-template-columns:64px auto;padding:6px;min-width:150px}
+  .gal-thumbs img{width:64px;height:44px}
+  .inst-grid{grid-template-columns:1fr;gap:36px}
+  .env-card{max-width:560px}
+}
+@media (max-width:860px){
+  .dp-body{grid-template-columns:1fr}
+  .dp-left{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media (max-width:760px){
+  .foot-meta{grid-template-columns:1fr 1fr}
+  .foot-meta div:nth-child(3){padding-left:0;border-left:0;grid-column:1/-1}
+  .foot-meta div:nth-child(n+3){border-top:1px solid var(--dk-line)}
+  .hero-stats{grid-template-columns:repeat(2,auto);row-gap:18px}
+  .fc-2{display:none}
+  .why-headrow{display:none}
+  .why-pair{grid-template-columns:1fr}
+  .why-cell{border-left:0 !important;grid-template-areas:"tag tag" "i p";row-gap:4px}
+  .why-cell::before{content:attr(data-tag);grid-area:tag;font:600 10px/1 var(--mono);letter-spacing:.08em;color:var(--muted)}
+  .why-cell i{grid-area:i}
+  .why-cell p{grid-area:p}
+  .why-cell.new{border-top:1px dashed var(--line-2);background:#fbfbfe}
+  .why-pair:hover .why-cell.new,.why-pair:focus-within .why-cell.new{background:var(--acc-tint)}
+}
+@media (max-width:640px){
+  .toast{bottom:94px;align-items:flex-start;padding:13px 16px 13px 14px;font-size:12.5px}
+  .toast svg{margin-top:2px}
+  .foot-bar{padding-right:54px}
+  .top-ver{display:none}
+  .hero{padding-top:96px}
+  .hero-badge{font-size:10.5px;padding:7px 12px 7px 10px}
+  .hb-full{display:none}
+  .hb-short{display:inline}
+  .hero h1{margin-top:20px}
+  .hero-lead{font-size:15.5px}
+  .hero-cta .btn{flex:1;min-width:150px;padding:0 16px}
+  .hero-visual{padding:10px 8px 14px 4px}
+  .hv-frame{box-shadow:0 0 0 4px rgba(73,59,240,.09),0 26px 50px -26px rgba(30,24,130,.5)}
+  .fc{display:none}
+  .ticker-band{height:52px}
+  .ticker-toggle span{display:none}
+  .ticker-toggle{padding:0 14px}
+  .demo-panel{box-shadow:var(--sh-card);border-radius:18px}
+  .dp-form{padding:14px 14px 10px}
+  .dp-steps{padding:6px 14px 16px}
+  .dp-paper{padding:14px}
+  .dp-input input{font-size:12px}
+  .step-btn{grid-template-columns:40px minmax(0,1fr) 30px}
+  .step-inner p{margin:0 10px 18px 52px}
+  .step-tags{margin:-2px 10px 20px 52px}
+  .lb-stage{position:relative;grid-template-columns:1fr;padding:10px}
+  .lb-nav{position:absolute;top:50%;z-index:2;width:40px;height:40px;margin-top:-20px;background:rgba(11,12,17,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  #lbPrev{left:16px}
+  #lbNext{right:16px}
+  .flow{gap:4px}
+  .flow-node{padding:7px 4px;font-size:11px}
+  .flow-arrow{display:none}
+  .time-card{grid-template-columns:1fr;text-align:left}
+  .time-shift{justify-self:start}
+  .kv-row{grid-template-columns:46px minmax(0,1fr)}
+  .kv-row em{display:none}
+  .m-tags{gap:5px}
+}
+@media (max-width:430px){
+  .hero-stats{grid-template-columns:repeat(2,auto)}
+  .gal-open-btn{box-shadow:var(--sh-card)}
+  .viz{box-shadow:0 0 0 4px var(--sc-soft),var(--sh-card)}
+  .q-grid{gap:7px}
+  .media-row b{font-size:10.5px}
+  .dp-samples button{font-size:10.5px}
+  .why-table{box-shadow:var(--sh-card)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .js .hero h1 .line>span,.js .hero-fade,.js .rv,.js .st .st-head,.js .st .viz{opacity:1 !important;transform:none !important}
+  .st.in .bar u,.q .bar u{width:var(--w)}
+  .hv-tilt,.fc,.hero-reg,.hero-grid{transform:none !important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<div class="readbar" aria-hidden="true"><i id="readBar"></i></div>
+
+<!-- ============ 顶栏 ============ -->
 <header class="topbar" id="topbar">
-  <div class="top-in">
-    <a class="brand" href="../../../" aria-label="AI Era Site">
+  <div class="topbar-in">
+    <a class="brand" href="#top" aria-label="Auto Publisher by AI Era Site 首页">
       <span class="brand-mark" aria-hidden="true">A</span>
-      <span class="brand-text"><b>AI Era Site</b><small>aierasite.com</small></span>
+      <span class="brand-text"><b>Auto Publisher</b><small>by AI Era Site</small></span>
     </a>
-    <div class="top-right">
-      <a class="top-link" href="../../../wordpress/plugins/butler/" data-i18n="navPlugin">插件预览</a>
-      <div class="lang" data-lang>
-        <button class="lang-btn" type="button" data-lang-btn aria-haspopup="listbox" aria-expanded="false" aria-label="切换语言">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/></svg>
-          <span data-lang-current>简体中文</span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="lang-menu" data-lang-menu role="listbox" aria-label="语言"></div>
-      </div>
-      <span class="status-pill"><i></i><span data-i18n="status">网站建设中</span></span>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#top" data-nav="top" class="on" aria-current="location">首屏</a>
+      <a href="#demo" data-nav="demo">试一下</a>
+      <a href="#flow" data-nav="flow">流水线</a>
+      <a href="#why" data-nav="why">对比</a>
+      <a href="#shots" data-nav="shots">截图</a>
+      <a href="#install" data-nav="install">安装</a>
+      <a class="nav-home" href="https://aierasite.com/" target="_blank" rel="noopener noreferrer" title="AI Era Site 官网首页">官网
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </nav>
+    <div class="top-act">
+      <a class="btn btn-sm btn-ink magnet" href="#install">四步安装
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </div>
 </header>
-
-<main class="ph" id="main">
-  <div class="container ph-in">
-    <span class="ph-code" aria-hidden="true">BUILDING</span>
-    <span class="k-label" data-i18n="phLabel">页面建设中</span>
-    <h1><span data-i18n-page>Auto Publisher by AI Era Site</span><em data-i18n="phTitle">还在施工</em></h1>
-    <p class="ph-desc" data-i18n="phDesc">这个栏目还没建好。先回首页看看，或者去预览已经开放的 Butler 插件介绍页。</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="../../../"><span data-i18n="phHome">返回首页</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn btn-ghost" href="../../../wordpress/plugins/butler/"><span data-i18n="phButler">查看 Butler 插件页</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <div class="ph-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="ph-note" data-i18n="phNote">首页和插件介绍页已开放，其余页面陆续补齐。</p>
+<nav class="mobile-menu" id="mobileMenu" aria-label="移动端导航">
+  <a href="#top">首屏<span>01</span></a>
+  <a href="#demo">试一下<span>02</span></a>
+  <a href="#flow">流水线<span>03</span></a>
+  <a href="#why">对比<span>04</span></a>
+  <a href="#shots">截图<span>05</span></a>
+  <a href="#install">安装<span>06</span></a>
+  <a class="mm-home" href="https://aierasite.com/" target="_blank" rel="noopener noreferrer">访问 AI Era Site 官网<span>↗</span></a>
+  <div class="mm-cta">
+    <a class="btn btn-ink" href="#install">四步安装</a>
+    <a class="btn btn-ghost" href="#demo">亲手试一下</a>
   </div>
+</nav>
+
+<main id="main">
+
+<!-- ============ 首屏 ============ -->
+<section class="hero" id="top">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="container hero-in">
+    <div class="hero-copy">
+      <span class="hero-badge hero-fade" style="--d:.05s"><i aria-hidden="true"></i><span class="hb-full">WordPress 插件 · 需先装 <a class="lnk" href="https://aierasite.com/wordpress/plugins/butler/" target="_blank" rel="noopener noreferrer">Butler by AI Era Site</a></span><span class="hb-short">WP 插件 · <a class="lnk" href="https://aierasite.com/wordpress/plugins/butler/" target="_blank" rel="noopener noreferrer">需先装 Butler</a></span></span>
+      <h1 id="heroTitle">
+        <span class="line"><span style="--d:.12s">WordPress</span></span>
+        <span class="line"><span style="--d:.22s">文章<mark>采集</mark>插件</span></span>
+      </h1>
+      <p class="hero-sub hero-fade" style="--d:.30s">贴一个列表页网址，文章自动采回来、改好、定时发出去。</p>
+      <p class="hero-lead hero-fade" style="--d:.36s"><strong>Auto Publisher</strong> 是 <a class="lnk" href="https://aierasite.com/wordpress/plugins/butler/" target="_blank" rel="noopener noreferrer">Butler by AI Era Site</a> 的采集插件，把 AI 接进了整条采集流程：自动认出文章和下一页，定时抓回来、去广告抽正文、照你的口吻伪原创、图片存进媒体库，再排在原文发布之前发出去。<strong>不用写规则，不用配代理，装上就自动跑。</strong></p>
+      <div class="hero-cta hero-fade" style="--d:.44s">
+        <a class="btn btn-acc magnet" href="#demo">亲手试一下
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </a>
+        <a class="btn btn-ghost magnet" href="#shots">看后台长什么样
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button class="btn btn-ghost magnet js-gh" type="button" aria-haspopup="true">
+          <svg class="gh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+          GitHub 下载
+        </button>
+      </div>
+      <div class="hero-stats hero-fade" style="--d:.54s" aria-label="功能数字">
+        <div><span>个网址就能开工</span><b data-count="1">1</b></div>
+        <div><span>条采集规则要写</span><b data-count="0">0</b></div>
+        <div><span>档伪原创强度</span><b data-count="3">3</b></div>
+        <div><span>小时，早于原文发布</span><b>6–72</b></div>
+      </div>
+    </div>
+
+    <div class="hero-visual" id="heroVisual">
+      <span class="hero-reg reg-a" aria-hidden="true"></span>
+      <span class="hero-reg reg-b" aria-hidden="true"></span>
+      <div class="hv-stage">
+        <div class="hv-tilt" id="hvTilt">
+          <div class="hv-frame">
+            <div class="win-top">
+              <i></i><i></i><i></i>
+              <span>wp-admin / 自动采编 / 概览</span>
+              <em><i></i>LIVE</em>
+            </div>
+            <img src="assets/img/overview.webp" alt="Auto Publisher 后台概览页：今日费用、Token、采集与待发布卡片，14 天趋势、任务构成、阶段漏斗和质量雷达" width="1440" height="968" fetchpriority="high" decoding="async">
+          </div>
+        </div>
+        <div class="fc fc-1" aria-hidden="true">
+          <small>今天的 AI 花费</small>
+          <b>¥0.00<em>/ 上限 ¥5.00</em></b>
+        </div>
+        <div class="fc fc-2" aria-hidden="true">
+          <small>改写质检 · 最近 50 篇</small>
+          <div class="qmini">
+            <span><b>45%</b>相似度原创</span>
+            <span><b>98%</b>事实留存</span>
+            <span><b>100%</b>去 AI 味</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 流程走马灯 ============ -->
+<section class="ticker-band" id="tickerBand" aria-label="采编流程">
+  <div class="ticker-view" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <div class="ticker-group">
+        <span><i>01</i>贴上列表页</span><span><i>02</i>认出 20 篇文章</span><span><i>03</i>找到下一页</span><span><i>04</i>排进任务队列</span><span><i>05</i>抓回原文</span><span><i>06</i>剔掉评论和广告</span><span><i>07</i>抽出正文</span><span><i>08</i>对照站长画像</span><span><i>09</i>伪原创改写</span><span><i>10</i>核对事实</span><span><i>11</i>图片存进媒体库</span><span><i>12</i>先存草稿</span><span><i>13</i>排在原文前面</span><span><i>14</i>定时发布</span><span><i>15</i>推送 SEO</span><span><i>16</i>推送封面</span>
+      </div>
+      <div class="ticker-group">
+        <span><i>01</i>贴上列表页</span><span><i>02</i>认出 20 篇文章</span><span><i>03</i>找到下一页</span><span><i>04</i>排进任务队列</span><span><i>05</i>抓回原文</span><span><i>06</i>剔掉评论和广告</span><span><i>07</i>抽出正文</span><span><i>08</i>对照站长画像</span><span><i>09</i>伪原创改写</span><span><i>10</i>核对事实</span><span><i>11</i>图片存进媒体库</span><span><i>12</i>先存草稿</span><span><i>13</i>排在原文前面</span><span><i>14</i>定时发布</span><span><i>15</i>推送 SEO</span><span><i>16</i>推送封面</span>
+      </div>
+    </div>
+  </div>
+  <button class="ticker-toggle" id="tickerToggle" type="button" aria-pressed="false" aria-label="暂停滚动">
+    <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
+    <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
+    <span id="tickerLabel">暂停</span>
+  </button>
+</section>
+
+<!-- ============ 亲手试一下（交互演示） ============ -->
+<section class="demo" id="demo">
+  <div class="container">
+    <header class="sec-head rv">
+      <h2>贴个网址，看它把一篇稿子跑完</h2>
+      <p>示例数据，不会真去抓站；换个网址或点「开始采集」都能跑。</p>
+    </header>
+
+    <div class="demo-panel rv" id="demoPanel">
+      <div class="dp-bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>自动采编 · 演示</span><span class="dp-state" id="demoState" data-k="idle">还没开始</span></div>
+      <div class="dp-body">
+        <div class="dp-left">
+          <form class="dp-form" id="demoForm" novalidate autocomplete="off">
+            <label class="f-label" for="demoUrl">文章列表页地址</label>
+            <div class="dp-input">
+              <input id="demoUrl" name="url" type="text" inputmode="url" value="https://blog.example.com/posts" spellcheck="false" autocomplete="off" aria-label="文章列表页地址">
+              <button class="btn btn-acc btn-sm" id="demoRun" type="submit">开始采集</button>
+            </div>
+            <div class="dp-samples"><span>换个站试试：</span>
+              <button type="button" data-u="https://blog.example.com/posts" class="on">技术博客</button>
+              <button type="button" data-u="https://note.example.org/articles">站长笔记</button>
+              <button type="button" data-u="https://news.example.net/guides">游戏资讯</button>
+            </div>
+          </form>
+          <div class="dp-prog" aria-hidden="true"><i id="demoProg"></i></div>
+          <ol class="dp-steps" id="demoSteps">
+            <li><span class="st-ic" aria-hidden="true"></span><div><b>打开列表页</b><em></em></div></li>
+            <li><span class="st-ic" aria-hidden="true"></span><div><b>抓回第一篇</b><em></em></div></li>
+            <li><span class="st-ic" aria-hidden="true"></span><div><b>照你的口吻改写</b><em></em></div></li>
+            <li><span class="st-ic" aria-hidden="true"></span><div><b>处理配图</b><em></em></div></li>
+            <li><span class="st-ic" aria-hidden="true"></span><div><b>排发布时间</b><em></em></div></li>
+            <li><span class="st-ic" aria-hidden="true"></span><div><b>写入草稿</b><em></em></div></li>
+          </ol>
+        </div>
+        <div class="dp-paper" id="demoPaper">
+          <div class="dp-paper-top">
+            <span class="dp-src"><i aria-hidden="true"></i><span id="demoSite">blog.example.com</span></span>
+            <span class="dp-status" id="demoStatus" data-k="idle">等待开始</span>
+          </div>
+          <div class="dp-idle" id="demoIdle">
+            <i class="dp-sk" style="width:88%"></i><i class="dp-sk" style="width:62%"></i><i class="dp-sk" style="width:74%"></i>
+            <p>贴个网址点一下，采回来的稿子会一条条出现在这里。</p>
+          </div>
+          <div class="dp-done" id="demoDone" hidden>
+            <div class="dp-block" id="demoTitleWrap">
+              <span class="dp-flag">改写后的标题</span>
+              <h3 class="dp-title" id="demoTitle"></h3>
+              <div class="m-tags" id="demoTags"></div>
+            </div>
+            <div class="dp-block" id="demoMediaWrap">
+              <span class="dp-flag">媒体库</span>
+              <div class="dp-media">
+                <span class="dp-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg></span>
+                <span class="dp-thumb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg></span>
+                <span class="dp-thumb cv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg></span>
+                <span class="dp-media-note"><b id="demoMediaName">cover-01.webp 等 3 张</b><em>已存入媒体库 · 2 张无效图片已过滤</em></span>
+              </div>
+            </div>
+            <div class="dp-block" id="demoTimeWrap">
+              <span class="dp-flag">发布时间</span>
+              <div class="time-card">
+                <div><small>原文发布</small><b id="demoSrcTime">12-26 18:40</b></div>
+                <span class="time-shift" id="demoLead">提前 33h10m</span>
+                <div><small>计划发布</small><b id="demoPlanTime">12-25 09:30</b></div>
+                <em>再和站里已有排期错开 ±15 分钟 · 每个来源每天最多 3 篇</em>
+              </div>
+            </div>
+            <p class="dp-note" id="demoNote" hidden></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 六站流水线 ============ -->
+<section class="stations" id="flow">
+  <div class="container">
+    <header class="sec-head rv">
+      <h2>六站，一步都不用手动</h2>
+      <p>每一站都能在后台看到进度、日志和花了多少钱。</p>
+    </header>
+
+    <div class="st-layout">
+      <aside class="st-rail" aria-label="流程站点">
+        <div class="st-ring" aria-hidden="true">
+          <svg viewBox="0 0 92 92">
+            <circle class="ring-track" cx="46" cy="46" r="39"></circle>
+            <circle class="ring-prog" id="ringProg" cx="46" cy="46" r="39" transform="rotate(-90 46 46)"></circle>
+          </svg>
+          <div class="st-ring-txt"><b id="ringNum">01</b><small>/ 06</small></div>
+        </div>
+        <ol class="st-list" id="stList" role="tablist" aria-label="六个站点" aria-orientation="vertical">
+          <li class="st-item on" role="none" style="--sc:#493bf0;--sc-soft:#e3e0ff"><button type="button" role="tab" id="stTab-0" aria-controls="st-1" aria-selected="true" tabindex="0" data-i="0"><span class="n">01</span><b>贴网址</b></button></li>
+          <li class="st-item" role="none" style="--sc:#0a85c4;--sc-soft:#dff1fa"><button type="button" role="tab" id="stTab-1" aria-controls="st-2" aria-selected="false" tabindex="-1" data-i="1"><span class="n">02</span><b>抓取</b></button></li>
+          <li class="st-item" role="none" style="--sc:#c06a12;--sc-soft:#fbead8"><button type="button" role="tab" id="stTab-2" aria-controls="st-3" aria-selected="false" tabindex="-1" data-i="2"><span class="n">03</span><b>抽正文</b></button></li>
+          <li class="st-item" role="none" style="--sc:#a130b2;--sc-soft:#f6e2f7"><button type="button" role="tab" id="stTab-3" aria-controls="st-4" aria-selected="false" tabindex="-1" data-i="3"><span class="n">04</span><b>伪原创</b></button></li>
+          <li class="st-item" role="none" style="--sc:#0d9166;--sc-soft:#dff3ea"><button type="button" role="tab" id="stTab-4" aria-controls="st-5" aria-selected="false" tabindex="-1" data-i="4"><span class="n">05</span><b>存图</b></button></li>
+          <li class="st-item" role="none" style="--sc:#14151a;--sc-soft:#e3e5eb"><button type="button" role="tab" id="stTab-5" aria-controls="st-6" aria-selected="false" tabindex="-1" data-i="5"><span class="n">06</span><b>排期发布</b></button></li>
+        </ol>
+      </aside>
+
+      <div class="st-main" id="stMain">
+
+        <!-- 01 -->
+        <article class="st active" id="st-1" role="tabpanel" aria-labelledby="stTab-0" tabindex="0" style="--sc:#493bf0;--sc-soft:#e3e0ff" data-station="0">
+          <div class="st-head">
+            <span class="st-kicker"><i>01</i>贴网址</span>
+            <h3>贴一个列表页，<br>它自己认出文章和下一页</h3>
+            <p class="st-p">不用写规则。把对方网站的文章列表页地址粘进来，点一下「测试识别」，插件自己找出文章和翻页链接；分类、草稿还是定时、多久跑一次，一张表单填完。</p>
+            <ul class="st-list2">
+              <li>自动识别列表条目和下一页，先测试再保存</li>
+              <li>需要登录才能看全文的站，填一条 Cookie 就行，<strong>AES-256 加密</strong>保存</li>
+              <li>认错了可以手填 XPath / CSS 选择器，比如 <code>h2.title &gt; a</code></li>
+            </ul>
+          </div>
+          <div class="viz" role="img" aria-label="新建采集源示意：填入列表页地址，识别到 20 条每页和下一页，发布模式为自动定时发布">
+            <div class="m-chrome"><i></i><i></i><i></i><span>后台 / 新建采集源</span><em>测试识别</em></div>
+            <div class="m-body">
+              <span class="f-label">列表页 URL</span>
+              <div class="f-input"><span>https://blog.example.com/posts</span><b class="f-go">识别</b></div>
+              <div class="detect">
+                <div class="detect-top"><b>识别到 20 条 / 页</b><span class="pill ok">翻页 · 下一页</span></div>
+                <div class="d-row"><i class="d-thumb"></i><div><b style="--w:72%"></b><em></em></div></div>
+                <div class="d-row"><i class="d-thumb" style="--w:72%"></i><div><b style="--w:58%"></b><em></em></div></div>
+                <div class="d-row"><i class="d-thumb"></i><div><b style="--w:66%"></b><em></em></div></div>
+              </div>
+              <div class="m-tags"><span class="pill">每 60 分钟</span><span class="pill acc">自动定时发布</span><span class="pill">Cookie · AES-256</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="st" id="st-2" role="tabpanel" aria-labelledby="stTab-1" tabindex="0" style="--sc:#0a85c4;--sc-soft:#dff1fa" data-station="1">
+          <div class="st-head">
+            <span class="st-kicker"><i>02</i>抓取</span>
+            <h3>UA、代理、限速都内置，<br>不用再装一堆采集插件</h3>
+            <p class="st-p">内置 20 条浏览器 UA 和本地代理池，按域名限速；被拦就退避重试，不把对方站打挂，也不容易被封。</p>
+            <ul class="st-list2">
+              <li><strong>20 条内置 UA</strong>，自己加的可以随时停用或删掉</li>
+              <li>代理池按延迟和成功率自动挑，支持逐条测速</li>
+              <li>被拦自动退避重试，robots.txt 想开就开</li>
+            </ul>
+          </div>
+          <div class="viz" role="img" aria-label="抓取请求示意：使用 Chrome 131 UA、本地缓存代理 104 毫秒，开启 robots 缓存与域名节流">
+            <div class="m-chrome"><i></i><i></i><i></i><span>抓取请求</span><em>200 OK</em></div>
+            <div class="m-body">
+              <div class="req-head"><b>GET</b><span>/posts?page=2</span><em>1.18s</em></div>
+              <div class="kv-row"><span>UA</span><b>Chrome 131 · Windows</b><em>20 分钟内复用</em></div>
+              <div class="kv-row"><span>代理</span><b>https · 104ms</b><em>本地缓存池</em></div>
+              <div class="kv-row"><span>robots</span><b>已开启 · 缓存 24h</b><em>禁止路径跳过</em></div>
+              <div class="kv-row"><span>节流</span><b>域名退避 0</b><em>被拦自动冷却</em></div>
+              <div class="lat"><div class="lat-bar"><i style="width:22%"></i></div><span>30 个可用 · 平均 104ms</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="st" id="st-3" role="tabpanel" aria-labelledby="stTab-2" tabindex="0" style="--sc:#c06a12;--sc-soft:#fbead8" data-station="2">
+          <div class="st-head">
+            <span class="st-kicker"><i>03</i>抽正文</span>
+            <h3>只要正文，<br>评论、广告、相关阅读全扔掉</h3>
+            <p class="st-p">先找出正文主体，再把评论、分享、广告、推荐位和订阅框剔掉，开头结尾切多了还会补回来。</p>
+            <ul class="st-list2">
+              <li>保留标题、段落、列表、引用和图片位置</li>
+              <li>评论、相关阅读、订阅框、广告这些噪声块全部剔除</li>
+              <li>站内发过的、队列里排着的，<strong>SimHash 查重</strong>后直接跳过</li>
+            </ul>
+          </div>
+          <div class="viz" role="img" aria-label="正文抽取示意：保留正文 12 段与 4 张配图，剔除评论、相关阅读、广告与订阅框，查重通过">
+            <div class="m-chrome"><i></i><i></i><i></i><span>正文抽取</span><em>1,842 字 · 4 图</em></div>
+            <div class="m-body">
+              <div class="dom-row keep"><span class="dom-tag">保留</span><b>正文 12 段</b><i style="width:34%"></i></div>
+              <div class="dom-row keep"><span class="dom-tag">保留</span><b>配图 ×4 · 占位</b><i style="width:22%"></i></div>
+              <div class="dom-row drop"><span class="dom-tag">剔除</span><b>评论 38 条</b></div>
+              <div class="dom-row drop"><span class="dom-tag">剔除</span><b>相关阅读 · 推荐位</b></div>
+              <div class="dom-row drop"><span class="dom-tag">剔除</span><b>广告 · 订阅框</b></div>
+              <div class="dom-foot"><span class="pill ok">查重通过</span><em>SimHash · 站内与队列</em></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="st" id="st-4" role="tabpanel" aria-labelledby="stTab-3" tabindex="0" style="--sc:#a130b2;--sc-soft:#f6e2f7" data-station="3">
+          <div class="st-head">
+            <span class="st-kicker"><i>04</i>伪原创</span>
+            <h3>照你的口吻改一遍，<br>事实一条不动</h3>
+            <p class="st-p">改写前先读主插件里存的站长画像和表达样本，再按轻 / 中 / 深三档重写。数字、日期、人名、术语先抽成事实清单保护起来，三档都不许改事实。</p>
+            <ul class="st-list2">
+              <li>三档力度：轻档换句式，中档重组句段，深档重排结构</li>
+              <li>改完逐条核对事实，留存不达标直接重写</li>
+              <li>顺手自检：篇幅、句级重合、去 AI 味，一项不过就复写</li>
+              <li>自动生成改写标题、摘要和标签</li>
+            </ul>
+          </div>
+          <div class="viz" id="vizRewrite" role="img" aria-label="伪原创示意：可切换轻中深三档，拖动中线对比原文和改写后，下方是句级重合、事实留存、去 AI 味三项质检示例">
+            <div class="m-chrome"><i></i><i></i><i></i><span>站长画像改写</span><em id="rwTag">档位 · 中</em></div>
+            <div class="m-body">
+              <div class="seg" role="group" aria-label="改写档位">
+                <button type="button" data-lv="light" aria-pressed="false">轻</button>
+                <button type="button" data-lv="medium" class="on" aria-pressed="true">中</button>
+                <button type="button" data-lv="deep" aria-pressed="false">深</button>
+              </div>
+              <p class="seg-desc" id="rwDesc">重写句子结构，可以调换 1–2 处非关键段落。</p>
+              <div class="cmp" id="cmp" style="--p:52%">
+                <div class="cmp-after"><span class="cmp-tag">改写后</span><p id="cmpAfter"></p></div>
+                <div class="cmp-before"><span class="cmp-tag">原文</span><p id="cmpBefore"></p></div>
+                <span class="cmp-line" aria-hidden="true"></span>
+                <button class="cmp-knob" id="cmpKnob" type="button" role="slider" aria-label="拖动对比原文和改写后" aria-valuemin="6" aria-valuemax="94" aria-valuenow="52"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></button>
+              </div>
+              <p class="cmp-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>按住中间的圆点左右拖，看改之前和改之后</p>
+              <div class="q-grid" aria-label="质检示例数据">
+                <div class="q"><span>句级重合</span><b id="qmOverlap">26%</b><div class="bar"><u id="qbOverlap" style="--w:26%"></u></div></div>
+                <div class="q"><span>事实留存</span><b id="qmFact">100%</b><div class="bar"><u id="qbFact" style="--w:100%"></u></div></div>
+                <div class="q"><span>去 AI 味</span><b id="qmAi">通过</b><div class="bar"><u id="qbAi" style="--w:100%"></u></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="st" id="st-5" role="tabpanel" aria-labelledby="stTab-4" tabindex="0" style="--sc:#0d9166;--sc-soft:#dff3ea" data-station="4">
+          <div class="st-head">
+            <span class="st-kicker"><i>05</i>存图</span>
+            <h3>图片存到自己站里，<br>不怕对方哪天删图</h3>
+            <p class="st-p">正文图片和原文封面都会下载进你的媒体库，统计像素、二维码、头像这类没用的图自动过滤；单张失败只记一笔，不会卡住整篇。</p>
+            <ul class="st-list2">
+              <li>正文图按顺序下载，原文封面单独存一张</li>
+              <li>自动过滤统计像素、追踪图、二维码、头像</li>
+              <li>封面回写给主插件的自动封面队列，不用重复上传</li>
+            </ul>
+          </div>
+          <div class="viz" role="img" aria-label="配图本地化示意：两张正文图入库，统计像素和二维码跳过，封面已就绪">
+            <div class="m-chrome"><i></i><i></i><i></i><span>配图本地化</span><em>成功 2 · 跳过 2</em></div>
+            <div class="m-body">
+              <div class="media-row">
+                <span class="media-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg></span>
+                <div><b>cover-01.webp</b><em>uploads/2026/12/ · 48 KB</em></div><span class="pill ok">已入库</span>
+              </div>
+              <div class="media-row">
+                <span class="media-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg></span>
+                <div><b>desk-setup.webp</b><em>uploads/2026/12/ · 36 KB</em></div><span class="pill ok">已入库</span>
+              </div>
+              <div class="media-row skip">
+                <span class="media-thumb x" aria-hidden="true">×</span>
+                <div><b>pixel.gif</b><em>统计像素 · 跳过</em></div><span class="pill drop">跳过</span>
+              </div>
+              <div class="media-row skip">
+                <span class="media-thumb x" aria-hidden="true">×</span>
+                <div><b>qrcode.png</b><em>二维码 · 跳过</em></div><span class="pill drop">跳过</span>
+              </div>
+              <div class="dom-foot"><span class="pill acc">封面已就绪</span><em>等待主插件封面队列接管</em></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06 -->
+        <article class="st" id="st-6" role="tabpanel" aria-labelledby="stTab-5" tabindex="0" style="--sc:#14151a;--sc-soft:#e3e5eb" data-station="5">
+          <div class="st-head">
+            <span class="st-kicker"><i>06</i>排期发布</span>
+            <h3>发布时间，<br>排在原文发布之前</h3>
+            <p class="st-p">每篇稿子的发布时间，取原文发布时间前 6–72 小时里的一个随机点，再和站里已有排期错开 ±15 分钟。新来源默认先存草稿，连续 3 篇过检自动转定时发布。</p>
+            <ul class="st-list2">
+              <li>单来源每天最多 3 篇，全站每天最多 5 篇</li>
+              <li>SEO 和封面任务推给主插件排队处理，回执来了自动更新状态</li>
+              <li>晋级 / 降级门槛、日上限都能按自己站点的情况改</li>
+            </ul>
+          </div>
+          <div class="viz" role="img" aria-label="排期发布示意：草稿连过 3 篇晋级定时发布，原文时间前移 33 小时 10 分，SEO 与封面任务节流推送并等待主插件回执">
+            <div class="m-chrome"><i></i><i></i><i></i><span>发布编排</span><em>草稿 → 定时</em></div>
+            <div class="m-body">
+              <div class="flow">
+                <span class="flow-node">草稿<small>连过 3 篇</small></span>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <span class="flow-node now">已晋级<small>自动定时</small></span>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <span class="flow-node">定时中<small>12-25 09:30</small></span>
+              </div>
+              <div class="time-card">
+                <div><small>原文发布</small><b>12-26 18:40</b></div>
+                <span class="time-shift">提前 33h10m</span>
+                <div><small>计划发布</small><b>12-25 09:30</b></div>
+                <em>错开 ±15 分钟 · 单来源 3 篇 / 天 · 全站 5 篇 / 天</em>
+              </div>
+              <div class="push-list">
+                <div class="push-row"><b>SEO 任务</b><span>#482 · 已推送</span><em class="ok"><i></i>主插件回执</em></div>
+                <div class="push-row"><b>自动封面</b><span>节流队列 · 每批 3 条</span><em class="wait"><i></i>等待回执</em></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 对比 ============ -->
+<section class="why" id="why">
+  <div class="container">
+    <header class="sec-head rv">
+      <h2>不光抓得到，还要发出去像你写的</h2>
+      <p>老式采集器把字搬过来就算完事，伪原创、配图、排时间还得自己补。这里全接上了。</p>
+    </header>
+
+    <div class="why-table rv" id="whyTable">
+      <div class="why-headrow">
+        <div class="why-h old"><b>传统采集器</b></div>
+        <div class="why-h new"><b>Auto Publisher</b></div>
+      </div>
+      <div class="why-pair">
+        <div class="why-cell old" data-tag="传统采集器"><i>01</i><p>先学写规则：列表、正文、翻页、时间，一条条选，选错就重来</p></div>
+        <div class="why-cell new" data-tag="Auto Publisher"><i>01</i><p>贴列表页网址，自动认出文章和下一页；识别不准再手填 XPath 或 CSS</p></div>
+      </div>
+      <div class="why-pair">
+        <div class="why-cell old" data-tag="传统采集器"><i>02</i><p>抓回来什么样就发什么样，复制粘贴的痕迹一眼看得出</p></div>
+        <div class="why-cell new" data-tag="Auto Publisher"><i>02</i><p>先读主插件的站长画像，三档伪原创，事实先抽出来保护，改完还要过 4 项质检</p></div>
+      </div>
+      <div class="why-pair">
+        <div class="why-cell old" data-tag="传统采集器"><i>03</i><p>图片还挂在别人服务器上，对方一删图，你的文章就开天窗</p></div>
+        <div class="why-cell new" data-tag="Auto Publisher"><i>03</i><p>正文图和封面下载进自己的媒体库，二维码、统计像素、头像顺手过滤掉</p></div>
+      </div>
+      <div class="why-pair">
+        <div class="why-cell old" data-tag="传统采集器"><i>04</i><p>发布时间靠手填，或者攒一堆稿子同一个点一起发</p></div>
+        <div class="why-cell new" data-tag="Auto Publisher"><i>04</i><p>自动取原文发布前 6–72 小时的随机点，和已有排期错开 ±15 分钟，每天还限量</p></div>
+      </div>
+      <div class="why-pair">
+        <div class="why-cell old" data-tag="传统采集器"><i>05</i><p>换一个站就重配一遍，UA、代理、限速各折腾一次</p></div>
+        <div class="why-cell new" data-tag="Auto Publisher"><i>05</i><p>UA 池、本地代理池、按域名限速都内置，新增来源只多填一个网址</p></div>
+      </div>
+      <div class="why-pair">
+        <div class="why-cell old" data-tag="传统采集器"><i>06</i><p>发出去之后，SEO 和封面还得自己再弄一遍</p></div>
+        <div class="why-cell new" data-tag="Auto Publisher"><i>06</i><p>SEO 和封面推给 <a class="lnk" href="https://aierasite.com/wordpress/plugins/butler/" target="_blank" rel="noopener noreferrer">Butler 主插件</a> 排队处理，回执来了自动更新状态</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 后台截图 ============ -->
+<section class="shots" id="shots">
+  <div class="container">
+    <header class="sec-head rv">
+      <h2>插件后台长这个样子</h2>
+      <p>装好后的真实后台。点缩略图切换，点大图放大。</p>
+    </header>
+
+    <div class="gal rv">
+      <div class="gal-stage" id="galStage" data-parallax="0.03">
+        <button class="gal-open-btn" id="galOpen" type="button" aria-label="放大查看当前截图">
+          <span class="gal-bar"><i></i><i></i><i></i><em id="galBar">Auto Publisher by AI Era Site / 概览</em><b class="gal-zoom">放大 ↗</b></span>
+          <span class="gal-img"><img id="galImg" src="assets/img/overview.webp" alt="后台概览页：今日费用、Token、采集与待发布，14 天趋势、任务构成、阶段漏斗和质量雷达" width="1440" height="968" loading="lazy" decoding="async"></span>
+        </button>
+        <div class="gal-meta">
+          <span class="gal-cap" id="galCap"><b>概览</b>今天花了多少 · 采了几篇 · 几篇待发 · 质量雷达</span>
+          <span class="gal-count" id="galCount"><b>01</b> / 06</span>
+        </div>
+      </div>
+
+      <ol class="gal-thumbs" id="galThumbs" aria-label="后台页签截图列表">
+        <li><button type="button" class="on" data-i="0" data-name="概览" data-bar="Auto Publisher by AI Era Site / 概览" data-desc="今天花了多少 · 采了几篇 · 几篇待发 · 质量雷达" data-alt="后台概览页：今日费用、Token、采集与待发布，14 天趋势、任务构成、阶段漏斗和质量雷达" aria-current="true"><img src="assets/img/overview.webp" alt="" width="88" height="59"><span><i>01</i><b>概览</b></span></button></li>
+        <li><button type="button" data-i="1" data-name="采集源" data-bar="Auto Publisher by AI Era Site / 采集源" data-desc="每个来源一个网址 · 发布模式 · 跑的频率 · 最近一次结果" data-alt="采集源页：来源列表、状态、发布模式、定时与最近任务"><img src="assets/img/sources.webp" alt="" width="88" height="59"><span><i>02</i><b>采集源</b></span></button></li>
+        <li><button type="button" data-i="2" data-name="任务队列" data-bar="Auto Publisher by AI Era Site / 任务队列" data-desc="每篇稿子走到哪一步 · 改写后标题 · 计划发布时间 · 花了多少钱" data-alt="任务队列表页：按状态筛选，展示改写标题、计划发布时间与费用"><img src="assets/img/items.webp" alt="" width="88" height="59"><span><i>03</i><b>任务队列</b></span></button></li>
+        <li><button type="button" data-i="3" data-name="规则与设置" data-bar="Auto Publisher by AI Era Site / 规则与设置" data-desc="改写档位 · 晋级门槛 · 推送限速 · 预算保护" data-alt="规则与设置页：采集与来源、改写与画像、发布与晋级等选项"><img src="assets/img/settings.webp" alt="" width="88" height="59"><span><i>04</i><b>规则与设置</b></span></button></li>
+        <li><button type="button" data-i="4" data-name="代理池" data-bar="Auto Publisher by AI Era Site / 代理池" data-desc="什么时候刷新 · 评分延迟 · 逐条测速" data-alt="代理池页：可用代理数量、池内总数、平均延迟和代理列表"><img src="assets/img/proxies.webp" alt="" width="88" height="59"><span><i>05</i><b>代理池</b></span></button></li>
+        <li><button type="button" data-i="5" data-name="审计日志" data-bar="Auto Publisher by AI Era Site / 审计日志" data-desc="每一步干了什么 · 哪一步报错 · 一键导出 CSV" data-alt="审计日志页：级别筛选、事件、阶段、消息和导出 CSV 按钮"><img src="assets/img/logs.webp" alt="" width="88" height="59"><span><i>06</i><b>审计日志</b></span></button></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 安装 ============ -->
+<section class="install" id="install">
+  <div class="container inst-grid">
+    <div class="inst-head rv">
+      <header class="sec-head">
+        <h2>装上就能跑</h2>
+        <p>先有主插件，再装它。新来源默认先走草稿，看过没问题再放它定时发。</p>
+      </header>
+      <div class="env-card" aria-label="环境要求">
+        <div class="env-row"><span>依赖主插件</span><b><a href="https://aierasite.com/wordpress/plugins/butler/" target="_blank" rel="noopener noreferrer">Butler by AI Era Site</a> ≥ 2.2.0</b></div>
+        <div class="env-row"><span>运行环境</span><b>WordPress 7.0+ · PHP 8.0+</b></div>
+      </div>
+    </div>
+
+    <div class="steps rv" id="steps">
+      <div class="step open">
+        <button class="step-btn" type="button" aria-expanded="true" aria-controls="stepB1"><i>01</i><b>先装 Butler 主插件</b><span class="step-sign" aria-hidden="true"></span></button>
+        <div class="step-body" id="stepB1"><div class="step-inner">
+          <p>安装并启用 <strong><a class="lnk" href="https://aierasite.com/wordpress/plugins/butler/" target="_blank" rel="noopener noreferrer">Butler by AI Era Site（aierasite）</a></strong> 2.2.0 或更高，推荐 2.3.0+。在「AI 服务商」里填好模型 Key，站长画像用过或填过——伪原创就是照着它来的。</p>
+        </div></div>
+      </div>
+      <div class="step">
+        <button class="step-btn" type="button" aria-expanded="false" aria-controls="stepB2"><i>02</i><b>上传这份插件</b><span class="step-sign" aria-hidden="true"></span></button>
+        <div class="step-body" id="stepB2"><div class="step-inner">
+          <p>后台「插件 → 安装插件 → 上传插件」选 zip 包，或者把解压后的 <code>aiera-autopost</code> 文件夹扔进 <code>wp-content/plugins/</code>，启用「Auto Publisher by AI Era Site」。左侧菜单会多出一个「自动采编」。</p>
+        </div></div>
+      </div>
+      <div class="step">
+        <button class="step-btn" type="button" aria-expanded="false" aria-controls="stepB3"><i>03</i><b>贴一个列表页网址</b><span class="step-sign" aria-hidden="true"></span></button>
+        <div class="step-body" id="stepB3"><div class="step-inner">
+          <p>填对方网站的文章列表页地址，点「测试识别」，看认出来的文章和下一页对不对；没问题就保存，再点「立即采集」。</p>
+        </div></div>
+      </div>
+      <div class="step">
+        <button class="step-btn" type="button" aria-expanded="false" aria-controls="stepB4"><i>04</i><b>看着它跑第一篇</b><span class="step-sign" aria-hidden="true"></span></button>
+        <div class="step-body" id="stepB4"><div class="step-inner">
+          <p>到「规则与设置」确认改写档位、发布模式、每天发几篇和预算。新来源默认草稿，连过 3 篇自动转定时，连挂 2 篇自动退回草稿。</p>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer class="foot ph-foot">
-  <div class="container foot-legal">
-    <span data-i18n="footerNote">© 2026 AI Era Site · 保留所有权利</span>
-    <span data-i18n="footerLegal">未经书面许可，禁止复制、修改、分发或商用。</span>
+<!-- ============ 页脚 ============ -->
+<footer class="foot" id="foot">
+  <div class="container">
+    <div class="foot-cta rv">
+      <h2 id="footTitle" data-parallax="-0.05">主插件管 AI 和 SEO，<br>它只管把文章搬回来、改好、排上队。</h2>
+      <p class="foot-lead">模型调用、限额、SEO、自动封面都还走 <strong><a class="lnk" href="https://aierasite.com/wordpress/plugins/butler/" target="_blank" rel="noopener noreferrer">Butler by AI Era Site</a></strong>，装上就能和主插件共用模型、限额与站长画像。你只管贴网址，剩下的它自己跑。</p>
+      <div class="foot-btns">
+        <a class="btn btn-light magnet" href="#demo">再试一遍</a>
+        <button class="btn btn-outline-light magnet js-gh" type="button" aria-haspopup="true">
+          <svg class="gh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+          GitHub 下载
+        </button>
+        <a class="btn btn-outline-light magnet" href="https://aierasite.com/" target="_blank" rel="noopener noreferrer">访问 AI Era Site ↗</a>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <div><span>依赖主插件</span><b><a class="lnk" href="https://aierasite.com/wordpress/plugins/butler/" target="_blank" rel="noopener noreferrer">Butler by AI Era Site</a> ≥ 2.2.0</b></div>
+      <div><span>运行环境</span><b>WordPress 7.0+ · PHP 8.0+</b></div>
+      <div><span>开源协议</span><b>GPL-2.0-or-later</b></div>
+    </div>
+    <div class="foot-bar">
+      <span class="foot-copy">Copyright © 2026 - <span id="year">2026</span> <a class="lnk" href="https://aierasite.com/" target="_blank" rel="noopener noreferrer">AI Era Site</a>. All Rights Reserved. AI Era Site 版权所有</span>
+      <span class="foot-links"><a href="#top">首屏</a><a href="#demo">试一下</a><a href="#flow">流水线</a><a href="#why">对比</a><a href="#shots">截图</a><a href="#install">安装</a><a href="https://aierasite.com/" target="_blank" rel="noopener noreferrer">AI Era Site ↗</a></span>
+    </div>
   </div>
 </footer>
 
-<script src="../../../assets/js/i18n.js" defer></script>
-<script src="../../../assets/js/lang.js" defer></script>
-<script src="../../../assets/js/placeholder.js" defer></script>
+<!-- ============ 灯箱 ============ -->
+<dialog class="lb" id="lightbox" aria-label="后台截图预览">
+  <div class="lb-in">
+    <div class="lb-bar">
+      <span id="lbTitle">Auto Publisher by AI Era Site / 概览</span>
+      <span id="lbCount">01 / 06</span>
+      <button class="lb-close" id="lbClose" type="button">Esc 关闭</button>
+    </div>
+    <div class="lb-stage">
+      <button class="lb-nav" id="lbPrev" type="button" aria-label="上一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <img id="lbImg" src="assets/img/overview.webp" alt="后台概览页截图" width="1440" height="968">
+      <button class="lb-nav" id="lbNext" type="button" aria-label="下一张"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <p class="lb-cap" id="lbCap"><b>概览</b>今天花了多少 · 采了几篇 · 几篇待发 · 质量雷达</p>
+  </div>
+</dialog>
+
+<button class="totop" id="toTop" type="button" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+  <span id="toastMsg"></span>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var doc = document.documentElement;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var reduce = reduceMQ.matches;
+  var fine = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  var rafPending = false;
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function pad2(n) { return String(n + 1).padStart(2, '0'); }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  /* ---------- 页脚版权年份：动态取当前年 ---------- */
+  var yearEl = $('#year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ---------- GitHub 下载：插件尚未发布，点击给轻提示 ---------- */
+  var toastEl = $('#toast');
+  var toastMsg = $('#toastMsg');
+  var toastTimer = 0;
+  function showToast(msg) {
+    if (!toastEl || !toastMsg) return;
+    toastMsg.textContent = msg;
+    toastEl.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+  $$('.js-gh').forEach(function (b) {
+    b.addEventListener('click', function () {
+      showToast('GitHub 仓库正在准备中，插件还没正式发布，开放后会第一时间挂在这里。');
+    });
+  });
+
+  /* ---------- 首屏入场 ---------- */
+  var hero = $('.hero');
+  function bootHero() { if (hero) hero.classList.add('ready'); }
+  if (document.readyState === 'complete') bootHero();
+  else window.addEventListener('load', bootHero);
+  setTimeout(bootHero, 700);
+
+  /* ---------- 鼠标视差：首屏 ---------- */
+  if (hero && fine && !reduce) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      if (r.height < 10) return;
+      hero.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+      hero.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+    });
+    hero.addEventListener('pointerleave', function () {
+      hero.style.setProperty('--px', '0');
+      hero.style.setProperty('--py', '0');
+    });
+  }
+
+  /* ---------- 磁吸按钮 ---------- */
+  if (fine && !reduce) {
+    $$('.magnet').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var x = clamp((e.clientX - r.left - r.width / 2) * 0.22, -9, 9);
+        var y = clamp((e.clientY - r.top - r.height / 2) * 0.34, -6, 6);
+        el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (y - 2).toFixed(1) + 'px)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+  }
+
+  /* ---------- 示意图倾斜（跟随鼠标） ---------- */
+  if (fine && !reduce) {
+    $$('.viz').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        if (e.target && e.target.closest && e.target.closest('.cmp')) { el.style.transform = ''; return; }
+        var r = el.getBoundingClientRect();
+        if (r.width < 40) return;
+        var nx = (e.clientX - r.left) / r.width - .5;
+        var ny = (e.clientY - r.top) / r.height - .5;
+        el.classList.add('tilting');
+        el.style.transform = 'perspective(900px) rotateX(' + (-ny * 4).toFixed(2) + 'deg) rotateY(' + (nx * 5).toFixed(2) + 'deg)';
+      });
+      el.addEventListener('pointerleave', function () {
+        el.classList.remove('tilting');
+        el.style.transform = '';
+      });
+    });
+  }
+
+  /* ---------- 顶栏 / 进度条 / 导航高亮 / 回到顶部 / 滚动视差 ---------- */
+  var topbar = $('#topbar');
+  var readBar = $('#readBar');
+  var toTop = $('#toTop');
+  var heroVisual = $('#heroVisual');
+  var heroTitle = $('#heroTitle');
+  var navLinks = $$('.nav a[data-nav]');
+  var NAV_MAP = [['top', 'top'], ['demo', 'demo'], ['flow', 'flow'], ['why', 'why'], ['shots', 'shots'], ['install', 'install']];
+  var pars = $$('[data-parallax]');
+
+  function onScroll() {
+    rafPending = false;
+    var y = window.scrollY || doc.scrollTop || 0;
+    var vh = window.innerHeight;
+    var max = doc.scrollHeight - vh;
+    var p = max > 0 ? Math.min(1, y / max) : 0;
+    if (readBar) readBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    if (topbar) topbar.classList.toggle('is-scrolled', y > 10);
+    if (toTop) toTop.classList.toggle('show', y > 700);
+
+    var curKey = 'top';
+    NAV_MAP.forEach(function (m) {
+      var el = document.getElementById(m[0]);
+      if (el && el.getBoundingClientRect().top <= 150) curKey = m[1];
+    });
+    navLinks.forEach(function (a) {
+      var on = a.getAttribute('data-nav') === curKey;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+
+    if (!reduce) {
+      if (window.innerWidth > 1020) {
+        if (heroTitle && hero) {
+          var hp = clamp(y / Math.max(1, hero.offsetHeight * 0.85), 0, 1);
+          heroTitle.style.transform = 'translate3d(0,' + (hp * 26).toFixed(1) + 'px,0) scale(' + (1 - hp * 0.035).toFixed(4) + ')';
+          heroTitle.style.opacity = String(Math.max(0, 1 - hp * 0.55));
+        }
+        if (heroVisual) {
+          var hp2 = clamp(y / Math.max(1, vh), 0, 1);
+          heroVisual.style.transform = 'translate3d(0,' + (-hp2 * 22).toFixed(1) + 'px,0)';
+        }
+      } else {
+        if (heroTitle) { heroTitle.style.transform = ''; heroTitle.style.opacity = ''; }
+        if (heroVisual) heroVisual.style.transform = '';
+      }
+      for (var i = 0; i < pars.length; i++) {
+        var el = pars[i];
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -240 || r.top > vh + 240) continue;
+        var speed = parseFloat(el.getAttribute('data-parallax')) || 0;
+        var off = (r.top + r.height / 2 - vh / 2) * speed;
+        el.style.transform = 'translate3d(0,' + (-off).toFixed(1) + 'px,0)';
+      }
+    }
+  }
+  function requestScroll() {
+    if (!rafPending) { rafPending = true; window.requestAnimationFrame(onScroll); }
+  }
+  window.addEventListener('scroll', requestScroll, { passive: true });
+  window.addEventListener('resize', requestScroll);
+
+  if (toTop) toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  /* ---------- 移动端菜单 ---------- */
+  var menuBtn = $('#menuBtn');
+  var mobileMenu = $('#mobileMenu');
+  function closeMenu() {
+    if (!mobileMenu) return;
+    mobileMenu.classList.remove('open');
+    doc.classList.remove('menu-open');
+    if (menuBtn) { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', '打开菜单'); }
+  }
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener('click', function () {
+      var open = !mobileMenu.classList.contains('open');
+      mobileMenu.classList.toggle('open', open);
+      doc.classList.toggle('menu-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    });
+    $$('a', mobileMenu).forEach(function (a) { a.addEventListener('click', closeMenu); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1020) closeMenu(); });
+  }
+
+  /* ---------- 数字滚动 ---------- */
+  var counters = $$('[data-count]');
+  function paintCount(el, v) {
+    var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+    var fmt = el.getAttribute('data-fmt');
+    var s = dec > 0 ? v.toFixed(dec) : String(Math.round(v));
+    if (fmt === 'int') s = Math.round(v).toLocaleString('en-US');
+    el.textContent = s;
+  }
+  function animateCount(el) {
+    var target = parseFloat(el.getAttribute('data-count')) || 0;
+    if (reduce || target === 0) { paintCount(el, target); return; }
+    var t0 = null, dur = 1100;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur);
+      var eased = 1 - Math.pow(1 - k, 3);
+      paintCount(el, target * eased);
+      if (k < 1) window.requestAnimationFrame(step);
+      else paintCount(el, target);
+    }
+    window.requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window && counters.length) {
+    var cIO = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) {
+        if (en.isIntersecting) { animateCount(en.target); cIO.unobserve(en.target); }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { cIO.observe(el); });
+  }
+
+  /* ---------- 流程走马灯：随滚动加速 / 倒带，可暂停 ---------- */
+  var tickerBand = $('#tickerBand');
+  var tickerTrack = $('#tickerTrack');
+  var tickerToggle = $('#tickerToggle');
+  var tickerLabel = $('#tickerLabel');
+  var tick = { x: 0, half: 0, paused: false, vel: 0, lastY: window.scrollY || 0, lastT: 0 };
+  function measureTicker() {
+    if (!tickerTrack) return;
+    tick.half = tickerTrack.scrollWidth / 2;
+  }
+  if (tickerBand && tickerToggle) {
+    tickerToggle.addEventListener('click', function () {
+      tick.paused = tickerBand.classList.toggle('paused');
+      tickerToggle.setAttribute('aria-pressed', String(tick.paused));
+      if (tickerLabel) tickerLabel.textContent = tick.paused ? '继续' : '暂停';
+      tickerToggle.setAttribute('aria-label', tick.paused ? '继续滚动' : '暂停滚动');
+    });
+  }
+  if (tickerTrack && !reduce) {
+    var lastTick = 0;
+    var tickLoop = function (now) {
+      if (!lastTick) lastTick = now;
+      var dt = Math.min(0.05, (now - lastTick) / 1000) || 0.016;
+      lastTick = now;
+      var y = window.scrollY || doc.scrollTop || 0;
+      var vy = y - tick.lastY;
+      tick.lastY = y;
+      tick.vel += (vy - tick.vel) * 0.14;
+      if (tick.half <= 0) measureTicker();
+      if (tick.half > 0) {
+        var speed = tick.paused ? 0 : 40 + tick.vel * 9;
+        speed = clamp(speed, -620, 900);
+        tick.x -= speed * dt;
+        if (tick.x <= -tick.half) tick.x += tick.half;
+        if (tick.x > 0) tick.x -= tick.half;
+        var skew = tick.paused ? 0 : clamp(-tick.vel * 0.4, -6, 6);
+        tickerTrack.style.transform = 'translate3d(' + tick.x.toFixed(2) + 'px,0,0) skewX(' + skew.toFixed(2) + 'deg)';
+      }
+      window.requestAnimationFrame(tickLoop);
+    };
+    window.requestAnimationFrame(tickLoop);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureTicker);
+    window.addEventListener('load', measureTicker);
+    window.addEventListener('resize', measureTicker);
+  }
+
+  /* ---------- 滚动显现 ---------- */
+  if ('IntersectionObserver' in window) {
+    var rIO = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); rIO.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    $$('.rv').forEach(function (el) { rIO.observe(el); });
+
+    var sIO = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) {
+        if (en.isIntersecting) { revealStation(); sIO.unobserve(en.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -10% 0px' });
+    var stMainEl = $('#stMain');
+    if (stMainEl) sIO.observe(stMainEl);
+  } else {
+    $$('.rv').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- 六站：竖 tab 切换（点击 / 键盘，一次只显示一站） ---------- */
+  var sts = $$('.st');
+  var stItems = $$('#stList .st-item');
+  var stTabs = stItems.map(function (li) { return li.querySelector('button'); });
+  var stList = $('#stList');
+  var ringProg = $('#ringProg');
+  var ringNum = $('#ringNum');
+  var RING_C = 2 * Math.PI * 39;
+  if (ringProg) ringProg.style.strokeDasharray = RING_C.toFixed(2);
+  var activeStation = 0;
+
+  function centerStationTab(idx) {
+    if (!stList || window.innerWidth > 1020) return;
+    var li = stItems[idx];
+    if (li && stList.scrollWidth > stList.clientWidth + 4) {
+      var left = li.offsetLeft - (stList.clientWidth - li.offsetWidth) / 2;
+      stList.scrollTo({ left: Math.max(0, left), behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }
+  function showStation(idx, opts) {
+    if (!sts.length) return;
+    opts = opts || {};
+    idx = ((idx % sts.length) + sts.length) % sts.length;
+    var switching = idx !== activeStation || !sts[idx].classList.contains('active');
+    activeStation = idx;
+    sts.forEach(function (el, i) {
+      if (i !== idx) { el.classList.remove('active', 'in'); return; }
+      el.classList.add('active');
+      if (switching || opts.force) {
+        el.classList.remove('in');
+        void el.offsetWidth;
+        el.classList.add('in');
+      }
+    });
+    stItems.forEach(function (li, i) {
+      var on = i === idx;
+      li.classList.toggle('on', on);
+      var b = stTabs[i];
+      if (b) { b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; }
+    });
+    if (ringNum) ringNum.textContent = String(idx + 1).padStart(2, '0');
+    if (ringProg) {
+      if (!ringProg.style.strokeDasharray) ringProg.style.strokeDasharray = RING_C.toFixed(2);
+      ringProg.style.strokeDashoffset = (RING_C * (1 - (idx + 1) / sts.length)).toFixed(2);
+      var sc = sts[idx].style.getPropertyValue('--sc');
+      if (sc) ringProg.style.stroke = sc.trim();
+    }
+    centerStationTab(idx);
+    if (switching && idx === 3) window.requestAnimationFrame(function () { sizeCmp(); });
+    if (opts.focus && stTabs[idx]) stTabs[idx].focus();
+  }
+  function revealStation() { showStation(activeStation, { force: true }); }
+
+  stTabs.forEach(function (btn, i) {
+    if (!btn) return;
+    btn.addEventListener('click', function () { showStation(i); });
+  });
+  if (stList) stList.addEventListener('keydown', function (e) {
+    var k = e.key, cur = activeStation, next = -1;
+    if (k === 'ArrowDown' || k === 'ArrowRight') next = cur + 1;
+    else if (k === 'ArrowUp' || k === 'ArrowLeft') next = cur - 1;
+    else if (k === 'Home') next = 0;
+    else if (k === 'End') next = sts.length - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    showStation(next, { focus: true });
+  });
+  showStation(0);
+  if (!('IntersectionObserver' in window)) revealStation();
+
+  /* ---------- 04 伪原创：档位切换 + 可拖拽的原文/改写对比 ---------- */
+  var RW = {
+    before: '很多站长都遇到过这个问题：网站更新一段时间后，就不知道该写什么了。其实只要找到稳定的内容来源，再配合合理的更新节奏，就能让站点保持活跃。',
+    light: {
+      tag: '档位 · 轻', desc: '保留原来的段落顺序，换句式和用词。',
+      after: '不少站长都碰到过这种情况：站点更新一阵子之后，就不知道该写点什么了。说到底，只要找到靠谱的内容来源，再把更新节奏安排好，站点就能一直保持活跃。',
+      overlap: '38%', fact: '100%', ai: '通过', ow: 38, fw: 100, aw: 100
+    },
+    medium: {
+      tag: '档位 · 中', desc: '重写句子结构，可以调换 1–2 处非关键段落。',
+      after: '站点更新一阵子之后，就不知道该写点什么——不少站长都碰到过这种情况。解决办法其实不复杂：内容来源要稳定，更新节奏要合理，做到这两点，站点就能一直保持活跃。',
+      overlap: '26%', fact: '100%', ai: '通过', ow: 26, fw: 100, aw: 100
+    },
+    deep: {
+      tag: '档位 · 深', desc: '重排结构，换叙述顺序和视角。',
+      after: '内容来源稳定、更新节奏合理，做到这两点，一个更新了一阵子的站点就不愁没东西可写。这大概也是不少站长共同的感受：与其发愁写什么，不如先把来源和节奏定下来。',
+      overlap: '18%', fact: '100%', ai: '通过', ow: 18, fw: 100, aw: 100
+    }
+  };
+  var rwTag = $('#rwTag');
+  var rwDesc = $('#rwDesc');
+  var segBtns = $$('.seg button');
+  var cmp = $('#cmp');
+  var cmpBefore = $('#cmpBefore');
+  var cmpAfter = $('#cmpAfter');
+  var cmpKnob = $('#cmpKnob');
+  var qmOverlap = $('#qmOverlap'), qmFact = $('#qmFact'), qmAi = $('#qmAi');
+  var qbOverlap = $('#qbOverlap'), qbFact = $('#qbFact'), qbAi = $('#qbAi');
+
+  function sizeCmp() {
+    if (!cmp || !cmpBefore || !cmpAfter) return;
+    cmp.style.height = Math.max(cmpBefore.scrollHeight, cmpAfter.scrollHeight, 132) + 'px';
+  }
+  function setCmpPct(p) {
+    if (!cmp) return;
+    var v = clamp(p, 6, 94);
+    cmp.style.setProperty('--p', v.toFixed(1) + '%');
+    if (cmpKnob) cmpKnob.setAttribute('aria-valuenow', String(Math.round(v)));
+  }
+  function setRwLevel(lv) {
+    var d = RW[lv];
+    if (!d || !cmp) return;
+    segBtns.forEach(function (b) {
+      var on = b.getAttribute('data-lv') === lv;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    if (rwTag) rwTag.textContent = d.tag;
+    if (rwDesc) rwDesc.textContent = d.desc;
+    cmpBefore.textContent = RW.before;
+    cmpAfter.textContent = d.after;
+    qmOverlap.textContent = d.overlap; qbOverlap.style.setProperty('--w', d.ow + '%');
+    qmFact.textContent = d.fact; qbFact.style.setProperty('--w', d.fw + '%');
+    qmAi.textContent = d.ai; qbAi.style.setProperty('--w', d.aw + '%');
+    sizeCmp();
+    [cmpBefore.parentElement, cmpAfter.parentElement].forEach(function (pane) {
+      pane.classList.remove('swap'); void pane.offsetWidth; pane.classList.add('swap');
+    });
+  }
+  if (cmp) {
+    segBtns.forEach(function (b) {
+      b.addEventListener('click', function () { setRwLevel(b.getAttribute('data-lv')); });
+    });
+    var dragging = false;
+    var pctFrom = function (e) {
+      var r = cmp.getBoundingClientRect();
+      return r.width > 0 ? (e.clientX - r.left) / r.width * 100 : 52;
+    };
+    cmp.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      dragging = true;
+      try { cmp.setPointerCapture(e.pointerId); } catch (err) {}
+      cmp.classList.add('drag');
+      setCmpPct(pctFrom(e));
+      e.preventDefault();
+    });
+    cmp.addEventListener('pointermove', function (e) { if (dragging) setCmpPct(pctFrom(e)); });
+    var endDrag = function () { dragging = false; cmp.classList.remove('drag'); };
+    cmp.addEventListener('pointerup', endDrag);
+    cmp.addEventListener('pointercancel', endDrag);
+    if (cmpKnob) cmpKnob.addEventListener('keydown', function (e) {
+      var cur = parseFloat(cmp.style.getPropertyValue('--p')) || 52;
+      if (e.key === 'ArrowLeft') { setCmpPct(cur - 4); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { setCmpPct(cur + 4); e.preventDefault(); }
+      else if (e.key === 'Home') { setCmpPct(8); e.preventDefault(); }
+      else if (e.key === 'End') { setCmpPct(92); e.preventDefault(); }
+    });
+    window.addEventListener('resize', sizeCmp);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeCmp);
+    setRwLevel('medium');
+    requestAnimationFrame(sizeCmp);
+  }
+
+  /* ---------- 亲手试一下：可交互的采集演示 ---------- */
+  var DEMOS = {
+    'blog.example.com': { site: '示例技术博客', max: '20 篇文章 + 下一页', words: '1,842', blocks: 4, facts: 12, overlap: '14%', title: 'Nginx 高并发场景下的缓存调优笔记', tags: ['Nginx', '缓存', '运维'], src: '12-26 18:40', plan: '12-25 09:30', lead: '提前 33h10m', media: 'cover-01.webp 等 3 张' },
+    'note.example.org': { site: '站长笔记', max: '18 篇文章 + 下一页', words: '2,106', blocks: 3, facts: 15, overlap: '12%', title: 'WordPress 换服务器后，301 跳转我是这样配的', tags: ['WordPress', '301', '迁移'], src: '12-27 09:00', plan: '12-25 20:10', lead: '提前 36h50m', media: 'cover-02.webp 等 3 张' },
+    'news.example.net': { site: '游戏资讯', max: '24 篇文章 + 下一页', words: '1,568', blocks: 5, facts: 9, overlap: '16%', title: '《星海远征》开局半小时，先把这几件事做了', tags: ['星海远征', '新手', '攻略'], src: '12-26 08:15', plan: '12-24 21:05', lead: '提前 35h10m', media: 'cover-03.webp 等 3 张' }
+  };
+  var BASE_DEMO = DEMOS['blog.example.com'];
+  function hostOf(raw) {
+    try { return new URL(raw).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
+  }
+  function demoLookup(raw) {
+    var host = hostOf(raw);
+    if (host && DEMOS[host]) return DEMOS[host];
+    return { site: host || 'blog.example.com', max: BASE_DEMO.max, words: BASE_DEMO.words, blocks: BASE_DEMO.blocks, facts: BASE_DEMO.facts, overlap: BASE_DEMO.overlap, title: BASE_DEMO.title, tags: BASE_DEMO.tags, src: BASE_DEMO.src, plan: BASE_DEMO.plan, lead: BASE_DEMO.lead, media: BASE_DEMO.media };
+  }
+  var DEMO_OUT = [
+    function (d) { return '200 OK · 认出 ' + d.max; },
+    function (d) { return '200 OK · 正文 ' + d.words + ' 字 · 剔掉评论、广告等 ' + d.blocks + ' 块'; },
+    function (d) { return '中档改写 · 事实清单 ' + d.facts + ' 条全保留 · 句级重合 ' + d.overlap; },
+    function (d) { return d.media + ' → 已存入媒体库'; },
+    function (d) { return '原文 ' + d.src + ' → 计划 ' + d.plan + '（' + d.lead + '）'; },
+    function () { return '已存草稿 · 第 2 篇过检，再连过 1 篇自动转定时发布'; }
+  ];
+  var demoForm = $('#demoForm'), demoUrl = $('#demoUrl'), demoRunBtn = $('#demoRun');
+  var demoState = $('#demoState'), demoProg = $('#demoProg'), demoStepEls = $$('#demoSteps li');
+  var demoIdle = $('#demoIdle'), demoDone = $('#demoDone'), demoStatus = $('#demoStatus'), demoSite = $('#demoSite');
+  var demoTitle = $('#demoTitle'), demoTags = $('#demoTags');
+  var demoParts = { title: $('#demoTitleWrap'), media: $('#demoMediaWrap'), time: $('#demoTimeWrap') };
+  var demoMediaName = $('#demoMediaName'), demoSrcTime = $('#demoSrcTime'), demoPlanTime = $('#demoPlanTime'), demoLead = $('#demoLead');
+  var demoNote = $('#demoNote');
+  var demoToken = 0, demoAutoStarted = false;
+
+  function popIn(el) { el.hidden = false; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+  function setDemoState(k, text) { if (demoState) { demoState.setAttribute('data-k', k); demoState.textContent = text; } }
+  function markChip(raw) {
+    var host = hostOf(raw);
+    $$('.dp-samples button').forEach(function (b) { b.classList.toggle('on', hostOf(b.getAttribute('data-u')) === host); });
+  }
+  function demoReset(d) {
+    if (!demoDone) return;
+    demoDone.hidden = true; demoIdle.hidden = false;
+    demoParts.title.hidden = true; demoParts.media.hidden = true; demoParts.time.hidden = true;
+    demoNote.hidden = true;
+    demoStepEls.forEach(function (li) { li.className = ''; li.querySelector('em').textContent = ''; });
+    demoProg.style.width = '0%';
+    setDemoState('idle', '还没开始');
+    demoStatus.setAttribute('data-k', 'idle'); demoStatus.textContent = '等待开始';
+    demoRunBtn.textContent = '开始采集';
+    demoSite.textContent = d.site;
+  }
+  function revealDemo(i, d) {
+    if (i === 2) {
+      demoIdle.hidden = true; demoDone.hidden = false;
+      demoTitle.textContent = d.title;
+      demoTags.innerHTML = d.tags.map(function (t) { return '<span class="pill"># ' + t + '</span>'; }).join('');
+      popIn(demoParts.title);
+    } else if (i === 3) {
+      demoMediaName.textContent = d.media;
+      popIn(demoParts.media);
+    } else if (i === 4) {
+      demoSrcTime.textContent = d.src; demoPlanTime.textContent = d.plan; demoLead.textContent = d.lead;
+      popIn(demoParts.time);
+    } else if (i === 5) {
+      demoNote.textContent = '已存为草稿；连过 3 篇自动转定时发布。';
+      popIn(demoNote);
+    }
+  }
+  async function runDemo(raw) {
+    if (!demoForm) return;
+    var token = ++demoToken;
+    var d = demoLookup(raw);
+    markChip(raw);
+    demoReset(d);
+    demoRunBtn.disabled = true;
+    var sp = reduce ? 0 : 1;
+    var durs = [560, 640, 880, 640, 640, 560];
+    for (var i = 0; i < demoStepEls.length; i++) {
+      if (token !== demoToken) return;
+      var li = demoStepEls[i];
+      li.className = 'run';
+      li.querySelector('em').textContent = DEMO_OUT[i](d);
+      setDemoState('run', '第 ' + (i + 1) + ' / ' + demoStepEls.length + ' 步');
+      demoStatus.setAttribute('data-k', 'run'); demoStatus.textContent = '采集进行中';
+      await wait(durs[i] * sp);
+      if (token !== demoToken) return;
+      li.className = 'done';
+      demoProg.style.width = ((i + 1) / demoStepEls.length * 100) + '%';
+      revealDemo(i, d);
+    }
+    if (token !== demoToken) return;
+    demoRunBtn.disabled = false;
+    demoRunBtn.textContent = '再跑一遍';
+    setDemoState('ok', '跑完了');
+    demoStatus.setAttribute('data-k', 'ok'); demoStatus.textContent = '已存为草稿';
+  }
+  if (demoForm) {
+    demoForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = (demoUrl.value || '').trim();
+      if (!v) { v = 'https://blog.example.com/posts'; demoUrl.value = v; }
+      runDemo(v);
+    });
+    $$('.dp-samples button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var u = b.getAttribute('data-u');
+        demoUrl.value = u;
+        runDemo(u);
+      });
+    });
+    if ('IntersectionObserver' in window) {
+      var dIO = new IntersectionObserver(function (ents) {
+        ents.forEach(function (en) {
+          if (en.isIntersecting && !demoAutoStarted) {
+            demoAutoStarted = true;
+            dIO.disconnect();
+            setTimeout(function () { runDemo(demoUrl.value || 'https://blog.example.com/posts'); }, reduce ? 0 : 320);
+          }
+        });
+      }, { threshold: 0.32 });
+      dIO.observe($('#demoPanel'));
+    } else {
+      demoAutoStarted = true;
+      runDemo(demoUrl.value);
+    }
+  }
+
+  /* ---------- 后台截图画廊 + 灯箱 ---------- */
+  var SHOTS = $$('#galThumbs button').map(function (b) {
+    var im = b.querySelector('img');
+    return {
+      img: im ? im.getAttribute('src') : '',
+      name: b.getAttribute('data-name') || '',
+      bar: b.getAttribute('data-bar') || '',
+      desc: b.getAttribute('data-desc') || '',
+      alt: b.getAttribute('data-alt') || ''
+    };
+  });
+  var galImg = $('#galImg');
+  var galBar = $('#galBar');
+  var galCap = $('#galCap');
+  var galCount = $('#galCount');
+  var galThumbs = $$('#galThumbs button');
+  var currentShot = 0;
+
+  function renderShot(i, animate) {
+    currentShot = (i + SHOTS.length) % SHOTS.length;
+    var s = SHOTS[currentShot];
+    function apply() {
+      if (galImg) { galImg.src = s.img; galImg.alt = s.alt; }
+      if (galBar) galBar.textContent = s.bar;
+      if (galCap) galCap.innerHTML = '<b>' + s.name + '</b>' + s.desc;
+      if (galCount) galCount.innerHTML = '<b>' + pad2(currentShot) + '</b> / ' + pad2(SHOTS.length - 1);
+      galThumbs.forEach(function (b) {
+        var on = Number(b.getAttribute('data-i')) === currentShot;
+        b.classList.toggle('on', on);
+        if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      });
+    }
+    if (animate && !reduce && galImg) {
+      galImg.classList.add('swap');
+      setTimeout(function () { apply(); galImg.classList.remove('swap'); }, 160);
+    } else { apply(); }
+  }
+  galThumbs.forEach(function (b) {
+    b.addEventListener('click', function () { renderShot(Number(b.getAttribute('data-i')), true); });
+  });
+
+  /* 画廊大图跟随鼠标轻微移动 */
+  var galOpenBtn = $('#galOpen');
+  if (galOpenBtn && galImg && fine && !reduce) {
+    galOpenBtn.addEventListener('pointermove', function (e) {
+      var r = galOpenBtn.getBoundingClientRect();
+      var nx = (e.clientX - r.left) / r.width - .5;
+      var ny = (e.clientY - r.top) / r.height - .5;
+      galImg.style.transform = 'translate3d(' + (-nx * 10).toFixed(1) + 'px,' + (-ny * 7).toFixed(1) + 'px,0) scale(1.035)';
+    });
+    galOpenBtn.addEventListener('pointerleave', function () { galImg.style.transform = ''; });
+  }
+
+  var lb = $('#lightbox');
+  var lbImg = $('#lbImg');
+  var lbTitle = $('#lbTitle');
+  var lbCount = $('#lbCount');
+  var lbCap = $('#lbCap');
+  function renderLb() {
+    var s = SHOTS[currentShot];
+    if (!lb) return;
+    if (lbImg) { lbImg.src = s.img; lbImg.alt = s.alt; }
+    if (lbTitle) lbTitle.textContent = s.bar;
+    if (lbCount) lbCount.textContent = pad2(currentShot) + ' / ' + pad2(SHOTS.length - 1);
+    if (lbCap) lbCap.innerHTML = '<b>' + s.name + '</b>' + s.desc;
+  }
+  function openLb() {
+    if (!lb) return;
+    renderLb();
+    if (typeof lb.showModal === 'function') lb.showModal(); else lb.setAttribute('open', '');
+    doc.classList.add('lb-open');
+  }
+  function closeLb() {
+    if (!lb) return;
+    if (typeof lb.close === 'function') lb.close(); else lb.removeAttribute('open');
+    doc.classList.remove('lb-open');
+  }
+  if (galOpenBtn) galOpenBtn.addEventListener('click', openLb);
+  if (lb) {
+    lb.addEventListener('close', function () { doc.classList.remove('lb-open'); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    var lbClose = $('#lbClose'), lbPrev = $('#lbPrev'), lbNext = $('#lbNext');
+    if (lbClose) lbClose.addEventListener('click', closeLb);
+    if (lbPrev) lbPrev.addEventListener('click', function () { renderShot(currentShot - 1, false); renderLb(); });
+    if (lbNext) lbNext.addEventListener('click', function () { renderShot(currentShot + 1, false); renderLb(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.open) return;
+      if (e.key === 'ArrowLeft') { renderShot(currentShot - 1, false); renderLb(); }
+      else if (e.key === 'ArrowRight') { renderShot(currentShot + 1, false); renderLb(); }
+    });
+  }
+
+  /* ---------- 安装步骤手风琴 ---------- */
+  $$('.step-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var step = btn.closest('.step');
+      var willOpen = !step.classList.contains('open');
+      $$('.step').forEach(function (s) {
+        var b = s.querySelector('.step-btn');
+        if (s === step) {
+          s.classList.toggle('open', willOpen);
+          if (b) b.setAttribute('aria-expanded', String(willOpen));
+        } else {
+          s.classList.remove('open');
+          if (b) b.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  });
+
+  onScroll();
+})();
+</script>
 </body>
 </html>

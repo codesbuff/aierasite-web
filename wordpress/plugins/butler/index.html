@@ -3,17 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Butler by AI Era Site — 替站长干杂活的 WordPress AI 插件</title>
-<meta name="description" content="接 10 家国产大模型 24 个模型，评论先审后回，按你的口吻写初稿，SEO 与 AI 爬虫一次配好。一个免费开源的 WordPress 插件。">
-<meta name="keywords" content="WordPress插件,AI写作,评论审核,自动回复,SEO优化,站长工具,国产大模型,Butler,AI Era Site">
-<meta name="theme-color" content="#05070b">
-<meta name="color-scheme" content="dark">
+<title>WordPress AI 插件 Butler by AI Era Site｜AI 写作、评论审核、SEO 与自动回复</title>
+<meta name="description" content="免费开源的 WordPress AI 插件：接入 DeepSeek、通义千问、Kimi、豆包等 10 家 24 个模型，可写文章初稿、审核并回复评论、生成 SEO 标题描述和站点地图，模型欠费或报错自动切换。">
+<meta name="keywords" content="WordPress插件,WordPress AI插件,AI写作,评论审核,自动回复,SEO优化,站点地图,结构化数据,站长工具,国产大模型,DeepSeek,Kimi,Butler by AI Era Site">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="AI Era Site">
+<meta name="application-name" content="Butler by AI Era Site">
+<link rel="canonical" href="./">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Butler by AI Era Site">
-<meta property="og:title" content="Butler by AI Era Site — 替站长干杂活的 WordPress AI 插件">
-<meta property="og:description" content="写文章、回评论、做 SEO：一个插件接 24 个国产大模型，替站长干一半杂活。">
-<meta name="twitter:card" content="summary">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="WordPress AI 插件 Butler by AI Era Site｜AI 写作、评论审核、SEO 与自动回复">
+<meta property="og:description" content="写文章、审评论、回读者、做 SEO：一个免费开源的 WordPress AI 插件，接 24 个国产大模型，模型欠费自动换下一家。">
+<meta property="og:image" content="https://aierasite.com/wordpress/plugins/butler/assets/img/cover.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Butler by AI Era Site 插件封面与后台界面">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WordPress AI 插件 Butler by AI Era Site｜AI 写作、评论审核、SEO 与自动回复">
+<meta name="twitter:description" content="写文章、审评论、回读者、做 SEO：一个免费开源的 WordPress AI 插件，接 24 个国产大模型，模型欠费自动换下一家。">
+<meta name="twitter:image" content="https://aierasite.com/wordpress/plugins/butler/assets/img/cover.webp">
+<meta name="twitter:image:alt" content="Butler by AI Era Site 插件封面与后台界面">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://aierasite.com/#organization",
+        "name": "AI Era Site",
+        "url": "https://aierasite.com/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Butler by AI Era Site",
+        "alternateName": "Butler",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "WordPress Plugin",
+        "operatingSystem": "WordPress 7.0+, PHP 8.0+",
+        "softwareVersion": "2.1.0",
+        "inLanguage": "zh-CN",
+        "isAccessibleForFree": true,
+        "license": "https://www.gnu.org/licenses/gpl-2.0.html",
+        "description": "免费开源的 WordPress AI 插件：接入 DeepSeek、通义千问、Kimi、豆包等 10 家 24 个模型，可写文章初稿、审核并回复评论、生成 SEO 标题描述和站点地图，模型欠费或报错自动切换。",
+        "screenshot": "https://aierasite.com/wordpress/plugins/butler/assets/img/cover.webp",
+        "author": {
+          "@id": "https://aierasite.com/#organization"
+        },
+        "publisher": {
+          "@id": "https://aierasite.com/#organization"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "CNY"
+        },
+        "featureList": [
+          "接入 DeepSeek、通义千问、Kimi、智谱 GLM、豆包、腾讯混元、阶跃星辰、MiniMax、蚂蚁 Ling、百度文心 10 家服务商的 24 个模型",
+          "主模型欠费或报错时按输入价格自动切换备用模型",
+          "评论先审核再回复，正常评论按站长口吻自动回复，每条最多一次",
+          "根据已发布文章生成站长画像，在编辑器里按你的口吻写初稿、纠错别字、去 AI 腔润色",
+          "自动生成文章、分类和首页的 SEO 标题、关键词、描述、摘要，并补全图片 alt 与 title",
+          "生成 sitemap.xml、llms.txt、结构化数据、Open Graph 与 Twitter 卡片",
+          "robots.txt 内置 28 个 AI 爬虫规则，支持误拦截检测、IndexNow 与百度主动推送",
+          "通过 SMTP 发送 20 多种评论通知和运行告警，可自定义模板并查看发送记录",
+          "清理 WordPress 头部冗余输出、数据库修订版本和自动草稿",
+          "支持开发独立功能子插件，复用主插件的模型、站长画像、SEO、自动内链、/go/ 跳转、封面图兜底和任务队列",
+          "后台支持简体中文、繁体中文、日语、韩语、英语、法语、德语 7 种语言"
+        ]
+      }
+    ]
+  }
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234066ff'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='32' font-weight='700' fill='%23fff' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/json" href="plugin.json" title="Butler by AI Era Site 插件信息">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/motion-kit.css">
 <script>(function(){var d=document.documentElement;try{var c=localStorage.getItem('butler-lang');if(c&&c!=='zh-CN'&&['zh-TW','ja','ko','en','fr','de'].indexOf(c)>-1){d.lang=c;d.classList.add('i18n-boot');setTimeout(function(){d.classList.remove('i18n-boot')},2500)}}catch(e){}try{if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion-pending');setTimeout(function(){d.classList.remove('motion-pending')},2400)}}catch(e){}})();</script>
@@ -42,8 +106,12 @@
       <a href="#models" data-nav="models">模型</a>
       <a href="#help" data-nav="help">它替你做的事</a>
       <a href="#inside" data-nav="inside">更多功能</a>
+      <a href="#subplugins" data-nav="subplugins">子插件</a>
       <a href="#showcase" data-nav="showcase">后台截图</a>
       <a href="#install" data-nav="install">安装</a>
+      <a class="nav-home" href="https://aierasite.com/" target="_blank" rel="noopener noreferrer" title="AI Era Site">首页
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
     </nav>
     <div class="top-act">
       <div class="lang-wrap" id="langWrap">
@@ -77,8 +145,10 @@
   <a href="#models">内置模型<span>02</span></a>
   <a href="#help">它替你做的事<span>03</span></a>
   <a href="#inside">更多功能<span>04</span></a>
-  <a href="#showcase">后台截图<span>05</span></a>
-  <a href="#install">安装<span>06</span></a>
+  <a href="#subplugins">子插件<span>05</span></a>
+  <a href="#showcase">后台截图<span>06</span></a>
+  <a href="#install">安装<span>07</span></a>
+  <a class="mm-home" href="https://aierasite.com/" target="_blank" rel="noopener noreferrer" title="AI Era Site">首页<span>↗</span></a>
   <a href="#" data-download>GitHub 下载<span>↗</span></a>
 </nav>
 
@@ -488,6 +558,72 @@
       <div class="more-item"><i>06</i><div><b>用量与状态总览</b><span>首页展示今日、本周、本月消耗，近 14 天用量走势，近 7 天任务构成，以及各模型的连通状态和切换记录。</span></div></div>
       <div class="more-item"><i>07</i><div><b>7 种后台语言</b><span>简体中文、繁体中文、日语、韩语、英语、法语、德语，可在后台右上角切换；生成的 SEO、润色、文章和回复也跟着切换语言。</span></div></div>
       <div class="more-item"><i>08</i><div><b>安装与数据安全</b><span>不依赖服务器 Cron，有访客访问时自动继续执行队列；换域名或服务器无需改代码；API Key 与 SMTP 密码加密保存；不含遥测，卸载时可选择是否保留数据。</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Sub-plugins ============ -->
+<section class="section subplugins" id="subplugins" aria-labelledby="spTitle">
+  <div class="sec-head reveal">
+    <span class="k-label">子插件与扩展</span>
+    <h2 id="spTitle">更多独立功能子插件</h2>
+    <p>按需加装独立子插件，也可以把 Butler 当底座自己写插件：模型、站长画像、SEO、内链、/go/ 跳转和封面兜底都能直接复用，不用重复造轮子。</p>
+  </div>
+  <div class="container">
+    <div class="sp-grid" id="spGrid" aria-live="polite" aria-busy="true"></div>
+    <div class="sp-builder reveal">
+      <div class="sp-builder-copy">
+        <span class="k-label">自己开发子插件</span>
+        <h3>别重复造轮子，把通用活推给 Butler</h3>
+        <p>子插件只写自己的功能。把创作、SEO、内链、/go/ 跳转、封面兜底、模型调用这些活推给 Butler，拿回结果就行；接入、降级、配额和用量记录都由主插件兜底。</p>
+      </div>
+      <div class="sp-caps-head">
+        <p class="sp-caps-note">以上是主插件已支持接管的常用能力；完整清单和说明见主插件里的对接文档 docs/series-plugin-api_zh-CN.md。</p>
+        <div class="sp-caps-ctrl">
+          <span class="sp-caps-count" id="spCapsCount" aria-live="polite">1 / 5</span>
+          <button class="sp-caps-btn" id="spCapsPrev" type="button" aria-label="上一组能力" aria-controls="spCaps" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="sp-caps-btn" id="spCapsNext" type="button" aria-label="下一组能力" aria-controls="spCaps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <ul class="sp-caps" id="spCaps" tabindex="0" aria-label="主插件可接管的能力">
+        <li><b>模型网关</b><span>对话、摘要、改写、翻译、分类统一交给主插件处理，24 个模型、自动切换备用模型、配额、用量统计、缓存和多语言都带上。</span></li>
+        <li><b>站长画像</b><span>直接读主插件分析好的画像、提示词上下文和历史文风样本，不用自己攒数据。</span></li>
+        <li><b>站长口吻创作</b><span>把选题交给主插件，由它按站长画像写成文章，子插件拿到结果后再决定怎么保存。</span></li>
+        <li><b>站长口吻回评</b><span>交给主插件用站长口吻回复已通过的顶层访客评论。</span></li>
+        <li><b>文章 SEO</b><span>交给主插件生成 SEO 标题、关键词、描述、摘要，并补全正文图片的替代文字和标题。</span></li>
+        <li><b>分类 SEO</b><span>交给主插件生成分类的 SEO 标题、关键词和描述。</span></li>
+        <li><b>媒体库 SEO</b><span>让主插件给媒体库图片补全替代文字和标题，并同步更新附件标题。</span></li>
+        <li><b>封面图兜底</b><span>按已有封面→正文首图→随机图库的顺序自动设置特色图，也能先预览再应用。</span></li>
+        <li><b>评论审核</b><span>交给 AI 判定评论内容，自动通过、转待审或标记为垃圾评论。</span></li>
+        <li><b>英文别名</b><span>把中文或其他非英文字符的文章别名翻译成英文，并更新文章的链接别名。</span></li>
+        <li><b>远程图片本地化</b><span>主插件开启该功能后，发布文章会自动把正文外链图片下载到媒体库并替换地址。</span></li>
+        <li><b>站点画像</b><span>让主插件分析站点定位、受众和内容支柱，并生成首页 SEO。</span></li>
+        <li><b>Sitemap 规则</b><span>让主插件按站点规模为各类型站点地图生成合适的优先级和更新频率。</span></li>
+        <li><b>自动内链</b><span>沿用 Butler 的关键词内链规则，正文自动挂站内链接。</span></li>
+        <li><b>/go/ 外链中转</b><span>外链跳转交给主插件生成 /go/ 提示页，减少权重外流。</span></li>
+        <li><b>SMTP 发信</b><span>子插件发邮件时直接使用主插件配好的 SMTP，不用重复配置邮箱。</span></li>
+        <li><b>任务队列</b><span>内置任务或自定义任务都能放进主插件的后台队列执行，完成后接收结果通知。</span></li>
+        <li><b>队列与限额状态</b><span>先查主插件的配额和队列忙闲状态，限额不足或队列积压时自动退避。</span></li>
+        <li><b>内容自动调度</b><span>开启后，发布文章会自动排 SEO、英文别名和远程图片本地化；分类、评论、画像也有自动任务，别重复推。</span></li>
+        <li><b>依赖与状态检测</b><span>统一提供版本检查、依赖就绪提示和可用能力说明，子插件不用重复判断。</span></li>
+      </ul>
+      <div class="sp-caps-progress" aria-hidden="true"><i id="spCapsBar"></i></div>
+    </div>
+    <div class="sp-prompt reveal" id="spPromptBox">
+      <div class="sp-prompt-head">
+        <div class="sp-prompt-title">
+          <span class="k-label">AI Agent 提示词</span>
+          <h3>复制这段，直接让 AI 帮你开发子插件</h3>
+          <p>开发前先看主插件里的对接文档：<code>docs/series-plugin-api_zh-CN.md</code></p>
+        </div>
+        <button class="sp-copy" id="spCopy" type="button">
+          <svg class="sp-copy-ico sp-copy-ico-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <svg class="sp-copy-ico sp-copy-ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span id="spCopyLabel">一键复制提示词</span>
+        </button>
+        <span class="sr-only" id="spCopyLive" aria-live="polite"></span>
+      </div>
+      <pre class="sp-prompt-code" id="spPrompt" tabindex="0"></pre>
     </div>
   </div>
 </section>

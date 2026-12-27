@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page="desk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RSSOK｜WordPress / Typecho RSS 内容聚合插件，免维护免部署</title>
+  <meta name="description" content="WordPress 和 Typecho 都能用的 RSS 内容聚合插件：填一个 RSSOK 用户名，公开收藏夹就变成站里的卡片聚合页和最新文章页。两个版本各自打包，免维护免部署，不碰主题。">
+  <meta name="keywords" content="RSSOK,WordPress RSS插件,Typecho RSS插件,RSS聚合插件,RSS内容聚合插件,RSS阅读页,公开收藏夹,WordPress插件,Typecho插件,AI Era Site">
+  <meta name="author" content="软糖">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F2F4F7">
+  <link rel="canonical" id="canonical-link" href="https://aierasite.com/wordpress/plugins/rssok/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/json" href="plugin.json" title="RSSOK 插件信息">
+  <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+
+  <meta property="og:site_name" content="AI Era Site">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+  <meta property="og:url" id="og-url" content="https://aierasite.com/wordpress/plugins/rssok/">
+  <meta property="og:title" content="RSSOK｜WordPress / Typecho RSS 内容聚合插件，免维护免部署">
+  <meta property="og:description" content="填一个 RSSOK 用户名，公开收藏夹就变成站里的卡片聚合页和最新文章页。WordPress 版和 Typecho 版都有，免维护免部署，不碰主题。">
+  <meta property="og:image" content="https://aierasite.com/wordpress/plugins/rssok/assets/img/cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="RSSOK 前台效果：按网站分组的卡片聚合页（暗色）">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RSSOK｜WordPress / Typecho RSS 内容聚合插件，免维护免部署">
+  <meta name="twitter:description" content="填一个 RSSOK 用户名，公开收藏夹就变成站里的卡片聚合页和最新文章页。WordPress 版和 Typecho 版都有，免维护免部署，不碰主题。">
+  <meta name="twitter:image" content="https://aierasite.com/wordpress/plugins/rssok/assets/img/cover.jpg">
+  <meta name="twitter:image:alt" content="RSSOK 前台效果：按网站分组的卡片聚合页（暗色）">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://aierasite.com/wordpress/plugins/rssok/#webpage",
+        "url": "https://aierasite.com/wordpress/plugins/rssok/",
+        "name": "RSSOK｜WordPress / Typecho RSS 内容聚合插件，免维护免部署",
+        "description": "WordPress 和 Typecho 都能用的 RSS 内容聚合插件：填一个 RSSOK 用户名，公开收藏夹就变成站里的卡片聚合页和最新文章页。两个版本各自打包，免维护免部署，不碰主题。",
+        "inLanguage": "zh-CN",
+        "isPartOf": { "@id": "https://aierasite.com/#website" },
+        "about": { "@id": "https://aierasite.com/wordpress/plugins/rssok/#software" },
+        "primaryImageOfPage": { "@id": "https://aierasite.com/wordpress/plugins/rssok/#cover" },
+        "breadcrumb": { "@id": "https://aierasite.com/wordpress/plugins/rssok/#breadcrumb" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://aierasite.com/#website",
+        "url": "https://aierasite.com/",
+        "name": "AI Era Site",
+        "inLanguage": "zh-CN",
+        "publisher": { "@id": "https://aierasite.com/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://aierasite.com/wordpress/plugins/rssok/#software",
+        "name": "RSSOK",
+        "alternateName": "RSSOK WordPress / Typecho RSS 内容聚合插件",
+        "url": "https://aierasite.com/wordpress/plugins/rssok/",
+        "sameAs": [
+          "https://github.com/codesbuff/rssok-wordpress",
+          "https://github.com/codesbuff/rssok-typecho"
+        ],
+        "description": "填一个 RSSOK 用户名，公开收藏夹就变成站里的卡片聚合页和最新文章页。WordPress 版和 Typecho 版都有，免维护免部署，不碰主题。",
+        "applicationCategory": "BloggingApplication",
+        "applicationSubCategory": "WordPress / Typecho Plugin",
+        "operatingSystem": "WordPress 7.1+ / Typecho 1.3+ / PHP 7.4 – 8.5",
+        "softwareVersion": "1.3.3 / 1.2.5",
+        "license": "https://www.gnu.org/licenses/gpl-2.0.html",
+        "inLanguage": "zh-CN",
+        "image": "https://aierasite.com/wordpress/plugins/rssok/assets/img/cover.jpg",
+        "screenshot": "https://aierasite.com/wordpress/plugins/rssok/assets/img/cover.jpg",
+        "featureList": [
+          "WordPress 版与 Typecho 版各自一个 zip，都不依赖其他插件",
+          "按网站分组：一个网站一张卡，列出最新 10 篇，按收藏时分的分类分组",
+          "最新文章页：全部收藏源合成一条时间流，按发布时间倒序，可按分类筛选和分页",
+          "点击标题直达原文",
+          "自动取站点图标主色当卡片强调色，取不到用内置 8 色兜底",
+          "前台独立模板，日间 / 夜间两套配色，不受当前主题样式影响",
+          "不抓网页、不写数据库、不跑定时任务，缓存 6 小时"
+        ],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY", "availability": "https://schema.org/InStock" },
+        "author": { "@type": "Person", "name": "软糖" },
+        "publisher": { "@id": "https://aierasite.com/#organization" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://aierasite.com/wordpress/plugins/rssok/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "AI Era Site", "item": "https://aierasite.com/" },
+          { "@type": "ListItem", "position": 2, "name": "RSSOK – WordPress / Typecho RSS 内容聚合插件", "item": "https://aierasite.com/wordpress/plugins/rssok/" }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://aierasite.com/#organization",
+        "name": "AI Era Site",
+        "url": "https://aierasite.com/"
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://aierasite.com/wordpress/plugins/rssok/#cover",
+        "url": "https://aierasite.com/wordpress/plugins/rssok/assets/img/cover.jpg",
+        "contentUrl": "https://aierasite.com/wordpress/plugins/rssok/assets/img/cover.jpg",
+        "width": 1280,
+        "height": 720,
+        "caption": "RSSOK 前台效果：按网站分组的卡片聚合页（暗色）"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css">
+  <noscript><style>.reader-more-wrap{display:none}.reader-chips{display:none}</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="RSSOK 插件介绍页首页">
+        <span class="brand-word">RSSOK</span><span class="brand-bang" aria-hidden="true">!</span>
+        <span class="brand-sub">插件</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <button class="nav-toggle" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="打开导航菜单">
+          <span class="nav-toggle-label">菜单</span>
+          <span class="nav-icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+        <ul class="site-menu" id="site-menu" popover="auto">
+          <li><a href="#steps" data-nav-link>三步配好</a></li>
+          <li><a href="#front" data-nav-link>前台效果</a></li>
+          <li><a href="#install" data-nav-link>安装与问答</a></li>
+          <li class="menu-home"><a class="nav-home" href="https://aierasite.com/" target="_blank" rel="noopener" title="AI Era Site 官网首页" data-nav-link>首页<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li class="menu-cta"><a class="btn btn-accent btn-sm" href="#install" data-nav-link>装进站里</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn-accent btn-sm header-cta" href="#install" data-magnetic>
+        装进站里
+        <svg class="icon icon-down" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ===== 首屏 ===== -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="status-pill">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>WordPress / Typecho 插件</span>
+            <span class="status-sep" aria-hidden="true">/</span>
+            <span>免维护 · 免部署</span>
+          </p>
+          <h1 class="hero-title" id="hero-title">
+            <span class="line line-cat"><span>RSS 内容聚合插件</span></span>
+            <span class="line"><span>填个用户名，</span></span>
+            <span class="line"><span>收藏夹变<mark>阅读页</mark>。</span></span>
+          </h1>
+          <p class="hero-lede">装进 WordPress 或 Typecho，填上你在 RSSOK 平台的用户名、把收藏夹设为公开，站里就多出两个页面：按网站分组的卡片聚合页，和按时间倒序的最新文章页。不抓网页、不写数据库、不跑定时任务。</p>
+          <div class="hero-actions">
+            <a class="btn btn-accent btn-lg" href="https://github.com/codesbuff/rssok-wordpress" target="_blank" rel="noopener" data-magnetic>
+              <svg class="icon icon-gh" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              WordPress 版 GitHub
+            </a>
+            <a class="btn btn-ghost btn-lg" href="https://github.com/codesbuff/rssok-typecho" target="_blank" rel="noopener" data-magnetic>
+              <svg class="icon icon-gh" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              Typecho 版 GitHub
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#demo" data-jump-demo data-magnetic>
+              看前台长什么样
+              <svg class="icon icon-down" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- 前台交互预览 -->
+        <div class="hero-stage">
+          <div class="reader tilt" id="demo" data-tilt data-tilt-scope="#hero" data-tilt-max="3" aria-label="聚合阅读页交互预览（演示数据）">
+            <div class="reader-bar">
+              <span class="reader-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="reader-url" id="demo-url">your-site.com / rssok</span>
+              <span class="reader-tag">演示数据</span>
+            </div>
+
+            <div class="reader-view" id="demo-view" data-theme="light">
+              <header class="reader-head">
+                <span class="reader-brand">
+                  <span class="reader-logo" aria-hidden="true">茶</span>
+                  <span class="reader-brand-text"><b>山茶小站</b><small>RSS 内容聚合阅读</small></span>
+                </span>
+                <span class="reader-nav" aria-hidden="true">
+                  <span>首页</span><span class="is-current">RSSOK</span><span>最新文章</span>
+                </span>
+                <button class="reader-mode" id="demo-mode" type="button" aria-pressed="false" aria-label="切换预览的日间 / 夜间模式" title="切换日间 / 夜间模式">
+                  <svg class="fi i-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.9 4.9 1.4 1.4"/><path d="m17.7 17.7 1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m4.9 19.1-1.4-1.4"/><path d="m17.7 6.3 1.4-1.4"/></svg>
+                  <svg class="fi i-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+                </button>
+              </header>
+
+              <div class="reader-chips" role="tablist" aria-label="切换演示分类">
+                <button class="reader-chip is-active" type="button" role="tab" aria-selected="true" data-demo-cat="tech">技术 <em>6</em></button>
+                <button class="reader-chip" type="button" role="tab" aria-selected="false" data-demo-cat="photo">摄影 <em>6</em></button>
+                <button class="reader-chip" type="button" role="tab" aria-selected="false" data-demo-cat="travel">旅行 <em>6</em></button>
+                <button class="reader-chip" type="button" role="tab" aria-selected="false" data-demo-cat="life">生活 <em>6</em></button>
+              </div>
+
+              <div class="reader-cathead">
+                <h4 id="demo-cat-title">技术</h4>
+                <span id="demo-cat-count">6 个网站</span>
+              </div>
+
+              <div class="reader-grid" id="demo-grid" aria-live="polite"><noscript><p class="reader-noscript">这个预览窗需要启用 JavaScript 才能切换分类和加载卡片；本页下方「前台效果」有插件的真实截图。</p></noscript></div>
+
+              <div class="reader-more-wrap">
+                <button class="reader-more" id="demo-more" type="button">
+                  <span class="rm-text">加载更多网站</span>
+                  <span class="rm-spinner" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <p class="reader-foot">Copyright © 2026 山茶小站 版权所有 · 本站为第三方 RSS 内容聚合页面</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="hero-stats" aria-label="插件关键数字">
+          <div class="stat">
+            <dt>配好步骤</dt>
+            <dd><span class="stat-num" data-count-to="3">3</span><span class="stat-unit">步</span></dd>
+          </div>
+          <div class="stat">
+            <dt>前台页面</dt>
+            <dd><span class="stat-num" data-count-to="2">2</span><span class="stat-unit">个</span></dd>
+          </div>
+          <div class="stat">
+            <dt>内容缓存</dt>
+            <dd><span class="stat-num" data-count-to="6">6</span><span class="stat-unit">小时</span></dd>
+          </div>
+          <div class="stat">
+            <dt>抓取任务</dt>
+            <dd><span class="stat-num" data-count-to="0">0</span><span class="stat-unit">个</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== 01 三步配好 ===== -->
+    <section class="section section-steps" id="steps" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="steps-title">三步，把收藏夹<br>搬进站里。</h2>
+          <p class="section-lede">不用写代码，也不用改主题。一个 RSSOK 用户名、一个公开的收藏夹，就够了。</p>
+        </div>
+
+        <div class="steps-layout" id="steps-layout">
+          <div class="step-tabs" role="tablist" aria-label="配置步骤">
+            <button class="step-btn is-active" type="button" role="tab" id="step-tab-1" aria-selected="true" aria-controls="step-panel-1" data-step="0">
+              <span class="step-no">01</span>
+              <span class="step-tab-text"><strong>拿到用户名</strong></span>
+              <span class="step-timer" aria-hidden="true"><i></i></span>
+            </button>
+            <button class="step-btn" type="button" role="tab" id="step-tab-2" aria-selected="false" aria-controls="step-panel-2" data-step="1" tabindex="-1">
+              <span class="step-no">02</span>
+              <span class="step-tab-text"><strong>公开收藏夹</strong></span>
+              <span class="step-timer" aria-hidden="true"><i></i></span>
+            </button>
+            <button class="step-btn" type="button" role="tab" id="step-tab-3" aria-selected="false" aria-controls="step-panel-3" data-step="2" tabindex="-1">
+              <span class="step-no">03</span>
+              <span class="step-tab-text"><strong>后台填上，保存</strong></span>
+              <span class="step-timer" aria-hidden="true"><i></i></span>
+            </button>
+          </div>
+
+          <div class="step-stage">
+            <!-- 步骤 1 -->
+            <article class="step-panel is-active" id="step-panel-1" role="tabpanel" aria-labelledby="step-tab-1" data-panel="0">
+              <div class="step-copy">
+                <h3>先看清楚：是用户名，不是昵称。</h3>
+                <p>登录 RSSOK，进「个人中心」看自己的用户名。只能用英文字母或数字，180 天内只能改一次；填成昵称的话，前台读不到任何内容。</p>
+              </div>
+              <div class="step-visual" aria-hidden="true">
+                <div class="mock-card profile-mock">
+                  <div class="mock-profile-top">
+                    <span class="mock-avatar">玖</span>
+                    <div>
+                      <strong>玖香册</strong>
+                      <small>RSSOK 个人中心 · 账号资料</small>
+                    </div>
+                    <span class="mock-badge is-ok">已认证</span>
+                  </div>
+                  <div class="mock-field">
+                    <label>用户名</label>
+                    <div class="mock-input is-focus"><span>jiuxiangce</span><span class="mock-caret"></span><em>✓ 可用</em></div>
+                    <small>仅限英文字母或数字 · 180 天内可修改 1 次</small>
+                  </div>
+                  <div class="mock-row-line"><span>昵称</span><b>玖香册</b></div>
+                  <div class="mock-row-line"><span>最近修改</span><b>2026-12-20</b></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 步骤 2 -->
+            <article class="step-panel" id="step-panel-2" role="tabpanel" aria-labelledby="step-tab-2" data-panel="1" hidden>
+              <div class="step-copy">
+                <h3>收藏夹公开，插件才读得到。</h3>
+                <p>到「我的收藏」页，把标题旁的按钮从「未公开」切成「已公开」。收藏时分的分类，会原样变成前台的分组。</p>
+              </div>
+              <div class="step-visual" aria-hidden="true">
+                <div class="mock-card fav-mock">
+                  <div class="mock-fav-head">
+                    <div>
+                      <strong>我的收藏</strong>
+                      <small>18 个网站 · 4 个分类</small>
+                    </div>
+                    <span class="mock-switch" data-on="true"><i>未公开</i><b>已公开</b><span class="mock-switch-knob"></span></span>
+                  </div>
+                  <div class="mock-fav-list">
+                    <div class="mock-fav-item"><i style="background:#60a5fa">雾</i><span><b>雾起时</b><small>wùqǐshí.com · 技术</small></span><em>已公开</em></div>
+                    <div class="mock-fav-item"><i style="background:#f14d42">A</i><span><b>Another Dayu</b><small>dayu.me · 技术</small></span><em>已公开</em></div>
+                    <div class="mock-fav-item"><i style="background:#34c17a">神</i><span><b>神经蛙</b><small>shenjingwa.cn · 技术</small></span><em>已公开</em></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 步骤 3 -->
+            <article class="step-panel" id="step-panel-3" role="tabpanel" aria-labelledby="step-tab-3" data-panel="2" hidden>
+              <div class="step-copy">
+                <h3>后台填上用户名，保存。</h3>
+                <p>WordPress 版在「设置 → RSSOK」填；Typecho 版在「控制台 → 插件 → RSS 聚合阅读器 → 设置」填。保存后打开 你的域名/rssok 就能看到页面。想先看效果，WordPress 版点「使用演示用户 jiuxiangce」，不用注册。</p>
+              </div>
+              <div class="step-visual" aria-hidden="true">
+                <div class="mock-card admin-mock">
+                  <div class="mock-admin-title">RSSOK</div>
+                  <div class="mock-notice"><b>想快速预览效果？</b> 可以先使用演示用户 jiuxiangce 查看聚合阅读页和最新文章页。<span>使用演示用户 jiuxiangce</span></div>
+                  <div class="mock-admin-row">
+                    <label>RSSOK 平台用户名</label>
+                    <div class="mock-input"><span>jiuxiangce</span></div>
+                    <small>仅允许英文字母或数字。填写后访问 your-site.com/rssok 即可看到聚合阅读页面。</small>
+                  </div>
+                  <div class="mock-admin-check"><i></i><span>在前台显示 RSSOK 技术支持链接与 GitHub 图标按钮</span></div>
+                  <div class="mock-cache-line">共 2 个缓存文件，占用 48.6 KB，最近更新 2026-12-27 10:24，有效期 6 小时。<code>…/uploads/rssok-cache/</code></div>
+                  <div class="mock-admin-actions"><span class="mock-btn-primary">保存设置</span><span class="mock-btn">清空缓存</span></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 02 前台效果（暗色阅读区） ===== -->
+    <section class="section section-front" id="front" aria-labelledby="front-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="front-title">一面页面，<br>两套看法。</h2>
+          <p class="section-lede">前台独立模板，不吃主题样式；日间、夜间两套配色都单独调好了。</p>
+        </div>
+      </div>
+
+      <!-- 滚动关灯：真实截图的浅色 → 暗色圆形翻转 -->
+      <div class="flip" id="flip" aria-label="浅色与暗色界面翻转演示">
+        <div class="flip-sticky">
+          <div class="container flip-head">
+            <div>
+              <h3>往下滚，把灯关掉。</h3>
+            </div>
+          </div>
+
+          <div class="container flip-stage">
+            <div class="flip-frame tilt" id="flip-frame" data-tilt data-tilt-scope="#flip" data-tilt-max="2">
+              <div class="frame-bar">
+                <span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="frame-url">your-site.com / rssok</span>
+                <button class="flip-btn" id="flip-btn" type="button" aria-pressed="false" aria-label="切换浅色 / 暗色预览">
+                  <svg class="fi i-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.9 4.9 1.4 1.4"/><path d="m17.7 17.7 1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m4.9 19.1-1.4-1.4"/><path d="m17.7 6.3 1.4-1.4"/></svg>
+                  <svg class="fi i-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+                </button>
+              </div>
+              <div class="flip-screen" id="flip-screen">
+                <img class="flip-img flip-img-light" src="assets/img/card-light.png" alt="RSSOK 聚合阅读页浅色界面截图，演示数据" width="1400" height="1069">
+                <img class="flip-img flip-img-dark" src="assets/img/card-dark.png" alt="RSSOK 聚合阅读页暗色界面截图，演示数据" width="1600" height="900" aria-hidden="true">
+                <span class="flip-badge" id="flip-badge">浅色 · 默认</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="container flip-foot">
+            <div class="flip-bar" aria-hidden="true"><i id="flip-bar-fill"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 其他真实页面：切换查看 -->
+      <div class="container shots" id="shots">
+        <div class="shots-head">
+          <h3>不止一页，点着看。</h3>
+        </div>
+        <div class="shots-layout">
+          <div class="shots-tabs" role="tablist" aria-label="切换查看其他页面截图">
+            <button class="shot-tab is-active" type="button" role="tab" id="shot-tab-latest" aria-selected="true" aria-controls="shot-panel-latest" data-shot="latest">
+              <span class="shot-no">A</span>
+              <span class="shot-tab-text"><strong>最新文章页</strong></span>
+            </button>
+            <button class="shot-tab" type="button" role="tab" id="shot-tab-mobile" aria-selected="false" aria-controls="shot-panel-mobile" data-shot="mobile" tabindex="-1">
+              <span class="shot-no">B</span>
+              <span class="shot-tab-text"><strong>手机端</strong></span>
+            </button>
+            <button class="shot-tab" type="button" role="tab" id="shot-tab-admin" aria-selected="false" aria-controls="shot-panel-admin" data-shot="admin" tabindex="-1">
+              <span class="shot-no">C</span>
+              <span class="shot-tab-text"><strong>后台设置页</strong></span>
+            </button>
+            <button class="shot-tab" type="button" role="tab" id="shot-tab-fav" aria-selected="false" aria-controls="shot-panel-fav" data-shot="fav" tabindex="-1">
+              <span class="shot-no">D</span>
+              <span class="shot-tab-text"><strong>平台收藏夹</strong></span>
+            </button>
+          </div>
+
+          <div class="shots-stage">
+            <div class="shot-frame" id="shot-frame">
+              <div class="frame-bar">
+                <span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="frame-url" id="shot-url">your-site.com / rssok / latest</span>
+              </div>
+              <div class="shot-panel is-active" id="shot-panel-latest" role="tabpanel" aria-labelledby="shot-tab-latest" data-shot-panel="latest">
+                <img src="assets/img/latest.png" alt="RSSOK 最新文章页截图：文章时间流、分类筛选和分页" width="1440" height="2100" loading="lazy" decoding="async">
+              </div>
+              <div class="shot-panel" id="shot-panel-mobile" role="tabpanel" aria-labelledby="shot-tab-mobile" data-shot-panel="mobile" hidden>
+                <div class="phone"><div class="phone-screen"><img src="assets/img/latest-mobile.png" alt="RSSOK 最新文章页手机端截图" width="780" height="4524" loading="lazy" decoding="async"></div></div>
+              </div>
+              <div class="shot-panel shot-panel-plain" id="shot-panel-admin" role="tabpanel" aria-labelledby="shot-tab-admin" data-shot-panel="admin" hidden>
+                <img src="assets/img/admin-settings.png" alt="WordPress 后台「设置 → RSSOK」截图：用户名、前台署名、缓存状态与演示用户按钮" width="1400" height="764" loading="lazy" decoding="async">
+              </div>
+              <div class="shot-panel shot-panel-plain" id="shot-panel-fav" role="tabpanel" aria-labelledby="shot-tab-fav" data-shot-panel="fav" hidden>
+                <img src="assets/img/favorites.png" alt="RSSOK 平台「我的收藏」截图：收藏夹标题旁的已公开开关" width="1327" height="637" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="front-facts">
+          <article class="fact" data-reveal>
+            <span class="fact-no">01</span>
+            <h3>按网站分组</h3>
+            <p>一个网站一张卡，列出它最新的 10 篇；按你收藏时分的分类分组。</p>
+          </article>
+          <article class="fact" data-reveal>
+            <span class="fact-no">02</span>
+            <h3>标题直达原文</h3>
+            <p>点标题直接跳原文，不经过摘要页；卡片右上角的日历按钮能翻这个站的历史文章。</p>
+          </article>
+          <article class="fact" data-reveal>
+            <span class="fact-no">03</span>
+            <h3>最新文章页</h3>
+            <p>全部收藏源合成一条时间流，按发布时间倒序，可按分类筛选和分页。</p>
+          </article>
+          <article class="fact" data-reveal>
+            <span class="fact-no">04</span>
+            <h3>图标取主色</h3>
+            <p>自动取站点图标主色当卡片强调色，取不出来就用内置 8 色兜底。</p>
+          </article>
+          <article class="fact" data-reveal>
+            <span class="fact-no">05</span>
+            <h3>日间 / 夜间</h3>
+            <p>跟随系统偏好，也能在顶栏手动切；选过的模式会记住。</p>
+          </article>
+          <article class="fact" data-reveal>
+            <span class="fact-no">06</span>
+            <h3>不碰主题</h3>
+            <p>整页独立渲染，不受当前主题 CSS 影响；换主题、改样式，页面不变。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 03 安装与问答 ===== -->
+    <section class="section section-install" id="install" aria-labelledby="install-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="install-title">装进站里，<br>四步以内。</h2>
+          <p class="section-lede">WordPress 版、Typecho 版各一个 zip，都不依赖别的插件；装完在后台填一次用户名就行。</p>
+        </div>
+
+        <ol class="install-steps">
+          <li data-reveal>
+            <span class="install-no">01</span>
+            <h3>下载 zip</h3>
+            <p>WordPress 版：<a href="https://github.com/codesbuff/rssok-wordpress/releases" target="_blank" rel="noopener">WordPress 仓库 Releases</a> 下载 <code>rssok-1.3.3.zip</code>。Typecho 版：<a href="https://github.com/codesbuff/rssok-typecho/releases" target="_blank" rel="noopener">Typecho 仓库 Releases</a> 下载 <code>RSSOK-Typecho-1.2.5.zip</code>。</p>
+          </li>
+          <li data-reveal>
+            <span class="install-no">02</span>
+            <h3>上传并启用</h3>
+            <p>WordPress：后台「插件 → 安装插件 → 上传插件」选中 zip 启用，或把 <code>rssok</code> 文件夹传到 <code>wp-content/plugins/</code>。Typecho：把 <code>rssok</code> 文件夹传到 <code>usr/plugins/</code>，到「控制台 → 插件」启用。</p>
+          </li>
+          <li data-reveal>
+            <span class="install-no">03</span>
+            <h3>填用户名</h3>
+            <p>WordPress 进「设置 → RSSOK」，Typecho 进「控制台 → 插件 → RSS 聚合阅读器 → 设置」，填 RSSOK 用户名并保存；想先看效果，就填演示用户 <code>jiuxiangce</code>。</p>
+          </li>
+          <li data-reveal>
+            <span class="install-no">04</span>
+            <h3>打开前台</h3>
+            <p>访问 <code>你的域名/rssok</code> 看聚合页，<code>/rssok/latest</code> 看最新文章。没开伪静态时，WordPress 用 <code>?rssok=1</code> 和 <code>?rssok=latest</code>，Typecho 用 <code>index.php?action=rssok</code>。</p>
+          </li>
+        </ol>
+
+        <div class="req-row" aria-label="运行要求">
+          <span class="req-chip">WordPress 7.1+</span>
+          <span class="req-chip">Typecho 1.3+</span>
+          <span class="req-chip">PHP 7.4 – 8.5</span>
+          <span class="req-chip">SimpleXML 扩展</span>
+          <span class="req-chip">缓存目录可写</span>
+          <span class="req-chip">GPL-2.0-or-later</span>
+        </div>
+
+        <div class="faq" aria-label="常见问题">
+          <details class="faq-item" open>
+            <summary>前台提示「收藏夹暂未公开」？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>说明用户名存在，但收藏夹还没公开。到 RSSOK 平台的「我的收藏」把标题旁的按钮切成「已公开」，回后台清一下缓存再刷新。</p>
+          </details>
+          <details class="faq-item">
+            <summary>提示「尚未配置用户名」？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>还没在「设置 → RSSOK」里填用户名，或者用户名被清空了。填好保存即可；演示用户 jiuxiangce 也能直接预览。</p>
+          </details>
+          <details class="faq-item">
+            <summary>页面是空的，或少了几个分类？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>先确认填的是英文字母或数字组成的用户名，不是昵称；再确认收藏夹里确实有订阅源，并且收藏时给它们分了分类。</p>
+          </details>
+          <details class="faq-item">
+            <summary>缓存目录不可写怎么办？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>设置页的缓存状态里会红字提示「目录不可写，缓存不会生效」。把 <code>wp-content/uploads</code> 调成 Web 进程可写，插件会自己建 <code>rssok-cache</code> 子目录。</p>
+          </details>
+          <details class="faq-item">
+            <summary>升级会丢配置吗？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>不会。配置存在 options 表（<code>rssok_settings</code>），缓存单独放在 uploads 目录；覆盖插件文件或整包替换都不影响。只有卸载时才会清理。</p>
+          </details>
+          <details class="faq-item">
+            <summary>能换掉默认的 RSSOK 平台域名吗？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>能。在 <code>wp-config.php</code> 里定义 <code>RSSOK_SITE</code> 常量，或者用 <code>rssok_site_url</code> 过滤器，把默认的 rss.xxmd.com 换成你的地址。</p>
+          </details>
+          <details class="faq-item">
+            <summary>图标不显示，只剩一个首字圆点？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>图标是懒加载的第三方图片；加载失败时卡片会自动用站名首字兜底，不影响标题、日期和跳转。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 收尾 ===== -->
+    <section class="final-cta" id="final" aria-labelledby="cta-title">
+      <div class="container final-inner">
+        <div class="final-copy">
+          <h2 id="cta-title">把 RSS 阅读页，<br>装进你的站。</h2>
+          <p>装好填个用户名；收藏夹更新，页面自己跟着变。</p>
+        </div>
+        <div class="final-actions">
+          <a class="btn btn-accent btn-lg" href="https://github.com/codesbuff/rssok-wordpress" target="_blank" rel="noopener" data-magnetic>
+            <svg class="icon icon-gh" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            WordPress 版 GitHub
+          </a>
+          <a class="btn btn-outline-light btn-lg" href="https://github.com/codesbuff/rssok-typecho" target="_blank" rel="noopener" data-magnetic>
+            <svg class="icon icon-gh" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            Typecho 版 GitHub
+          </a>
+        </div>
+      </div>
+      <div class="final-mark" id="final-mark" aria-hidden="true">RSSOK!</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="#top" aria-label="回到 RSSOK 插件介绍页顶部">
+          <span class="brand-word">RSSOK</span><span class="brand-bang" aria-hidden="true">!</span>
+        </a>
+        <p>给 WordPress 和 Typecho 用的 RSS 内容聚合插件。</p>
+      </div>
+      <nav class="footer-col" aria-label="本页">
+        <h3>本页</h3>
+        <ul>
+          <li><a href="#steps">三步配好</a></li>
+          <li><a href="#front">前台效果</a></li>
+          <li><a href="#install">安装与问答</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="相关">
+        <h3>相关</h3>
+        <ul>
+          <li><a href="https://rss.xxmd.com" target="_blank" rel="noopener">RSSOK 平台</a></li>
+          <li><a href="https://rss.xxmd.com/favorites" target="_blank" rel="noopener">公开收藏夹</a></li>
+          <li><a href="https://github.com/codesbuff/rssok-wordpress" target="_blank" rel="noopener">GitHub · WordPress 版</a></li>
+          <li><a href="https://github.com/codesbuff/rssok-typecho" target="_blank" rel="noopener">GitHub · Typecho 版</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p class="copyright">Copyright © <span data-year-start>2026</span> - <span data-year>2026</span> <a href="https://aierasite.com/" target="_blank" rel="noopener">AI Era Site</a>. All Rights Reserved. AI Era Site 版权所有</p>
+    </div>
+  </footer>
+
+  <nav class="section-rail" aria-label="页面章节" data-section-rail>
+    <span class="rail-progress" aria-hidden="true"></span>
+    <a class="rail-link" href="#top" data-rail="top" aria-current="true">
+      <span class="rail-label">首页</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+    <a class="rail-link" href="#steps" data-rail="steps">
+      <span class="rail-label">三步配好</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+    <a class="rail-link" href="#front" data-rail="front">
+      <span class="rail-label">前台效果</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+    <a class="rail-link" href="#install" data-rail="install">
+      <span class="rail-label">安装与问答</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+  </nav>
+
+  <button class="back-top" type="button" aria-label="回到顶部">
+    <svg class="back-top-ring" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="back-top-track" cx="22" cy="22" r="19"></circle>
+      <circle class="back-top-fill" cx="22" cy="22" r="19"></circle>
+    </svg>
+    <svg class="back-top-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M8 13V3.5M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

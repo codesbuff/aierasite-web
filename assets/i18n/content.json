@@ -1,0 +1,122 @@
+{
+  "zh-TW": {
+    "plugins": {
+      "aierasite": {
+        "tagline": "WordPress 部落格 AI 外掛，寫文章、審留言、做 SEO，用你的口吻回覆讀者。",
+        "description": "給個人部落格用的 WordPress AI 外掛。填好模型 API Key，就能用 24 個模型產生 SEO 標題、關鍵字和描述，在編輯器裡改錯字、去掉 AI 腔；留言先審核，再依你的口吻只回覆正常留言；主模型欠費或出錯時，依價格自動換下一家。網站地圖、SMTP 通知和前端加速也都包了，免費開源，後台支援 7 種語言。"
+      },
+      "rssok": {
+        "tagline": "RSS 內容聚合外掛，免維護免部署，輕鬆查看自己感興趣的訂閱源。",
+        "description": "填一個 RSSOK 使用者名稱，公開收藏夾就變成你站裡的閱讀頁：依網站分組的卡片聚合頁，再加一條依時間倒序的最新文章流。前台獨立範本，換佈景主題不受影響；內建日間 / 夜間配色，網站圖示自動取主色。不抓網頁、不寫資料庫、不跑排程，快取 6 小時，失敗時繼續用舊快取。一個 zip、填一次使用者名稱就能用。"
+      },
+      "aiera-openrepo": {
+        "tagline": "開源專案一鍵擷取外掛，輸入專案倉庫網址就能取得完整資訊。",
+        "description": "WordPress 開源專案收錄外掛：貼上 GitHub、GitLab、Gitee、GitCode、Bitbucket 倉庫網址，自動抓回專案簡介、Star、語言、README 和配圖，AI 寫好摘要和 SEO 存成草稿；內建目錄範本、24 套配色和定時更新，需搭配主外掛 Butler by AI Era Site。"
+      },
+      "aiera-autopost": {
+        "tagline": "WordPress 智慧採集器外掛，AI 加持從擷取到定時發佈的完整流程。",
+        "description": "WordPress 智慧採集器外掛，AI 加持整條採集流程：貼上一個列表頁網址，自動抓新文章、去廣告抽正文、照站長口吻改寫、圖片入庫，排在原文前 6–72 小時定時發佈。免寫規則、免設代理，模型、SEO、封面交由主外掛 Butler by AI Era Site 處理。"
+      }
+    }
+  },
+  "en": {
+    "plugins": {
+      "aierasite": {
+        "tagline": "AI plugin for WordPress blogs: writes posts, moderates comments and does SEO in your voice.",
+        "description": "A WordPress AI plugin for personal blogs. Add a model API key and 24 models can write SEO titles, keywords and descriptions, fix typos in the editor and strip the AI tone. Comments are screened first, then only genuine ones get a reply in your voice. If the main model runs out of credit or errors out, it switches to the next one by price. Sitemap, SMTP alerts and front-end speed-ups included. Free and open source, admin in 7 languages."
+      },
+      "rssok": {
+        "tagline": "RSS aggregation plugin — zero maintenance, zero setup, read the feeds you care about.",
+        "description": "Enter one RSSOK username and your public bookmarks become a reading page on your site: cards grouped by website plus a latest-posts stream in reverse chronological order. Standalone front-end template that survives theme changes, with built-in day / night colors and site icons tinted from the site’s main color. No page scraping, no database writes, no cron jobs; cached for 6 hours and keeps the old cache on failure. One zip, one username, done."
+      },
+      "aiera-openrepo": {
+        "tagline": "One-click open-source repo importer — paste a repository URL and get all the details.",
+        "description": "WordPress plugin for indexing open-source projects: paste a GitHub, GitLab, Gitee, GitCode or Bitbucket repository URL and it pulls the summary, stars, language, README and images, then AI writes the excerpt and SEO and saves a draft. Ships with a directory template, 24 color schemes and scheduled refresh. Requires the main plugin Butler by AI Era Site."
+      },
+      "aiera-autopost": {
+        "tagline": "Smart WordPress scraper plugin — AI runs the whole flow from fetch to scheduled publish.",
+        "description": "A smart WordPress scraper with AI across the whole pipeline: paste a list-page URL and it finds new articles, strips ads and extracts the body, rewrites in your voice, stores images locally and schedules each post 6–72 hours ahead of the source. No rules to write, no proxies to configure; models, SEO and covers come from the main plugin Butler by AI Era Site."
+      }
+    }
+  },
+  "ja": {
+    "plugins": {
+      "aierasite": {
+        "tagline": "WordPress ブログ向け AI プラグイン。記事執筆、コメント審査、SEO をあなたの口調で。",
+        "description": "個人ブログ向けの WordPress AI プラグイン。モデルの API キーを入れるだけで、24 モデルが SEO タイトル・キーワード・説明文を生成し、エディターで誤字修正や AI っぽさの除去も行います。コメントはまず審査し、正常なものだけをあなたの口調で返信。メインモデルの残高切れやエラー時は価格順に次のモデルへ自動で切り替えます。サイトマップ、SMTP 通知、フロントの高速化も同梱。無料・オープンソース、管理画面は 7 言語対応。"
+      },
+      "rssok": {
+        "tagline": "RSS 記事をまとめるプラグイン。メンテも導入も不要で、読みたいフィードを快適に。",
+        "description": "RSSOK のユーザー名を一つ入れるだけで、公開ブックマークがサイト内のリーディングページに変わります。サイトごとにグループ化したカード一覧に、時系列の最新記事フィードを追加。フロントは独立テンプレートでテーマを変えても崩れず、昼夜テーマとサイトアイコンの自動配色も内蔵。ページ取得・DB 書き込み・cron は不要で、キャッシュは 6 時間、失敗時は古いキャッシュを継続利用します。zip ひとつ、ユーザー名を一度入れるだけ。"
+      },
+      "aiera-openrepo": {
+        "tagline": "オープンソースプロジェクトをワンクリック取得。リポジトリ URL を貼るだけで情報が揃う。",
+        "description": "WordPress 用のオープンソース収録プラグイン。GitHub、GitLab、Gitee、GitCode、Bitbucket のリポジトリ URL を貼ると、概要・スター数・言語・README・画像を自動取得し、AI が要約と SEO を書いて下書き保存します。ディレクトリ用テンプレート、24 色のカラースキーム、定期更新付き。メインプラグイン Butler by AI Era Site が必要です。"
+      },
+      "aiera-autopost": {
+        "tagline": "WordPress 向け AI 収集プラグイン。取得から予約投稿まで全工程を AI が支援。",
+        "description": "AI を活かした WordPress の収集プラグイン。一覧ページの URL を貼るだけで、新着記事を検出し、広告を除いて本文を抽出、あなたの口調で書き直し、画像をサイトに保存して、元記事より 6〜72 時間早く予約投稿します。ルール記述もプロキシ設定も不要。モデル・SEO・カバー画像はメインプラグイン Butler by AI Era Site を利用します。"
+      }
+    }
+  },
+  "ko": {
+    "plugins": {
+      "aierasite": {
+        "tagline": "WordPress 블로그 AI 플러그인. 글쓰기, 댓글 검토, SEO를 내 말투로.",
+        "description": "개인 블로그용 WordPress AI 플러그인입니다. 모델 API 키를 넣으면 24개 모델로 SEO 제목·키워드·설명을 생성하고, 편집기에서 오타를 고치고 AI 말투를 걷어냅니다. 댓글은 먼저 검토한 뒤 정상 댓글만 내 말투로 답글을 답니다. 기본 모델이 한도 초과나 오류를 내면 가격순으로 다음 모델로 자동 전환합니다. 사이트맵, SMTP 알림, 프런트 속도 개선까지 포함. 무료 오픈소스, 관리 화면 7개 언어 지원."
+      },
+      "rssok": {
+        "tagline": "RSS 콘텐츠 수집 플러그인. 관리도 배포도 필요 없이 관심 피드를 가볍게 봅니다.",
+        "description": "RSSOK 사용자 이름 하나만 입력하면 공개 즐겨찾기가 사이트의 읽기 페이지로 바뀝니다. 사이트별로 묶인 카드 모음에 최신 글 타임라인을 더했습니다. 프런트는 독립 템플릿이라 테마를 바꿔도 영향이 없고, 주간/야간 색상과 사이트 아이콘 자동 색상도 내장했습니다. 페이지 수집, DB 쓰기, 크론 작업이 없으며 캐시는 6시간, 실패 시 이전 캐시를 이어 씁니다. zip 하나, 사용자 이름 한 번이면 끝."
+      },
+      "aiera-openrepo": {
+        "tagline": "오픈소스 프로젝트 원클릭 수집 플러그인. 저장소 주소만 넣으면 정보를 한 번에.",
+        "description": "WordPress 오픈소스 프로젝트 수집 플러그인입니다. GitHub, GitLab, Gitee, GitCode, Bitbucket 저장소 주소를 붙여넣으면 프로젝트 소개, 스타, 언어, README, 이미지를 자동으로 가져오고 AI가 요약과 SEO를 써서 초안으로 저장합니다. 디렉터리 템플릿, 24가지 색상 구성, 정기 갱신을 내장했으며 메인 플러그인 Butler by AI Era Site가 필요합니다."
+      },
+      "aiera-autopost": {
+        "tagline": "WordPress 스마트 수집 플러그인. 수집부터 예약 발행까지 AI가 전 과정을 돕습니다.",
+        "description": "AI가 전체 수집 과정을 돕는 WordPress 스마트 수집 플러그인입니다. 목록 페이지 주소를 붙여넣으면 새 글을 찾아 광고를 걷어내고 본문을 추출하며, 운영자 말투로 재작성하고 이미지를 사이트에 저장한 뒤 원문보다 6~72시간 앞서 예약 발행합니다. 규칙 작성도 프록시 설정도 필요 없고, 모델·SEO·커버는 메인 플러그인 Butler by AI Era Site를 사용합니다."
+      }
+    }
+  },
+  "de": {
+    "plugins": {
+      "aierasite": {
+        "tagline": "KI-Plugin für WordPress-Blogs: schreibt Artikel, prüft Kommentare und macht SEO in deinem Ton.",
+        "description": "Ein KI-Plugin für persönliche WordPress-Blogs. Mit einem Modell-API-Key erstellen 24 Modelle SEO-Titel, Keywords und Beschreibungen, korrigieren Tippfehler im Editor und nehmen den KI-Ton heraus. Kommentare werden zuerst geprüft, nur echte bekommen eine Antwort in deinem Ton. Bei leerem Guthaben oder Fehler des Hauptmodells wechselt es nach Preis zum nächsten. Sitemap, SMTP-Benachrichtigungen und Frontend-Beschleunigung inklusive. Kostenlos und Open Source, Admin in 7 Sprachen."
+      },
+      "rssok": {
+        "tagline": "RSS-Aggregations-Plugin – ohne Wartung und Einrichtung die eigenen Feeds lesen.",
+        "description": "Einmal den RSSOK-Benutzernamen eintragen, schon werden öffentliche Lesezeichen zur Leseseite auf deiner Website: Karten nach Website gruppiert plus ein Strom der neuesten Artikel in umgekehrter Zeitfolge. Eigenständiges Frontend-Template, unabhängig vom Theme, mit Tag-/Nachtfarben und automatisch eingefärbten Website-Icons. Kein Scraping, keine Datenbankschreibzugriffe, keine Cron-Jobs; 6 Stunden Cache und alter Cache bei Fehlern. Eine ZIP-Datei, ein Benutzername, fertig."
+      },
+      "aiera-openrepo": {
+        "tagline": "Open-Source-Import per Klick – Repository-URL einfügen und alle Infos erhalten.",
+        "description": "WordPress-Plugin zum Sammeln von Open-Source-Projekten: GitHub-, GitLab-, Gitee-, GitCode- oder Bitbucket-URL einfügen und es holt Beschreibung, Stars, Sprache, README und Bilder, die KI schreibt Zusammenfassung und SEO und speichert einen Entwurf. Mit Verzeichnis-Template, 24 Farbschemata und geplanter Aktualisierung. Benötigt das Haupt-Plugin Butler by AI Era Site."
+      },
+      "aiera-autopost": {
+        "tagline": "Intelligentes WordPress-Sammel-Plugin – KI begleitet den ganzen Weg bis zur geplanten Veröffentlichung.",
+        "description": "Ein intelligentes WordPress-Sammel-Plugin mit KI für die ganze Kette: Listen-URL einfügen, neue Artikel erkennen, Werbung entfernen und den Text extrahieren, in deinem Ton umschreiben, Bilder lokal speichern und 6–72 Stunden vor der Quelle einplanen. Keine Regeln, keine Proxys; Modelle, SEO und Cover kommen vom Haupt-Plugin Butler by AI Era Site."
+      }
+    }
+  },
+  "fr": {
+    "plugins": {
+      "aierasite": {
+        "tagline": "Plugin IA pour blogs WordPress : rédige des articles, modère les commentaires et fait le SEO dans votre style.",
+        "description": "Un plugin IA WordPress pour blogs personnels. Ajoutez une clé API de modèle et 24 modèles rédigent titres SEO, mots-clés et descriptions, corrigent les fautes dans l’éditeur et gomment le ton IA. Les commentaires sont d’abord filtrés, seuls les vrais reçoivent une réponse dans votre style. Si le modèle principal tombe en panne ou à court de crédit, il bascule vers le suivant selon le prix. Sitemap, alertes SMTP et accélération front inclus. Gratuit et open source, admin en 7 langues."
+      },
+      "rssok": {
+        "tagline": "Plugin d’agrégation RSS : sans entretien ni déploiement, lisez les flux qui vous intéressent.",
+        "description": "Saisissez un nom d’utilisateur RSSOK et vos favoris publics deviennent une page de lecture sur votre site : cartes regroupées par site web et flux des derniers articles par ordre antéchronologique. Modèle de front autonome, insensible au changement de thème, avec couleurs jour / nuit et icônes de site teintées automatiquement. Aucun scraping, aucune écriture en base, aucune tâche cron ; cache de 6 heures, ancien cache conservé en cas d’échec. Un zip, un nom d’utilisateur, c’est prêt."
+      },
+      "aiera-openrepo": {
+        "tagline": "Import de projets open source en un clic : collez une URL de dépôt et obtenez toutes les infos.",
+        "description": "Plugin WordPress pour indexer des projets open source : collez une URL GitHub, GitLab, Gitee, GitCode ou Bitbucket et il récupère résumé, étoiles, langage, README et images ; l’IA rédige le chapô et le SEO puis enregistre un brouillon. Livré avec un modèle de répertoire, 24 palettes et une actualisation planifiée. Nécessite le plugin principal Butler by AI Era Site."
+      },
+      "aiera-autopost": {
+        "tagline": "Plugin WordPress de collecte intelligente : l’IA gère tout, de la récupération à la publication programmée.",
+        "description": "Un plugin de collecte WordPress dopé à l’IA : collez l’URL d’une page de liste, il repère les nouveaux articles, retire les pubs, extrait le corps, réécrit dans votre style, stocke les images et programme chaque publication 6 à 72 heures avant la source. Aucune règle à écrire, aucun proxy à configurer ; modèles, SEO et couvertures viennent du plugin principal Butler by AI Era Site."
+      }
+    }
+  }
+}

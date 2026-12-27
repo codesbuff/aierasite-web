@@ -1,0 +1,8 @@
+{
+  "plugins": [
+    "aiera-autopost",
+    "aiera-openrepo",
+    "butler",
+    "rssok"
+  ]
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-base="../" data-page="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>网站程序与软件 — AI Era Site</title>
+<meta name="description" content="AI Era Site 自研的网站程序与软件：用 AI 做的建站程序和软件，读取清单自动更新，拿来就能用。">
+<meta name="keywords" content="网站程序,建站软件,AI建站,站长工具,网站软件">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#06080c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Era Site">
+<meta property="og:title" content="网站程序与软件 — AI Era Site">
+<meta property="og:description" content="AI Era Site 自研的网站程序与软件，拿来就能用。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234066ff'/%3E%3Cpath d='M20 46L32 17l12 29M24.2 37h15.6' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="cat-page" data-cat="software" id="top">
+<a class="skip" href="#main" data-i18n="g.skip">跳到主要内容</a>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<header class="topbar" id="topbar">
+  <div class="top-in">
+    <a class="brand" href="../" aria-label="AI Era Site 首页" data-i18n-aria="g.brandHome">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19 12 5l6 14M8.4 14.4h7.2"/></svg></span>
+      <span class="brand-text"><b>AI Era Site</b><small>aierasite.com</small></span>
+    </a>
+    <nav class="nav" aria-label="分类导航" data-i18n-aria="g.navAriaCat">
+      <a class="nav-link" href="../wordpress/plugins/" data-i18n="g.nav.plugins">插件</a>
+      <a class="nav-link" href="../wordpress/themes/" data-i18n="g.nav.themes">主题</a>
+      <a class="nav-link" href="../tools/" data-i18n="g.nav.tools">小工具</a>
+      <a class="nav-link" href="../software/" aria-current="page" data-i18n="g.nav.software">软件</a>
+    </nav>
+    <div class="top-actions">
+      <div class="lang" data-lang></div>
+      <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-menu" aria-label="打开菜单" data-i18n-aria="g.menuOpen"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="../"><span data-i18n="g.mobile.home">首页</span><small>AI Era Site</small></a>
+    <a href="../wordpress/plugins/" data-i18n="g.mobile.plugins">WordPress 插件</a>
+    <a href="../wordpress/themes/" data-i18n="g.mobile.themes">WordPress 主题</a>
+    <a href="../tools/" data-i18n="g.mobile.tools">小工具</a>
+    <a href="../software/" data-i18n="g.mobile.software">网站程序与软件</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="cat-head">
+    <div class="container">
+      <nav class="crumbs" aria-label="面包屑" data-i18n-aria="cat.crumbAria">
+        <a href="../" data-i18n="g.foot.home">首页</a><span aria-hidden="true">/</span><span aria-current="page" data-i18n="g.nav.software">网站程序与软件</span>
+      </nav>
+      <div class="cat-head-row">
+        <h1 data-i18n="catdef.software.title">网站程序与软件</h1>
+        <span class="cat-count"><b data-cat-count>–</b><span data-i18n="cat.unit"> 个作品</span></span>
+      </div>
+      <p class="cat-desc" data-i18n="catdef.software.desc">AI Era Site 自研的网站程序与软件。</p>
+      <div class="cat-tools" id="catTools" hidden>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          <input type="search" id="catSearch" placeholder="搜索程序或软件名称" aria-label="搜索程序或软件名称" data-i18n-ph="cat.search.software" data-i18n-aria="cat.search.software" autocomplete="off">
+        </label>
+        <div class="filters" id="catFilters" role="tablist" aria-label="筛选网站程序与软件" data-i18n-aria="cat.filterAria.software" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat-list">
+    <div class="container">
+      <div class="cards" id="catGrid" aria-live="polite">
+        <div class="skel" aria-hidden="true"><div class="skel-cover"></div><div class="skel-body"><div class="skel-line" style="width:32%"></div><div class="skel-line" style="width:62%;height:18px"></div><div class="skel-line" style="width:92%"></div><div class="skel-line" style="width:74%"></div></div></div>
+      </div>
+      <div class="empty" id="catEmpty" hidden>
+        <span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 12 4l9 4.5v7L12 20l-9-4.5z"/><path d="M3 8.5 12 13l9-4.5M12 13v7"/></svg></span>
+        <h2 data-i18n="cat.empty.otherTitle">这个分类还没有作品</h2>
+        <p data-i18n="cat.empty.softwareDesc">新的网站程序或软件上线后会自动出现在这里。</p>
+        <a class="btn btn-ghost" href="../wordpress/plugins/"><span data-i18n="cat.empty.otherCta">先去看 WordPress 插件</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="empty" id="catNoMatch" hidden>
+        <span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg></span>
+        <h2 data-i18n="cat.noMatch.title">没有找到匹配的作品</h2>
+        <p data-i18n="cat.noMatch.desc">换个关键词，或者清空筛选再看看。</p>
+        <button class="btn btn-ghost" type="button" id="catClear" data-i18n="cat.clear">清空筛选</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="../" aria-label="AI Era Site 首页" data-i18n-aria="g.brandHome">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19 12 5l6 14M8.4 14.4h7.2"/></svg></span>
+        <span class="brand-text"><b>AI Era Site</b><small>aierasite.com</small></span>
+      </a>
+      <p data-i18n="g.foot.tagline">AI 时代的站长工具箱</p>
+    </div>
+    <nav class="foot-links" aria-label="页脚导航" data-i18n-aria="g.foot.navAria">
+      <a href="../" data-i18n="g.foot.home">首页</a>
+      <a href="../wordpress/plugins/" data-i18n="g.foot.plugins">WordPress 插件</a>
+      <a href="../wordpress/themes/" data-i18n="g.foot.themes">WordPress 主题</a>
+      <a href="../tools/" data-i18n="g.foot.tools">小工具</a>
+      <a href="../software/" data-i18n="g.foot.software">网站程序与软件</a>
+    </nav>
+  </div>
+  <div class="wordmark" aria-hidden="true">AI ERA SITE</div>
+  <div class="container foot-legal">
+    <span>© 2026 AI Era Site</span>
+    <a href="#top" data-i18n="g.foot.topArrow">回到顶部 ↑</a>
+  </div>
+</footer>
+
+<script src="../assets/js/i18n.js" defer></script>
+<script src="../assets/js/ui.js" defer></script>
+<script src="../assets/js/catalog.js" defer></script>
+<script src="../assets/js/category.js" defer></script>
+</body>
+</html>

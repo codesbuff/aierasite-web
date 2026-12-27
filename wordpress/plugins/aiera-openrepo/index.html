@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="ink">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>WordPress 开源项目一键获取插件｜OpenRepo by AI Era Site</title>
+  <meta name="description" content="WordPress 开源项目收录插件：贴一个 GitHub、GitLab、Gitee 等 5 个平台的仓库地址，自动抓回项目简介、Star、语言、README、配图和 SEO，存成草稿，检查一下就能发。">
+  <meta name="keywords" content="OpenRepo,WordPress开源项目插件,开源项目收录插件,WordPress插件,站长工具,GitHub,GitLab,Gitee,GitCode,Bitbucket,README,SEO,Butler,AI Era Site">
+  <meta name="author" content="AI Era Site">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0C0F0D">
+  <link rel="canonical" id="canonical-link" href="./">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/json" href="plugin.json" title="OpenRepo 插件信息">
+  <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+
+  <meta property="og:site_name" content="OpenRepo by AI Era Site">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+  <meta property="og:url" id="og-url" content="">
+  <meta property="og:title" content="WordPress 开源项目一键获取插件｜OpenRepo by AI Era Site">
+  <meta property="og:description" content="WordPress 开源项目收录插件：贴一个 GitHub、GitLab、Gitee 等 5 个平台的仓库地址，自动抓回项目简介、Star、语言、README、配图和 SEO，存成草稿，检查一下就能发。">
+  <meta property="og:image" id="og-image" content="assets/img/overview.webp">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="960">
+  <meta property="og:image:alt" content="OpenRepo by AI Era Site：WordPress 开源项目一键获取插件，粘个仓库地址自动抓回资料。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WordPress 开源项目一键获取插件｜OpenRepo by AI Era Site">
+  <meta name="twitter:description" content="WordPress 开源项目收录插件：贴一个 GitHub、GitLab、Gitee 等 5 个平台的仓库地址，自动抓回项目简介、Star、语言、README、配图和 SEO，存成草稿，检查一下就能发。">
+  <meta name="twitter:image" id="twitter-image" content="assets/img/overview.webp">
+
+  <!-- 结构化数据：静态版供不执行 JS 的爬虫读取，浏览器加载后由 js/app.js 补全绝对 URL、面包屑与 FAQ -->
+  <script type="application/ld+json" id="ld-json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://aierasite.com/#organization",
+        "name": "AI Era Site",
+        "url": "https://aierasite.com/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "#software",
+        "name": "OpenRepo by AI Era Site",
+        "alternateName": "aiera-openrepo",
+        "softwareVersion": "0.1.15",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "WordPress 插件",
+        "operatingSystem": "WordPress 7.0+, PHP 8.0+",
+        "description": "WordPress 开源项目收录插件：贴一个 GitHub、GitLab、Gitee 等 5 个平台的仓库地址，自动抓回项目简介、Star、语言、README、配图和 SEO，存成草稿，检查一下就能发。",
+        "isAccessibleForFree": true,
+        "license": "https://www.gnu.org/licenses/gpl-2.0-or-later.html",
+        "softwareRequirements": "Butler by AI Era Site 2.2.0+",
+        "author": { "@id": "https://aierasite.com/#organization" },
+        "publisher": { "@id": "https://aierasite.com/#organization" },
+        "featureList": [
+          "粘贴 GitHub、GitLab、Gitee、GitCode、Bitbucket 仓库地址，自动抓取项目资料",
+          "抓取项目简介、Star、Fork、语言占比、许可证、最新版本和更新日志",
+          "README 原文存 Markdown，正文由服务端渲染，内置开源项目专用 Markdown 编辑器",
+          "正文图片下载到 WordPress 媒体库并转 WebP，GIF 保留动图",
+          "AI 根据仓库简介与 README 节选生成中文摘要、SEO 标题、描述和关键词",
+          "收录完成默认存成草稿，支持定时错峰刷新、批量导入与批量发布",
+          "自带独立前台模板：开源项目目录、滚动项目长廊、24 套配色和 44 套占位封面"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "会把英文 README 自动翻译成中文吗？",
+            "acceptedAnswer": { "@type": "Answer", "text": "不会。仓库里有中文 README 就用中文，没有就原样显示英文或其他语言，也不会把繁体改成简体。只有一句摘要和 SEO 字段是 AI 写的中文。" }
+          },
+          {
+            "@type": "Question",
+            "name": "必须装 Butler 吗？",
+            "acceptedAnswer": { "@type": "Answer", "text": "后台收录需要。任务队列和模型调用都走 Butler，只装 OpenRepo 没法在后台收录项目；已经发布出来的项目页面不受影响。" }
+          },
+          {
+            "@type": "Question",
+            "name": "要准备各个平台的 Token 吗？",
+            "acceptedAnswer": { "@type": "Answer", "text": "不强制。不填 Token 也能用，只是每小时请求次数少一些；填了对应平台的 Token，这个平台的额度会提高。Token 加密保存，后台只显示后四位。" }
+          },
+          {
+            "@type": "Question",
+            "name": "抓取和 AI 会把数据发到哪里？",
+            "acceptedAnswer": { "@type": "Answer", "text": "只有你新增或刷新项目时，插件才会去对应平台的 API，以及 README 里引用的图片地址拿数据；开 AI 摘要时，会把项目简介和 README 节选交给 Butler 里配置的模型服务。评论、Issue 和贡献者信息不会收集。" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="OpenRepo 首页">
+        <span class="brand-word">OPENREPO</span><span class="brand-bang" aria-hidden="true">!</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <button class="nav-toggle" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false" aria-label="打开导航菜单">
+          <span class="nav-toggle-label">菜单</span>
+          <span class="nav-icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+        <ul class="site-menu" id="site-menu" popover="auto">
+          <li><a href="#pipeline" data-nav-link>收录流程</a></li>
+          <li><a href="#features" data-nav-link>功能</a></li>
+          <li><a href="#front" data-nav-link>前台效果</a></li>
+          <li><a href="#install" data-nav-link>安装</a></li>
+          <li class="menu-home">
+            <a class="nav-home-link" href="https://aierasite.com/" target="_blank" rel="noopener noreferrer" title="AI Era Site 官网首页" aria-label="访问 AI Era Site 官网（新窗口打开）">
+              <span class="nav-home-desktop">官网</span>
+              <span class="nav-home-mobile">访问 AI Era Site 官网</span>
+              <svg class="nav-ext" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+          <li class="menu-cta"><a class="btn btn-accent btn-sm" href="#install" data-nav-link>安装步骤</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn-accent btn-sm header-cta" href="#install" data-magnetic>
+        安装步骤
+        <svg class="icon icon-down" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ===== 首屏 ===== -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="status-pill">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>WordPress 开源项目收录插件</span>
+          </p>
+          <h1 class="hero-title" id="hero-title">
+            <span class="line"><span>开源项目</span></span>
+            <span class="line"><span>一键<mark>获取</mark>插件</span></span>
+          </h1>
+          <p class="hero-lede">粘一个 GitHub、GitLab、Gitee、GitCode、Bitbucket 仓库地址，项目简介、Star、语言、README、配图和 SEO 自动抓回来，存成草稿，检查一下就能发。</p>
+          <p class="hero-sub"><a class="text-link" href="https://aierasite.com/wordpress/plugins/butler/" target="_blank" rel="noopener">Butler by AI Era Site</a> 的系列独立功能子插件。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#pipeline" data-jump-demo data-magnetic>
+              试一遍收录
+              <svg class="icon icon-down" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <button class="btn btn-ghost-light btn-lg" type="button" data-download-github data-magnetic>
+              <svg class="icon icon-github" width="17" height="17" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              GitHub 下载
+              <span class="btn-soon">准备中</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 收录演示终端 -->
+        <div class="hero-stage">
+          <div class="terminal tilt" data-tilt data-tilt-scope="#hero" data-tilt-max="3.5" id="demo" aria-label="收录流程演示">
+            <div class="terminal-bar">
+              <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="terminal-title">OpenRepo / 收录演示</span>
+            </div>
+            <form class="demo-form" id="demo-form" novalidate>
+              <label class="demo-label" for="demo-url">粘贴仓库地址，看看它会怎么处理</label>
+              <div class="demo-row">
+                <span class="demo-link-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                </span>
+                <input type="url" id="demo-url" name="url" value="https://github.com/owner/repo" autocomplete="off" spellcheck="false">
+                <button type="submit" class="btn btn-accent demo-run" id="demo-run" data-magnetic>
+                  <span>开始收录</span>
+                  <svg class="icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <div class="demo-presets" role="group" aria-label="切换示例仓库">
+                <button type="button" class="demo-chip is-active" data-repo="https://github.com/owner/repo">GitHub</button>
+                <button type="button" class="demo-chip" data-repo="https://gitlab.com/group/project">GitLab</button>
+                <button type="button" class="demo-chip" data-repo="https://gitee.com/owner/repo">Gitee</button>
+                <button type="button" class="demo-chip" data-repo="https://gitcode.com/owner/repo">GitCode</button>
+                <button type="button" class="demo-chip" data-repo="https://bitbucket.org/workspace/repo">Bitbucket</button>
+              </div>
+            </form>
+
+            <div class="demo-stage" id="demo-stage">
+              <div class="demo-progress-head">
+                <strong id="demo-phase" role="status" aria-live="polite">还没开始</strong>
+                <span class="demo-pct" id="demo-pct">0%</span>
+              </div>
+              <div class="demo-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="demo-phase" id="demo-progressbar"><span id="demo-bar"></span></div>
+              <ol class="demo-steps">
+                <li data-demo-step="0"><i aria-hidden="true"></i><span>解析地址</span></li>
+                <li data-demo-step="1"><i aria-hidden="true"></i><span>抓取项目和 README</span></li>
+                <li data-demo-step="2"><i aria-hidden="true"></i><span>生成排版好的正文</span></li>
+                <li data-demo-step="3"><i aria-hidden="true"></i><span>下载正文图片</span></li>
+                <li data-demo-step="4"><i aria-hidden="true"></i><span>生成摘要和 SEO</span></li>
+                <li data-demo-step="5"><i aria-hidden="true"></i><span>存成草稿</span></li>
+              </ol>
+              <ul class="demo-log" id="demo-log" aria-label="运行日志"></ul>
+              <div class="demo-result" id="demo-result" hidden>
+                <div class="demo-result-main">
+                  <span class="demo-result-badge">已存为草稿</span>
+                  <strong id="demo-result-title">owner/repo</strong>
+                  <span>资料、README、图片和 SEO 都处理好了，去后台看一眼再发布</span>
+                </div>
+                <span class="demo-result-cta">打开项目编辑 →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-stats" aria-label="OpenRepo 数据概览">
+        <div class="stat">
+          <strong><span data-count-to="5">5</span> 个平台</strong>
+          <span>GitHub · GitLab · Gitee · GitCode · Bitbucket</span>
+        </div>
+        <div class="stat">
+          <strong><span data-count-to="6">6</span> 步全自动</strong>
+          <span>解析地址、抓取资料、排版正文、下载图片、写好摘要和 SEO、存成草稿</span>
+        </div>
+        <div class="stat">
+          <strong><span data-count-to="24">24</span> 套前台配色</strong>
+          <span>自带开源项目目录模板，装完选个颜色就能用</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 动感标语带（随滚动加减速、可反向） ===== -->
+    <section class="kinetic-band" id="kinetic" aria-hidden="true">
+      <div class="kinetic-row kinetic-row-a">
+        <div class="kinetic-track" data-marquee="a">
+          <span>粘贴仓库地址</span><i class="kinetic-sep"></i>
+          <span>自动抓取资料</span><i class="kinetic-sep"></i>
+          <span>图片存到自己站里</span><i class="kinetic-sep"></i>
+          <span>中文优先</span><i class="kinetic-sep"></i>
+          <span>不翻译</span><i class="kinetic-sep"></i>
+          <span>不改写</span><i class="kinetic-sep"></i>
+          <span>粘贴仓库地址</span><i class="kinetic-sep"></i>
+          <span>自动抓取资料</span><i class="kinetic-sep"></i>
+          <span>图片存到自己站里</span><i class="kinetic-sep"></i>
+          <span>中文优先</span><i class="kinetic-sep"></i>
+          <span>不翻译</span><i class="kinetic-sep"></i>
+          <span>不改写</span><i class="kinetic-sep"></i>
+        </div>
+      </div>
+      <div class="kinetic-row kinetic-row-b">
+        <div class="kinetic-track" data-marquee="b">
+          <span>GITHUB</span><i class="kinetic-sep"></i>
+          <span>GITLAB</span><i class="kinetic-sep"></i>
+          <span>GITEE</span><i class="kinetic-sep"></i>
+          <span>GITCODE</span><i class="kinetic-sep"></i>
+          <span>BITBUCKET</span><i class="kinetic-sep"></i>
+          <span>GITHUB</span><i class="kinetic-sep"></i>
+          <span>GITLAB</span><i class="kinetic-sep"></i>
+          <span>GITEE</span><i class="kinetic-sep"></i>
+          <span>GITCODE</span><i class="kinetic-sep"></i>
+          <span>BITBUCKET</span><i class="kinetic-sep"></i>
+          <span>GITHUB</span><i class="kinetic-sep"></i>
+          <span>GITLAB</span><i class="kinetic-sep"></i>
+          <span>GITEE</span><i class="kinetic-sep"></i>
+          <span>GITCODE</span><i class="kinetic-sep"></i>
+          <span>BITBUCKET</span><i class="kinetic-sep"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 收录流程 ===== -->
+    <section class="section section-pipeline" id="pipeline" aria-labelledby="pipeline-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="pipeline-title">粘一个地址，<br>剩下的插件来做。</h2>
+          <p class="section-lede">从拿到链接到存成草稿，中间六步都在后台完成，每一步都有进度。</p>
+        </div>
+
+        <div class="pipe-layout">
+          <div class="pipe-steps" role="tablist" aria-label="收录流程的六个步骤" aria-orientation="vertical">
+            <button type="button" class="pipe-step is-active" id="pipe-tab-0" role="tab" aria-selected="true" aria-controls="pipe-panel-0" data-step="0">
+              <span class="pipe-no">01</span>
+              <span class="pipe-copy"><strong>解析地址</strong></span>
+              <span class="pipe-arrow" aria-hidden="true">→</span>
+              <span class="pipe-timer" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="pipe-step" id="pipe-tab-1" role="tab" aria-selected="false" aria-controls="pipe-panel-1" data-step="1" tabindex="-1">
+              <span class="pipe-no">02</span>
+              <span class="pipe-copy"><strong>拉取项目和 README</strong></span>
+              <span class="pipe-arrow" aria-hidden="true">→</span>
+              <span class="pipe-timer" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="pipe-step" id="pipe-tab-2" role="tab" aria-selected="false" aria-controls="pipe-panel-2" data-step="2" tabindex="-1">
+              <span class="pipe-no">03</span>
+              <span class="pipe-copy"><strong>生成排版好的正文</strong></span>
+              <span class="pipe-arrow" aria-hidden="true">→</span>
+              <span class="pipe-timer" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="pipe-step" id="pipe-tab-3" role="tab" aria-selected="false" aria-controls="pipe-panel-3" data-step="3" tabindex="-1">
+              <span class="pipe-no">04</span>
+              <span class="pipe-copy"><strong>下载正文图片</strong></span>
+              <span class="pipe-arrow" aria-hidden="true">→</span>
+              <span class="pipe-timer" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="pipe-step" id="pipe-tab-4" role="tab" aria-selected="false" aria-controls="pipe-panel-4" data-step="4" tabindex="-1">
+              <span class="pipe-no">05</span>
+              <span class="pipe-copy"><strong>生成摘要和 SEO</strong></span>
+              <span class="pipe-arrow" aria-hidden="true">→</span>
+              <span class="pipe-timer" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="pipe-step" id="pipe-tab-5" role="tab" aria-selected="false" aria-controls="pipe-panel-5" data-step="5" tabindex="-1">
+              <span class="pipe-no">06</span>
+              <span class="pipe-copy"><strong>存成草稿，等你发布</strong></span>
+              <span class="pipe-arrow" aria-hidden="true">→</span>
+              <span class="pipe-timer" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="pipe-panels">
+            <!-- 01 -->
+            <article class="pipe-panel is-active" id="pipe-panel-0" role="tabpanel" aria-labelledby="pipe-tab-0" data-panel="0">
+              <div class="pipe-panel-copy">
+                <h3>先认出是哪个平台、哪个仓库</h3>
+                <p>带子路径的网页链接，或者 <code>.git</code> 结尾的克隆地址，粘进来都会统一成标准仓库地址，五个平台都认。</p>
+                <ul class="check-list">
+                  <li>同一个仓库正在排队会复用原任务，收录过的会提示原文，不重复建稿</li>
+                  <li>批量导入每行一个链接，一次最多 100 条</li>
+                </ul>
+              </div>
+              <div class="pipe-visual" aria-hidden="true">
+                <div class="visual-window">
+                  <div class="visual-window-bar"><span>解析结果</span></div>
+                  <div class="url-parse">
+                    <div class="url-line"><span class="url-chip is-acid">https</span><span>github.com</span><span class="dim">/</span><span>owner</span><span class="dim">/</span><span>repo</span></div>
+                    <div class="url-fields">
+                      <div><small>平台</small><strong>github</strong></div>
+                      <div><small>owner</small><strong>owner</strong></div>
+                      <div><small>repo</small><strong>repo</strong></div>
+                      <div><small>队列里有没有</small><strong class="ok">没有 · 新建任务</strong></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 02 -->
+            <article class="pipe-panel" id="pipe-panel-1" role="tabpanel" aria-labelledby="pipe-tab-1" data-panel="1" hidden>
+              <div class="pipe-panel-copy">
+                <h3>项目资料和 README 一次拉回来</h3>
+                <p>只读仓库自己的内容：项目简介、Star、Fork、语言占比、许可证、最新版本和更新记录。</p>
+                <ul class="check-list">
+                  <li>仓库有中文 README 就优先用中文，没有就用原文</li>
+                  <li>不翻译，也不把繁体改成简体</li>
+                  <li>语言占比和更新记录一起存下来</li>
+                </ul>
+              </div>
+              <div class="pipe-visual" aria-hidden="true">
+                <div class="visual-window">
+                  <div class="visual-window-bar"><span>仓库里的文件</span></div>
+                  <ul class="file-list">
+                    <li class="is-pick"><span class="file-ico">MD</span><span>README.zh-CN.md</span><em>中文 · 采用</em></li>
+                    <li><span class="file-ico">MD</span><span>README.md</span><em>原文留档</em></li>
+                    <li><span class="file-ico">LIC</span><span>LICENSE</span><em>MIT</em></li>
+                    <li><span class="file-ico">YML</span><span>.github/workflows/ci.yml</span><em>跳过</em></li>
+                    <li class="is-muted"><span class="file-ico">×</span><span>站外网页 / 子模块</span><em>不抓取</em></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- 03 -->
+            <article class="pipe-panel" id="pipe-panel-2" role="tabpanel" aria-labelledby="pipe-tab-2" data-panel="2" hidden>
+              <div class="pipe-panel-copy">
+                <h3>原文留一份，正文自动排版</h3>
+                <p>抓回来的 Markdown 存一份，前台看到的正文由服务端生成并清理。以后想改，改完 Markdown 重新渲染就行。</p>
+                <ul class="check-list">
+                  <li>标题、表格、任务列表、代码块、脚注都会正常排版</li>
+                  <li>代码块带一键复制</li>
+                  <li>README 里的相对图片路径会补全成可用地址</li>
+                </ul>
+              </div>
+              <div class="pipe-visual" aria-hidden="true">
+                <div class="visual-window">
+                  <div class="visual-window-bar"><span>存下来的 Markdown</span></div>
+                  <pre class="code-sample"><span class="c-h"># 项目名</span>
+<span class="c-p">一句话说清它解决什么问题。</span>
+
+<span class="c-h">## 快速开始</span>
+- 安装：<span class="c-k">npm install project</span>
+- 运行：<span class="c-k">npm run dev</span>
+
+<span class="c-h">## 配置</span>
+| 选项 | 默认 | 说明 |
+| 端口 | 3000 | 本地开发 |</pre>
+                </div>
+              </div>
+            </article>
+
+            <!-- 04 -->
+            <article class="pipe-panel" id="pipe-panel-3" role="tabpanel" aria-labelledby="pipe-tab-3" data-panel="3" hidden>
+              <div class="pipe-panel-copy">
+                <h3>图片下载到自己的媒体库</h3>
+                <p>正文里的远程图片下载进 WordPress 媒体库，太宽的自动缩小并转成 WebP；原图是 GIF 的保留动图。</p>
+                <ul class="check-list">
+                  <li>SVG、徽标和统计像素自动跳过</li>
+                  <li>同一张图只下载一次</li>
+                  <li>下载失败自动换镜像重试</li>
+                </ul>
+              </div>
+              <div class="pipe-visual" aria-hidden="true">
+                <div class="visual-window">
+                  <div class="visual-window-bar"><span>图片本地化</span></div>
+                  <ul class="img-list">
+                    <li><span class="img-thumb img-a"></span><div><strong>demo-home.png</strong><small>2400 × 1350 → 1600 × 900</small></div><em>WebP</em><span class="ok">已下载</span></li>
+                    <li><span class="img-thumb img-b"></span><div><strong>demo-flow.png</strong><small>1280 × 720</small></div><em>WebP</em><span class="ok">已下载</span></li>
+                    <li><span class="img-thumb img-c"></span><div><strong>demo-run.gif</strong><small>800 × 500 · 动图</small></div><em>GIF</em><span class="ok">保留动图</span></li>
+                    <li class="is-muted"><span class="img-thumb img-d"></span><div><strong>badge.svg</strong><small>徽标 / 矢量图</small></div><em>SVG</em><span>跳过</span></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- 05 -->
+            <article class="pipe-panel" id="pipe-panel-4" role="tabpanel" aria-labelledby="pipe-tab-4" data-panel="4" hidden>
+              <div class="pipe-panel-copy">
+                <h3>摘要和 SEO 交给 AI，正文不动</h3>
+                <p>主插件 <a class="text-link" href="https://aierasite.com/wordpress/plugins/butler/" target="_blank" rel="noopener">Butler</a> 配好模型后，一次写好一句中文摘要，以及 SEO 标题、描述、关键词。只读仓库简介和 README 节选，不替项目编功能。</p>
+                <ul class="check-list">
+                  <li>AI 没配好或调用失败不影响收录，之后可以单独补</li>
+                  <li>关键词按英文逗号分隔，方便直接填进 SEO 工具</li>
+                </ul>
+              </div>
+              <div class="pipe-visual" aria-hidden="true">
+                <div class="visual-window">
+                  <div class="visual-window-bar"><span>摘要和 SEO 字段</span></div>
+                  <div class="meta-preview">
+                    <div class="meta-block"><small>摘要</small><p>把仓库里零散的说明整理成一页能读的项目文档。</p></div>
+                    <div class="meta-block"><small>SEO 标题</small><p>项目名：一句话说明它是做什么的</p></div>
+                    <div class="meta-block"><small>关键词</small><div class="tag-row"><span>开源项目</span><span>Markdown</span><span>文档整理</span><span>自托管</span></div></div>
+                    <p class="meta-foot">只用了仓库简介和 README 节选</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 06 -->
+            <article class="pipe-panel" id="pipe-panel-5" role="tabpanel" aria-labelledby="pipe-tab-5" data-panel="5" hidden>
+              <div class="pipe-panel-copy">
+                <h3>先存草稿，确认后再发布</h3>
+                <p>收录完成默认存成草稿。后台可以改 Markdown、换封面、重新抓取、重新渲染，都没问题了再点发布。</p>
+                <ul class="check-list">
+                  <li>也可以设置成收录完直接发布</li>
+                  <li>发布后自动出现在前台列表、分类、标签、按月归档和搜索里</li>
+                  <li>正文第一张合适的图会自动设为封面，手动设过的不覆盖</li>
+                </ul>
+              </div>
+              <div class="pipe-visual" aria-hidden="true">
+                <div class="visual-window">
+                  <div class="visual-window-bar"><span>刚存好的草稿</span></div>
+                  <div class="draft-card">
+                    <div class="draft-cover"><span>NO.01</span><b>O</b></div>
+                    <div class="draft-info">
+                      <span class="draft-pill">草稿</span>
+                      <strong>owner/repo</strong>
+                      <p>把仓库里零散的说明整理成一页能读的项目文档。</p>
+                      <div class="draft-tags"><span>github</span><span>TypeScript</span><span>★ 12.8k</span></div>
+                    </div>
+                  </div>
+                  <div class="draft-actions"><span>编辑 Markdown</span><span>重新抓取</span><span>生成分享图</span><span class="is-on">发布</span></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="pledge" data-reveal>
+          <p class="pledge-main">不翻译正文 <i>/</i> 不改写原文 <i>/</i> 不臆造内容</p>
+          <p class="pledge-sub">仓库里没写的就不写。插件只负责整理、转图和提取信息。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 功能 ===== -->
+    <section class="section section-features" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="features-title">收录之后，<br>日常维护也省心。</h2>
+          <p class="section-lede">编辑器、定时刷新、后台看板和分享图都配好了。</p>
+        </div>
+
+        <div class="bento" id="bento">
+          <span class="bento-reticle" aria-hidden="true"></span>
+
+          <!-- 编辑器 -->
+          <article class="feat feat-editor" data-reveal data-tilt-card>
+            <div class="feat-copy">
+              <h3>项目专用 Markdown 编辑器</h3>
+              <p>内置 Markdown 编辑器，只给「开源项目」用，不替换 WordPress 默认编辑器。改完保存会自动重新生成正文。</p>
+              <ul class="feat-tags">
+                <li>分屏预览</li>
+                <li>大纲</li>
+                <li>代码高亮</li>
+                <li>表格和任务列表</li>
+                <li>思维导图</li>
+              </ul>
+            </div>
+            <div class="editor-mock" aria-hidden="true">
+              <div class="editor-bar">
+                <span class="editor-dot is-on">编辑</span><span class="editor-dot">预览</span>
+                <span class="editor-file">README.zh-CN.md</span>
+              </div>
+              <div class="editor-body">
+                <div class="editor-pane">
+                  <div class="ed-line"><b>#</b> 项目名</div>
+                  <div class="ed-line"><span class="ed-muted">一句话说清它解决什么问题。</span></div>
+                  <div class="ed-line"><b>##</b> 快速开始</div>
+                  <div class="ed-line"><span class="ed-mark">-</span> 安装：<code>npm install project</code></div>
+                  <div class="ed-line"><span class="ed-mark">-</span> 运行：<code>npm run dev</code></div>
+                  <div class="ed-line"><b>##</b> 架构</div>
+                  <div class="ed-line"><span class="ed-muted">```mermaid</span></div>
+                  <div class="ed-line"><span class="ed-muted">graph LR</span></div>
+                  <div class="ed-line ed-caret"><span class="ed-muted">A[抓取] --&gt; B[渲染]</span></div>
+                </div>
+                <div class="editor-outline">
+                  <small>大纲</small>
+                  <span class="is-on"># 项目名</span>
+                  <span>## 快速开始</span>
+                  <span>## 架构</span>
+                  <span>## 配置</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 动态数据 -->
+          <article class="feat" data-reveal data-tilt-card>
+            <h3>项目数据跟着更新</h3>
+            <p>Star、Fork、主要语言和语言占比、最新版本和更新日志都存在项目里，详情页直接展示，读者不用点回仓库。</p>
+            <div class="data-mock" aria-hidden="true">
+              <div class="data-row"><span>★ Star</span><strong>12,842</strong></div>
+              <div class="data-row"><span>Fork</span><strong>1,206</strong></div>
+              <div class="data-row"><span>最新版本</span><strong>v2.4.1</strong></div>
+              <div class="lang-bar"><i style="width:62%"></i><i style="width:24%"></i><i style="width:14%"></i></div>
+              <div class="lang-legend"><span><i class="l1"></i>TypeScript 62%</span><span><i class="l2"></i>Go 24%</span><span><i class="l3"></i>CSS 14%</span></div>
+            </div>
+          </article>
+
+          <!-- 定时刷新 -->
+          <article class="feat" data-reveal data-tilt-card>
+            <h3>定时刷新，不扎堆</h3>
+            <p>默认关闭。打开后每个项目单独排期，每次定时任务最多刷新一个，不会一堆请求同时发出去。</p>
+            <ul class="mini-list">
+              <li>只更新 Star、Fork、版本和更新日志，不动你改过的正文</li>
+              <li>上游 README 有变化只提示，不覆盖正文</li>
+            </ul>
+          </article>
+
+          <!-- 后台工作台 -->
+          <article class="feat feat-wide" data-reveal data-tilt-card>
+            <div class="feat-copy">
+              <h3>后台一打开就能看到收录情况</h3>
+              <p>顶部粘地址拉取，下面看总量、近期收录趋势、平台分布和最近任务进度。</p>
+              <ul class="feat-tags">
+                <li>任务进度实时刷新</li>
+                <li>网络诊断</li>
+                <li>运行日志</li>
+                <li>批量导入</li>
+                <li>批量发布</li>
+                <li>错峰刷新</li>
+              </ul>
+            </div>
+            <div class="kpi-mock" aria-hidden="true">
+              <div class="kpi-row">
+                <div><small>已发布</small><strong>128</strong></div>
+                <div><small>草稿</small><strong>6</strong></div>
+                <div><small>排队</small><strong>2</strong></div>
+                <div><small>失败</small><strong>0</strong></div>
+              </div>
+              <div class="kpi-panel">
+                <div class="kpi-head"><span>平台限速</span><em>全局限速：最快 1 秒 / 次</em></div>
+                <div class="rate-row"><span>GitHub</span><div class="rate-bar"><i style="width:38%"></i></div><small>21 / 55</small><em class="ok">可用</em></div>
+                <div class="rate-row"><span>GitLab</span><div class="rate-bar"><i style="width:20%"></i></div><small>6 / 30</small><em class="ok">可用</em></div>
+                <div class="rate-row"><span>Gitee</span><div class="rate-bar"><i style="width:10%"></i></div><small>2 / 20</small><em class="ok">可用</em></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 安全 -->
+          <article class="feat feat-safety" data-reveal data-tilt-card>
+            <h3>令牌加密保存，只读仓库</h3>
+            <ul class="mini-list">
+              <li>五个平台的访问令牌加密保存，不填也能用</li>
+              <li>只读目标仓库，拦截内网地址；重定向不带令牌</li>
+              <li>正文外链交给主插件生成跳转；卸载默认保留数据，导出时去掉令牌</li>
+            </ul>
+            <div class="token-mock" aria-hidden="true">
+              <div><i></i><span>github</span><code>AES‑256 ····3f9a</code><em>已保存</em></div>
+              <div><i></i><span>gitlab</span><code>AES‑256 ····e21c</code><em>已保存</em></div>
+              <div><i class="is-off"></i><span>gitee</span><code>未配置 · 匿名额度可用</code><em class="is-off">选填</em></div>
+            </div>
+          </article>
+
+          <!-- 分享 -->
+          <article class="feat feat-share" data-reveal data-tilt-card>
+            <h3>分享图和按月归档</h3>
+            <p>需要时给项目生成一张分享图，只写标题、摘要和平台、语言这些固定信息。项目还会按首次收录月份自动归进专题。</p>
+            <div class="share-mock" aria-hidden="true">
+              <span class="share-site">站点名 · 开源项目</span>
+              <strong>项目名</strong>
+              <small>一句话概括它是什么、能做什么。</small>
+              <span class="share-meta">GITHUB · TypeScript · MIT</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 前台效果 ===== -->
+    <section class="section section-front" id="front" aria-labelledby="front-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="front-title">前台自带一套<br>开源项目目录。</h2>
+          <p class="section-lede">独立模板，跟主题互不干扰。首页、列表、详情、分类、归档和 24 套配色都做好了，装完选个颜色就能用。</p>
+        </div>
+      </div>
+
+      <!-- 滚动穿越项目长廊 -->
+      <div class="corridor" id="corridor" aria-label="项目长廊滚动演示">
+        <div class="corridor-sticky">
+          <div class="container corridor-head">
+            <div class="corridor-heading">
+              <h3>往下滚，项目一张张过。</h3>
+            </div>
+            <p class="corridor-desc">首页中段就是这条横向卡片带：页面往下滚，卡片跟着往前走，右上角显示现在第几张。</p>
+            <div class="corridor-count" aria-hidden="true"><b data-corr-now>01</b><span>/ 06</span></div>
+          </div>
+          <div class="corridor-view" data-corr-view>
+            <div class="corridor-track" data-corr-track>
+              <article class="corr-card" data-corr-card>
+                <div class="corr-cover"><span class="corr-no">01</span><span class="corr-plat">GitHub</span><b>P</b></div>
+                <div class="corr-body"><h4>项目名称一</h4><p>一句话说明它是做什么的，以及适合谁用。</p><div class="corr-meta"><span>TypeScript</span><span>GitHub</span><span>★ 12.8k</span></div></div>
+              </article>
+              <article class="corr-card" data-corr-card>
+                <div class="corr-cover"><span class="corr-no">02</span><span class="corr-plat">Gitee</span><b>R</b></div>
+                <div class="corr-body"><h4>项目名称二</h4><p>把常用的操作整理成一条命令，省掉重复步骤。</p><div class="corr-meta"><span>Go</span><span>Gitee</span><span>★ 9.4k</span></div></div>
+              </article>
+              <article class="corr-card" data-corr-card>
+                <div class="corr-cover"><span class="corr-no">03</span><span class="corr-plat">GitLab</span><b>D</b></div>
+                <div class="corr-body"><h4>项目名称三</h4><p>部署在自家服务器上就能用的轻量服务。</p><div class="corr-meta"><span>Rust</span><span>GitLab</span><span>★ 7.1k</span></div></div>
+              </article>
+              <article class="corr-card" data-corr-card>
+                <div class="corr-cover"><span class="corr-no">04</span><span class="corr-plat">GitHub</span><b>M</b></div>
+                <div class="corr-body"><h4>项目名称四</h4><p>带中文文档的实用工具，装完就能上手。</p><div class="corr-meta"><span>Python</span><span>GitHub</span><span>★ 5.6k</span></div></div>
+              </article>
+              <article class="corr-card" data-corr-card>
+                <div class="corr-cover"><span class="corr-no">05</span><span class="corr-plat">Gitee</span><b>S</b></div>
+                <div class="corr-body"><h4>项目名称五</h4><p>给个人博客用的小工具，配置简单。</p><div class="corr-meta"><span>PHP</span><span>Gitee</span><span>★ 4.2k</span></div></div>
+              </article>
+              <article class="corr-card" data-corr-card>
+                <div class="corr-cover"><span class="corr-no">06</span><span class="corr-plat">Bitbucket</span><b>W</b></div>
+                <div class="corr-body"><h4>项目名称六</h4><p>给前端项目用的组件集合，文档写得很全。</p><div class="corr-meta"><span>JavaScript</span><span>★ 3.1k</span></div></div>
+              </article>
+            </div>
+          </div>
+          <div class="container corridor-foot">
+            <div class="corridor-bar" aria-hidden="true"><i data-corr-bar></i></div>
+            <span data-corr-hint>继续往下滚</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="front-layout">
+          <div class="front-stage">
+            <div class="browser tilt" id="front-mock" data-tilt data-tilt-scope=".front-stage" data-tilt-max="2.2" aria-label="插件前台首页示意">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">your-site.com / openrepo /</span>
+                <span class="browser-palette"><i class="pv-dot-a"></i><i class="pv-dot-b"></i></span>
+              </div>
+              <div class="pv">
+                <header class="pv-head">
+                  <span class="pv-brand"><i aria-hidden="true"></i> 站点名</span>
+                  <span class="pv-search" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+                    搜索项目、语言或标签
+                  </span>
+                </header>
+                <div class="pv-hero">
+                  <div class="pv-hero-copy">
+                    <p class="pv-kicker"><i></i> 开源项目 / 2026</p>
+                    <p class="pv-title">这周值得看的<br><em>开源项目。</em></p>
+                    <p class="pv-sub">有中文文档就用中文，没有就保留原文。</p>
+                    <div class="pv-actions"><span class="pv-cta">全部项目 →</span><span class="pv-ghost">搜索</span></div>
+                  </div>
+                  <div class="pv-rank" aria-hidden="true">
+                    <div class="pv-rank-head"><span>TRENDING</span><strong>星标榜</strong></div>
+                    <ol>
+                      <li><b class="pv-rank-no">01</b><span><strong>项目名称一</strong><small>GitHub · TypeScript</small></span><em>★ 12.8k</em></li>
+                      <li><b class="pv-rank-no">02</b><span><strong>项目名称二</strong><small>Gitee · Go</small></span><em>★ 9.4k</em></li>
+                      <li><b class="pv-rank-no">03</b><span><strong>项目名称三</strong><small>GitLab · Rust</small></span><em>★ 7.1k</em></li>
+                      <li><b class="pv-rank-no">04</b><span><strong>项目名称四</strong><small>GitHub · Python</small></span><em>★ 5.6k</em></li>
+                    </ol>
+                  </div>
+                </div>
+                <div class="pv-catbar" aria-hidden="true">
+                  <span class="pv-chip is-active">全部分类 <em>128</em></span>
+                  <span class="pv-chip">AI <em>24</em></span>
+                  <span class="pv-chip">开发工具 <em>32</em></span>
+                  <span class="pv-chip">自托管 <em>18</em></span>
+                  <span class="pv-chip is-series">2026 年 12 月 <em>9</em></span>
+                </div>
+                <div class="pv-cards" aria-hidden="true">
+                  <article class="pv-card">
+                    <div class="pv-cover pv-cover-a"><span class="pv-cover-no">NO.01</span><span class="pv-cover-pill">GitHub</span><b>P</b></div>
+                    <strong>项目名称一</strong>
+                    <small>owner/repo · TypeScript</small>
+                    <div class="pv-card-foot"><span>★ 12.8k</span><span>浏览 3,204</span></div>
+                  </article>
+                  <article class="pv-card">
+                    <div class="pv-cover pv-cover-b"><span class="pv-cover-no">NO.02</span><span class="pv-cover-pill">Gitee</span><b>R</b></div>
+                    <strong>项目名称二</strong>
+                    <small>owner/repo · Go</small>
+                    <div class="pv-card-foot"><span>★ 9.4k</span><span>浏览 2,118</span></div>
+                  </article>
+                  <article class="pv-card">
+                    <div class="pv-cover pv-cover-c"><span class="pv-cover-no">NO.03</span><span class="pv-cover-pill">GitLab</span><b>D</b></div>
+                    <strong>项目名称三</strong>
+                    <small>group/project · Rust</small>
+                    <div class="pv-card-foot"><span>★ 7.1k</span><span>浏览 1,760</span></div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <div class="palette-panel">
+              <div class="palette-head">
+                <div>
+                  <strong>24 套配色，点一下直接换。</strong>
+                </div>
+                <span class="palette-now">当前：<b data-palette-name>暮山凝紫</b></span>
+              </div>
+              <div class="palette-grid" id="palette-grid" role="group" aria-label="切换前台预览配色"></div>
+              <p class="palette-note">鼠标划过去先预览，点一下切换，选择会记在浏览器里。</p>
+            </div>
+          </div>
+
+          <div class="front-facts">
+            <article class="fact" data-reveal>
+              <h3>首页</h3>
+              <p>大标题、星标榜，分类和按月专题做成标签条；最新收录横向滑动。</p>
+            </article>
+            <article class="fact" data-reveal>
+              <h3>项目长廊</h3>
+              <p>项目卡片随页面滚动横向穿过，带编号、平台、语言和 Star 数。</p>
+            </article>
+            <article class="fact" data-reveal>
+              <h3>封面不用自己找</h3>
+              <p>没有封面图的项目按名字首字符自动配色。</p>
+            </article>
+            <article class="fact" data-reveal>
+              <h3>分类和专题自动整理</h3>
+              <p>父分类显示所有子分类的项目数；项目按首次收录月份自动归进专题。</p>
+            </article>
+            <article class="fact" data-reveal>
+              <h3>详情页</h3>
+              <p>左边大封面，右边项目资料和语言占比；正文带目录，下面是版本发布说明。</p>
+            </article>
+            <article class="fact" data-reveal>
+              <h3>不刷新翻页</h3>
+              <p>点开项目只更新内容，不整页刷新；分页按钮居中，最多显示 9 个。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 安装 ===== -->
+    <section class="section section-install" id="install" aria-labelledby="install-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="install-title">四步装好，<br>然后粘第一个地址。</h2>
+          <p class="section-lede">OpenRepo 是 <a class="text-link" href="https://aierasite.com/wordpress/plugins/butler/" target="_blank" rel="noopener">Butler by AI Era Site</a> 的系列独立功能子插件，先装主插件，后台收录和任务队列都依赖它。已经发布出去的项目页面，不装主插件也能正常看。</p>
+        </div>
+
+        <ol class="install-steps">
+          <li data-reveal>
+            <span class="install-no">01</span>
+            <h3>先装主插件 Butler</h3>
+            <p>安装并启用 <a class="text-link" href="https://aierasite.com/wordpress/plugins/butler/" target="_blank" rel="noopener">Butler by AI Era Site</a>（<code>aierasite</code>），版本 2.2.0 以上。</p>
+          </li>
+          <li data-reveal>
+            <span class="install-no">02</span>
+            <h3>上传 OpenRepo</h3>
+            <p>把 <code>aiera-openrepo</code> 文件夹放进 <code>wp-content/plugins/</code>，或者后台「插件 → 安装插件」上传 ZIP，然后启用。</p>
+          </li>
+          <li data-reveal>
+            <span class="install-no">03</span>
+            <h3>粘一个仓库地址</h3>
+            <p>进后台「开源项目」，粘一个仓库链接，点拉取，等进度跑完。</p>
+          </li>
+          <li data-reveal>
+            <span class="install-no">04</span>
+            <h3>按需要改设置</h3>
+            <p>图片、AI 摘要、定时刷新、评论和页脚这些都在设置页里，默认值一般就够用。</p>
+          </li>
+        </ol>
+
+        <div class="download-card" data-reveal>
+          <div class="download-copy">
+            <h3>GitHub 仓库和安装包正在准备中</h3>
+            <p>还没正式开放。仓库公开后，安装包和后续更新都会挂在这颗按钮上。想先装主插件，可以去 <a class="text-link" href="https://aierasite.com/wordpress/plugins/butler/" target="_blank" rel="noopener">Butler 介绍页</a> 看看。</p>
+          </div>
+          <div class="download-actions">
+            <button class="btn btn-accent btn-lg" type="button" data-download-github data-magnetic>
+              <svg class="icon icon-github" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              GitHub 下载
+              <span class="btn-soon">准备中</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="faq" aria-label="常见问题">
+          <details class="faq-item" open>
+            <summary>会把英文 README 自动翻译成中文吗？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>不会。仓库里有中文 README 就用中文，没有就原样显示英文或其他语言，也不会把繁体改成简体。只有一句摘要和 SEO 字段是 AI 写的中文。</p>
+          </details>
+          <details class="faq-item">
+            <summary>必须装 Butler 吗？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>后台收录需要。任务队列和模型调用都走 <a class="text-link" href="https://aierasite.com/wordpress/plugins/butler/" target="_blank" rel="noopener">Butler</a>，只装 OpenRepo 没法在后台收录项目；已经发布出来的项目页面不受影响。</p>
+          </details>
+          <details class="faq-item">
+            <summary>要准备各个平台的 Token 吗？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>不强制。不填 Token 也能用，只是每小时请求次数少一些；填了对应平台的 Token，这个平台的额度会提高。Token 加密保存，后台只显示后四位。</p>
+          </details>
+          <details class="faq-item">
+            <summary>抓取和 AI 会把数据发到哪里？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>只有你新增或刷新项目时，插件才会去对应平台的 API，以及 README 里引用的图片地址拿数据；开 AI 摘要时，会把项目简介和 README 节选交给 Butler 里配置的模型服务。评论、Issue 和贡献者信息不会收集。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 收尾 ===== -->
+    <section class="final-cta" id="final" aria-labelledby="cta-title">
+      <div class="container final-inner">
+        <div class="final-copy">
+          <h2 id="cta-title">好项目不少，<br>别卡在整理这一步。</h2>
+          <p>装好 Butler 和 OpenRepo，看到值得推荐的项目，粘个地址，检查一下就能发。</p>
+        </div>
+        <div class="final-actions">
+          <button class="btn btn-dark btn-lg" type="button" data-download-github data-magnetic>
+            <svg class="icon icon-github" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub 下载
+            <span class="btn-soon">准备中</span>
+          </button>
+          <a class="btn btn-outline-dark btn-lg" href="https://aierasite.com/wordpress/plugins/butler/" target="_blank" rel="noopener" data-magnetic>
+            看看主插件 Butler
+            <svg class="icon icon-ext" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="final-mark" id="final-mark" aria-hidden="true">OPENREPO!</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="#top" aria-label="回到 OpenRepo 首页">
+          <span class="brand-word">OPENREPO</span><span class="brand-bang" aria-hidden="true">!</span>
+        </a>
+        <p>WordPress 开源项目一键获取插件。</p>
+      </div>
+      <nav class="footer-col" aria-label="本页">
+        <h3>本页</h3>
+        <ul>
+          <li><a href="#pipeline">收录流程</a></li>
+          <li><a href="#features">功能</a></li>
+          <li><a href="#front">前台效果</a></li>
+          <li><a href="#install">安装与问答</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="相关">
+        <h3>相关</h3>
+        <ul>
+          <li><a href="https://aierasite.com/" target="_blank" rel="noopener">AI Era Site</a></li>
+          <li><a href="https://aierasite.com/wordpress/plugins/butler/" target="_blank" rel="noopener">Butler 插件介绍页</a></li>
+          <li><a href="https://aierasite.com/wordpress/plugins/" target="_blank" rel="noopener">WordPress 插件</a></li>
+          <li><button class="footer-link-btn" type="button" data-download-github>GitHub 仓库（准备中）</button></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h3>运行要求</h3>
+        <ul class="footer-plain">
+          <li>WordPress 7.0+ / PHP 8.0+</li>
+          <li>Butler 2.2.0+</li>
+          <li>GPL-2.0-or-later</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p class="footer-copy">Copyright © 2026 - <span data-year>2026</span> <a class="footer-site-link" href="https://aierasite.com/" target="_blank" rel="noopener">AI Era Site</a>. All Rights Reserved. AI Era Site 版权所有</p>
+    </div>
+  </footer>
+
+  <nav class="section-rail" aria-label="页面章节" data-section-rail>
+    <span class="rail-progress" aria-hidden="true"></span>
+    <a class="rail-link" href="#top" data-rail="top" aria-current="true">
+      <span class="rail-label">首页</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+    <a class="rail-link" href="#pipeline" data-rail="pipeline">
+      <span class="rail-label">收录流程</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+    <a class="rail-link" href="#features" data-rail="features">
+      <span class="rail-label">功能</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+    <a class="rail-link" href="#front" data-rail="front">
+      <span class="rail-label">前台效果</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+    <a class="rail-link" href="#install" data-rail="install">
+      <span class="rail-label">安装与问答</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+  </nav>
+
+  <button class="back-top" type="button" aria-label="回到顶部">
+    <svg class="back-top-ring" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="back-top-track" cx="22" cy="22" r="19"></circle>
+      <circle class="back-top-fill" cx="22" cy="22" r="19"></circle>
+    </svg>
+    <svg class="back-top-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M8 13V3.5M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-icon" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    </span>
+    <span class="toast-text"></span>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
