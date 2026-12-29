@@ -132,6 +132,15 @@
     if (persist !== false) { try { localStorage.setItem(LANG_STORE, code); } catch (e) {} }
     langHooks.forEach(function (fn) { fn(); });
   }
+  /* ---------- Marquee: duplicate group for seamless loop ---------- */
+  [].slice.call(document.querySelectorAll('.marquee .mq-track')).forEach(function (track) {
+    var g = track.querySelector('.mq-group');
+    if (!g) return;
+    var c = g.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    c.classList.add('mq-clone');
+    track.appendChild(c);
+  });
   collectI18n();
   var initialLang = 'zh-CN';
   try { initialLang = localStorage.getItem(LANG_STORE) || 'zh-CN'; } catch (e) {}
@@ -279,15 +288,6 @@
     revealEls.forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* ---------- Marquee: duplicate group for seamless loop ---------- */
-  [].slice.call(document.querySelectorAll('.marquee .mq-track')).forEach(function (track) {
-    var g = track.querySelector('.mq-group');
-    if (!g) return;
-    var c = g.cloneNode(true);
-    c.setAttribute('aria-hidden', 'true');
-    c.classList.add('mq-clone');
-    track.appendChild(c);
-  });
   var mqWrap = document.querySelector('.mq-wrap');
   var mqToggle = document.getElementById('mqToggle');
   var mqToggleText = document.getElementById('mqToggleText');

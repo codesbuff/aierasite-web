@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WordPress AI 插件 Butler by AI Era Site｜AI 写作、评论审核、SEO 与自动回复</title>
-<meta name="description" content="免费开源的 WordPress AI 插件：接入 DeepSeek、通义千问、Kimi、豆包等 10 家 24 个模型，可写文章初稿、审核并回复评论、生成 SEO 标题描述和站点地图，模型欠费或报错自动切换。">
+<meta name="description" content="免费开源的 WordPress AI 插件：接入 DeepSeek、通义千问、Kimi、豆包等 13 家服务商 31 个模型，可写文章初稿、审核并回复评论、生成 SEO 标题描述和站点地图，模型欠费或报错自动切换。">
 <meta name="keywords" content="WordPress插件,WordPress AI插件,AI写作,评论审核,自动回复,SEO优化,站点地图,结构化数据,站长工具,国产大模型,DeepSeek,Kimi,Butler by AI Era Site">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="AI Era Site">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Butler by AI Era Site">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="WordPress AI 插件 Butler by AI Era Site｜AI 写作、评论审核、SEO 与自动回复">
-<meta property="og:description" content="写文章、审评论、回读者、做 SEO：一个免费开源的 WordPress AI 插件，接 24 个国产大模型，模型欠费自动换下一家。">
+<meta property="og:description" content="写文章、审评论、回读者、做 SEO：一个免费开源的 WordPress AI 插件，接 13 家 31 个国产大模型，模型欠费自动换下一家。">
 <meta property="og:image" content="https://aierasite.com/wordpress/plugins/butler/assets/img/cover.webp">
 <meta property="og:image:type" content="image/webp">
 <meta property="og:image:width" content="1280">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Butler by AI Era Site 插件封面与后台界面">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="WordPress AI 插件 Butler by AI Era Site｜AI 写作、评论审核、SEO 与自动回复">
-<meta name="twitter:description" content="写文章、审评论、回读者、做 SEO：一个免费开源的 WordPress AI 插件，接 24 个国产大模型，模型欠费自动换下一家。">
+<meta name="twitter:description" content="写文章、审评论、回读者、做 SEO：一个免费开源的 WordPress AI 插件，接 13 家 31 个国产大模型，模型欠费自动换下一家。">
 <meta name="twitter:image" content="https://aierasite.com/wordpress/plugins/butler/assets/img/cover.webp">
 <meta name="twitter:image:alt" content="Butler by AI Era Site 插件封面与后台界面">
 <script type="application/ld+json">
@@ -42,11 +42,11 @@
         "applicationCategory": "BusinessApplication",
         "applicationSubCategory": "WordPress Plugin",
         "operatingSystem": "WordPress 7.0+, PHP 8.0+",
-        "softwareVersion": "2.1.0",
+        "softwareVersion": "2.3.11",
         "inLanguage": "zh-CN",
         "isAccessibleForFree": true,
         "license": "https://www.gnu.org/licenses/gpl-2.0.html",
-        "description": "免费开源的 WordPress AI 插件：接入 DeepSeek、通义千问、Kimi、豆包等 10 家 24 个模型，可写文章初稿、审核并回复评论、生成 SEO 标题描述和站点地图，模型欠费或报错自动切换。",
+        "description": "免费开源的 WordPress AI 插件：接入 DeepSeek、通义千问、Kimi、豆包等 13 家服务商 31 个模型，可写文章初稿、审核并回复评论、生成 SEO 标题描述和站点地图，模型欠费或报错自动切换。",
         "screenshot": "https://aierasite.com/wordpress/plugins/butler/assets/img/cover.webp",
         "author": {
           "@id": "https://aierasite.com/#organization"
@@ -60,8 +60,8 @@
           "priceCurrency": "CNY"
         },
         "featureList": [
-          "接入 DeepSeek、通义千问、Kimi、智谱 GLM、豆包、腾讯混元、阶跃星辰、MiniMax、蚂蚁 Ling、百度文心 10 家服务商的 24 个模型",
-          "主模型欠费或报错时按输入价格自动切换备用模型",
+          "接入 DeepSeek、通义千问、Kimi、智谱 GLM、豆包、腾讯混元、阶跃星辰、MiniMax、蚂蚁百灵、百度文心、讯飞星火、七牛云、华为云 13 家服务商的 31 个模型",
+          "主模型欠费或报错时按自定义优先级自动切换备用模型（同优先级按价格）",
           "评论先审核再回复，正常评论按站长口吻自动回复，每条最多一次",
           "根据已发布文章生成站长画像，在编辑器里按你的口吻写初稿、纠错别字、去 AI 腔润色",
           "自动生成文章、分类和首页的 SEO 标题、关键词、描述、摘要，并补全图片 alt 与 title",
@@ -100,7 +100,7 @@
 <!-- ============ Topbar ============ -->
 <header class="topbar" id="topbar">
   <div class="top-in">
-    <a class="brand" href="https://aierasite.com" target="_blank" rel="noopener noreferrer"><span class="brand-mark" aria-hidden="true">B</span><span class="brand-text"><b>Butler</b><small>by AI Era Site</small></span><em>v2.1.0</em></a>
+    <a class="brand" href="https://aierasite.com" target="_blank" rel="noopener noreferrer"><span class="brand-mark" aria-hidden="true">B</span><span class="brand-text"><b>Butler</b><small>by AI Era Site</small></span><em>v2.3.11</em></a>
     <nav class="nav" aria-label="页面导航" data-motion="hover-pill" data-motion-hover-active="true">
       <a href="#top" data-nav="top" class="on" aria-current="location">首屏</a>
       <a href="#models" data-nav="models">模型</a>
@@ -168,7 +168,7 @@
     <div class="hero-copy">
       <span class="hero-badge"><i></i>WordPress 7.0+ · PHP 8.0+ · GPL-2.0-or-later</span>
       <h1 data-i18n-rich="heroTitle">写文章、审评论、<span class="nb">做 SEO</span><br>让 AI 完成其中<mark>大半</mark></h1>
-      <p class="lead">Butler by AI Era Site 是一个面向个人博客的 WordPress 插件。填上模型 API Key，它就能为文章生成 SEO 标题、关键词和描述，审核评论并按你的口吻回复读者，在编辑器里纠正错别字、去掉 AI 腔，也接管站点地图、SMTP 邮件和前端性能设置。主模型不可用时会按价格自动切换，用量和费用在后台可查。</p>
+      <p class="lead">Butler by AI Era Site 是一个面向个人博客的 WordPress 插件。填上模型 API Key，它就能为文章生成 SEO 标题、关键词和描述，审核评论并按你的口吻回复读者，在编辑器里纠正错别字、去掉 AI 腔，也接管站点地图、SMTP 邮件和前端性能设置。主模型不可用时会按优先级自动切换，用量和费用在后台可查。</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#" data-download>去 GitHub 下载
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -178,8 +178,8 @@
         </a>
       </div>
       <div class="hero-stats">
-        <div><b data-motion="count-up" data-target="24">24</b><span>个内置模型</span></div>
-        <div><b data-motion="count-up" data-target="10">10</b><span>家模型服务商</span></div>
+        <div><b data-motion="count-up" data-target="31">31</b><span>个内置模型</span></div>
+        <div><b data-motion="count-up" data-target="13">13</b><span>家模型服务商</span></div>
         <div><b data-motion="count-up" data-target="20" data-suffix="+">20+</b><span>个邮件通知场景</span></div>
         <div><b data-motion="count-up" data-target="28">28</b><span>个 AI 爬虫规则</span></div>
       </div>
@@ -199,7 +199,7 @@
       <div class="fc fc-2" aria-hidden="true">
         <small>模型自动切换</small>
         <b>Kimi K3.1 Pro<em>已接管</em></b>
-        <span>DeepSeek 余额不足，按价格换下一家</span>
+        <span>DeepSeek 余额不足，按优先级换下一家</span>
       </div>
       <div class="fc fc-3" aria-hidden="true">
         <small>一条新评论的处理</small>
@@ -215,8 +215,8 @@
   <div class="container models-head">
     <div>
       <span class="k-label">内置模型</span>
-      <h2>24 个常用模型，填上 Key 就能用</h2>
-      <p>覆盖 DeepSeek、通义千问、Kimi、智谱 GLM、豆包、腾讯混元、阶跃星辰、MiniMax、蚂蚁 Ling 和百度文心 10 家服务商，模型名称和价格都已填好，也可以添加任意 OpenAI 兼容接口。只有填过 Key 的服务商才会被调用。</p>
+      <h2>31 个常用模型，填上 Key 就能用</h2>
+      <p>覆盖 DeepSeek、通义千问、Kimi、智谱 GLM、豆包、腾讯混元、阶跃星辰、MiniMax、蚂蚁百灵、百度文心、讯飞星火、七牛云、华为云 13 家服务商，内置 31 个模型，模型名称和价格都已填好，也可以添加任意 OpenAI 兼容接口。只有填过 Key 的服务商才会被调用。</p>
     </div>
     <div class="models-side">
       <button class="mq-toggle" id="mqToggle" type="button" aria-label="暂停滚动" aria-controls="mqWrap" title="暂停滚动">
@@ -230,36 +230,39 @@
     <div class="marquee" data-dir="l">
       <div class="mq-track">
         <div class="mq-group">
+          <span class="mchip"><span class="mlogo"><img src="assets/img/tile-tencent-cloud.webp" alt="" width="28" height="28"></span><b>腾讯云</b></span>
           <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-deepseek"/></svg></span><b>DeepSeek V4.1-Flash-1214</b></span>
           <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-kimi"/></svg></span><b>Kimi K3.1 Pro</b></span>
+          <span class="mchip"><span class="mlogo"><img src="assets/img/tile-huawei-cloud.webp" alt="" width="28" height="28"></span><b>华为云</b></span>
           <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-glm"/></svg></span><b>GLM-5.4</b></span>
-          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-qwen"/></svg></span><b>Qwen3.8-Flash</b></span>
-          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-doubao"/></svg></span><b>Doubao-Seed-2.1-pro</b></span>
           <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-minimax"/></svg></span><b>MiniMax-M4</b></span>
           <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-deepseek"/></svg></span><b>DeepSeek V4-Pro</b></span>
+          <span class="mchip"><span class="mlogo"><img src="assets/img/tile-alibaba-cloud.webp" alt="" width="28" height="28"></span><b>阿里云</b></span>
           <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-ling"/></svg></span><b>Ling-3.2-flash</b></span>
-          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-hunyuan"/></svg></span><b>Hy4</b></span>
-          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-qwen"/></svg></span><b>Qwen4-Max</b></span>
           <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-glm"/></svg></span><b>GLM-5.3</b></span>
-          <span class="mchip"><span class="mlogo"><img src="assets/img/tile-baidu.webp" alt="" width="28" height="28"></span><b>ERNIE-5.5-Flash-Preview</b></span>
+          <span class="mchip"><span class="mlogo"><img src="assets/img/tile-xfyun.webp" alt="" width="28" height="28"></span><b>讯飞星辰MaaS</b></span>
+          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-kimi"/></svg></span><b>Kimi K3</b></span>
+          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-step"/></svg></span><b>Step 5</b></span>
+          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-minimax"/></svg></span><b>MiniMax-M4-Highspeed</b></span>
         </div>
       </div>
     </div>
     <div class="marquee rev" data-dir="r">
       <div class="mq-track">
         <div class="mq-group">
-          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-kimi"/></svg></span><b>Kimi K3</b></span>
-          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-doubao"/></svg></span><b>Doubao-Seed-2.1-turbo</b></span>
+          <span class="mchip"><span class="mlogo"><img src="assets/img/tile-qiniu-cloud.webp" alt="" width="28" height="28"></span><b>七牛云</b></span>
           <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-glm"/></svg></span><b>GLM-5.3-Flash</b></span>
-          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-minimax"/></svg></span><b>MiniMax-M4-Highspeed</b></span>
-          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-step"/></svg></span><b>Step 5</b></span>
-          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-ling"/></svg></span><b>Ling-3.2-air</b></span>
-          <span class="mchip"><span class="mlogo"><img src="assets/img/tile-baidu.webp" alt="" width="28" height="28"></span><b>ERNIE-Light-DT-1.0</b></span>
-          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-doubao"/></svg></span><b>Doubao-Seed-2.2-turbo</b></span>
-          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-glm"/></svg></span><b>GLM-5.3-FlashX</b></span>
           <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-minimax"/></svg></span><b>MiniMax-M3.1-Flash</b></span>
-          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-hunyuan"/></svg></span><b>Hy4 flash</b></span>
+          <span class="mchip"><span class="mlogo"><img src="assets/img/tile-volcano-engine.webp" alt="" width="28" height="28"></span><b>火山引擎</b></span>
+          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-ling"/></svg></span><b>Ling-3.2-air</b></span>
+          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-glm"/></svg></span><b>GLM-5.3-FlashX</b></span>
+          <span class="mchip"><span class="mlogo"><img src="assets/img/tile-baidu-ai-cloud.webp" alt="" width="28" height="28"></span><b>百度云</b></span>
           <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-ling"/></svg></span><b>Ling-3.1-flash</b></span>
+          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-step"/></svg></span><b>Step 5</b></span>
+          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-kimi"/></svg></span><b>Kimi K3.1 Pro</b></span>
+          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-glm"/></svg></span><b>GLM-5.4</b></span>
+          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-deepseek"/></svg></span><b>DeepSeek V4-Pro</b></span>
+          <span class="mchip"><span class="mlogo"><svg aria-hidden="true"><use href="#i-minimax"/></svg></span><b>MiniMax-M4</b></span>
         </div>
       </div>
     </div>
@@ -281,11 +284,11 @@
         <span class="s-ghost" aria-hidden="true">01</span>
         <div class="s-copy">
           <span class="kicker a" style="--i:0"><b>01</b>模型接入与自动切换</span>
-          <h2 class="s-title a" style="--i:1" data-i18n-rich="s1Title">主模型不可用时，<br>按价格切换到下一家</h2>
+          <h2 class="s-title a" style="--i:1" data-i18n-rich="s1Title">主模型不可用时，<br>按优先级切换到下一家</h2>
           <p class="s-pain a" style="--i:2">只配一个模型，一旦欠费或接口报错，依赖它的自动任务就会全部停下。</p>
           <ul class="s-list">
-            <li class="a" style="--i:3">内置 10 家服务商、24 个模型的价格；只调用填过 Key 的服务商</li>
-            <li class="a" style="--i:4">主模型调用失败后，按输入价格从低到高尝试其他服务商当前最便宜的可用模型，每家只试一次</li>
+            <li class="a" style="--i:3">内置 13 家服务商、31 个模型的价格；只调用填过 Key 的服务商</li>
+            <li class="a" style="--i:4">主模型调用失败后，按自定义优先级依次尝试（同优先级按输入价格从低到高），最后 1 次留给价格兜底，每家只试一次</li>
             <li class="a" style="--i:5" data-i18n-rich="s1li3">遇到余额不足、欠费或 Key 失效，该服务商<strong>整体暂停 1 小时</strong>，不会继续尝试它家的其他型号</li>
             <li class="a" style="--i:6">用量按天统计，默认每日 50 万 Token、单任务 1.6 万 Token，可在后台修改</li>
           </ul>
@@ -294,7 +297,7 @@
           <div class="mock">
             <div class="mock-top"><i></i><i></i><i></i><b>自动切换</b><em>已启用 5 家 · 实时</em></div>
             <div class="mock-body">
-              <div class="relay-head"><b>模型接力</b><span>按价格从低到高</span></div>
+              <div class="relay-head"><b>模型接力</b><span>按优先级调度</span></div>
               <div class="rrow fail">
                 <span class="mlogo"><svg aria-hidden="true"><use href="#i-deepseek"/></svg></span>
                 <div class="rr-main"><b>DeepSeek V4.1-Flash-1214</b><small>主模型 · 返回 402 余额不足</small></div>
@@ -586,7 +589,7 @@
         </div>
       </div>
       <ul class="sp-caps" id="spCaps" tabindex="0" aria-label="主插件可接管的能力">
-        <li><b>模型网关</b><span>对话、摘要、改写、翻译、分类统一交给主插件处理，24 个模型、自动切换备用模型、配额、用量统计、缓存和多语言都带上。</span></li>
+        <li><b>模型网关</b><span>对话、摘要、改写、翻译、分类统一交给主插件处理，31 个模型、自动切换备用模型、配额、用量统计、缓存和多语言都带上。</span></li>
         <li><b>站长画像</b><span>直接读主插件分析好的画像、提示词上下文和历史文风样本，不用自己攒数据。</span></li>
         <li><b>站长口吻创作</b><span>把选题交给主插件，由它按站长画像写成文章，子插件拿到结果后再决定怎么保存。</span></li>
         <li><b>站长口吻回评</b><span>交给主插件用站长口吻回复已通过的顶层访客评论。</span></li>
@@ -645,7 +648,7 @@
     <figure class="shot">
       <div class="shot-media">
       <div class="shot-frame"><div class="shot-bar"><i></i><i></i><i></i><span>Butler by AI Era Site / 运行概览</span></div>
-        <div class="shot-img"><img src="assets/img/01-overview.webp" alt="运行概览：今日、本周、本月消耗，近 14 日走势和模型状态" width="1890" height="2435" loading="lazy" decoding="async"></div>
+        <div class="shot-img"><img src="assets/img/01-overview.webp" alt="运行概览：今日、本周、本月消耗，近 14 日走势和模型状态" width="1890" height="2937" loading="lazy" decoding="async"></div>
       </div>
       <button class="shot-open" type="button"><span class="sr-only">放大查看：运行概览</span></button>
       </div>
@@ -653,17 +656,35 @@
     </figure>
     <figure class="shot">
       <div class="shot-media">
+      <div class="shot-frame"><div class="shot-bar"><i></i><i></i><i></i><span>Butler by AI Era Site / AI 服务商</span></div>
+        <div class="shot-img"><img src="assets/img/18-providers.webp" alt="AI 服务商页：13 家服务商快捷接入、品牌图标和 API Key 配置" width="1890" height="5370" loading="lazy" decoding="async"></div>
+      </div>
+      <button class="shot-open" type="button"><span class="sr-only">放大查看：AI 服务商</span></button>
+      </div>
+      <figcaption><b>AI 服务商</b><span>13 家服务商与 Key 配置</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="shot-media">
       <div class="shot-frame"><div class="shot-bar"><i></i><i></i><i></i><span>Butler by AI Era Site / AI 模型</span></div>
-        <div class="shot-img"><img src="assets/img/03-models.webp" alt="AI 模型页：24 个内置模型、价格、优先级和连通状态" width="1890" height="3627" loading="lazy" decoding="async"></div>
+        <div class="shot-img"><img src="assets/img/03-models.webp" alt="AI 模型页：31 个内置模型、价格、优先级和连通状态" width="1890" height="6480" loading="lazy" decoding="async"></div>
       </div>
       <button class="shot-open" type="button"><span class="sr-only">放大查看：AI 模型</span></button>
       </div>
-      <figcaption><b>AI 模型</b><span>24 个模型、价格与连通状态</span></figcaption>
+      <figcaption><b>AI 模型</b><span>31 个模型、价格与连通状态</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="shot-media">
+      <div class="shot-frame"><div class="shot-bar"><i></i><i></i><i></i><span>Butler by AI Era Site / 切换顺序</span></div>
+        <div class="shot-img"><img src="assets/img/19-models-order.webp" alt="切换顺序页：按优先级预览当前在用、下一个待命、价格兜底和未参与本轮调度的模型" width="1890" height="4472" loading="lazy" decoding="async"></div>
+      </div>
+      <button class="shot-open" type="button"><span class="sr-only">放大查看：切换顺序</span></button>
+      </div>
+      <figcaption><b>切换顺序</b><span>按优先级预览自动切换</span></figcaption>
     </figure>
     <figure class="shot">
       <div class="shot-media">
       <div class="shot-frame"><div class="shot-bar"><i></i><i></i><i></i><span>Butler by AI Era Site / 站长画像</span></div>
-        <div class="shot-img"><img src="assets/img/04-persona.webp" alt="站长画像页：六维雷达图与文字画像" width="1890" height="2488" loading="lazy" decoding="async"></div>
+        <div class="shot-img"><img src="assets/img/04-persona.webp" alt="站长画像页：六维雷达图与文字画像" width="1890" height="3605" loading="lazy" decoding="async"></div>
       </div>
       <button class="shot-open" type="button"><span class="sr-only">放大查看：站长画像</span></button>
       </div>
@@ -672,7 +693,7 @@
     <figure class="shot">
       <div class="shot-media">
       <div class="shot-frame"><div class="shot-bar"><i></i><i></i><i></i><span>Butler by AI Era Site / 评论审核</span></div>
-        <div class="shot-img"><img src="assets/img/05-comments.webp" alt="评论审核设置：先审后回、自动回复规则与每日上限" width="1890" height="1683" loading="lazy" decoding="async"></div>
+        <div class="shot-img"><img src="assets/img/05-comments.webp" alt="评论审核设置：先审后回、自动回复规则与每日上限" width="1890" height="1931" loading="lazy" decoding="async"></div>
       </div>
       <button class="shot-open" type="button"><span class="sr-only">放大查看：评论审核</span></button>
       </div>
@@ -681,7 +702,7 @@
     <figure class="shot">
       <div class="shot-media">
       <div class="shot-frame"><div class="shot-bar"><i></i><i></i><i></i><span>Butler by AI Era Site / AI 设置</span></div>
-        <div class="shot-img"><img src="assets/img/08-ai-settings.webp" alt="AI 设置：界面语言、主模型与回退、任务接管和配额保护" width="1890" height="2854" loading="lazy" decoding="async"></div>
+        <div class="shot-img"><img src="assets/img/02-ai-settings.webp" alt="AI 设置：界面语言、主模型与回退、任务接管和配额保护" width="1890" height="4256" loading="lazy" decoding="async"></div>
       </div>
       <button class="shot-open" type="button"><span class="sr-only">放大查看：AI 设置</span></button>
       </div>
@@ -690,7 +711,7 @@
     <figure class="shot">
       <div class="shot-media">
       <div class="shot-frame"><div class="shot-bar"><i></i><i></i><i></i><span>Butler by AI Era Site / SMTP 通知</span></div>
-        <div class="shot-img"><img src="assets/img/10-smtp-notifications.webp" alt="SMTP 通知设置：20 多个通知场景与邮件模板" width="1890" height="2267" loading="lazy" decoding="async"></div>
+        <div class="shot-img"><img src="assets/img/10-smtp-notifications.webp" alt="SMTP 通知设置：20 多个通知场景与邮件模板" width="1890" height="2558" loading="lazy" decoding="async"></div>
       </div>
       <button class="shot-open" type="button"><span class="sr-only">放大查看：SMTP 通知</span></button>
       </div>
@@ -699,16 +720,16 @@
     <figure class="shot">
       <div class="shot-media">
       <div class="shot-frame"><div class="shot-bar"><i></i><i></i><i></i><span>Butler by AI Era Site / 站点地图与 llms.txt</span></div>
-        <div class="shot-img"><img src="assets/img/11-seo-sitemaps.webp" alt="站点地图、llms.txt 与页面权重设置" width="1890" height="1662" loading="lazy" decoding="async"></div>
+        <div class="shot-img"><img src="assets/img/11-seo-sitemap-push.webp" alt="站点地图、llms.txt 与搜索引擎推送设置" width="1890" height="2000" loading="lazy" decoding="async"></div>
       </div>
       <button class="shot-open" type="button"><span class="sr-only">放大查看：站点地图与 llms.txt</span></button>
       </div>
-      <figcaption><b>站点地图与 llms.txt</b><span>sitemap、llms.txt 与权重表</span></figcaption>
+      <figcaption><b>站点地图与 llms.txt</b><span>sitemap、llms.txt 与主动推送</span></figcaption>
     </figure>
     <figure class="shot">
       <div class="shot-media">
       <div class="shot-frame"><div class="shot-bar"><i></i><i></i><i></i><span>Butler by AI Era Site / 性能与清理</span></div>
-        <div class="shot-img"><img src="assets/img/17-seo-performance.webp" alt="前端输出清理、外部请求与站点功能开关" width="1890" height="2059" loading="lazy" decoding="async"></div>
+        <div class="shot-img"><img src="assets/img/17-seo-performance.webp" alt="前端输出清理、外部请求与站点功能开关" width="1890" height="2514" loading="lazy" decoding="async"></div>
       </div>
       <button class="shot-open" type="button"><span class="sr-only">放大查看：性能与清理</span></button>
       </div>
@@ -732,7 +753,7 @@
       <div class="step reveal" style="--d:.18s"><span class="step-no">STEP 04</span><h3>开启需要的功能</h3><p>评论审核、自动回复、站长画像、SEO 增强、外链跳转、邮件通知都有独立开关，可以先只开一两项试用。</p></div>
     </div>
     <div class="install-meta reveal">
-      <span><i></i>WordPress 7.0+</span><span><i></i>PHP 8.0+</span><span><i></i>Version 2.1.0</span><span><i></i>GPL-2.0-or-later</span>
+      <span><i></i>WordPress 7.0+</span><span><i></i>PHP 8.0+</span><span><i></i>Version 2.3.11</span><span><i></i>GPL-2.0-or-later</span>
     </div>
   </div>
 </section>
@@ -751,7 +772,7 @@
         <a class="btn btn-ghost" href="#install">查看安装步骤</a>
       </div>
       <div class="cta-meta">
-        <span>Version 2.1.0</span><span>作者 飞鱼</span><span>GPL-2.0-or-later</span>
+        <span>Version 2.3.11</span><span>作者 飞鱼</span><span>GPL-2.0-or-later</span>
       </div>
     </div>
   </div>
