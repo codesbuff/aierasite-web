@@ -4,7 +4,7 @@
   "short_name": "RSSOK",
   "tagline": "RSS内容聚合插件，免维护免部署，轻松查看自己感兴趣的订阅源。",
   "description": "填一个 RSSOK 用户名，公开收藏夹就变成你站里的阅读页：按网站分组的卡片聚合页，加一条按时间倒序的最新文章流。前台独立模板，换主题不受影响；自带日间 / 夜间配色，站点图标自动取主色。不抓网页、不写数据库、不跑定时任务，缓存 6 小时，失败继续用旧缓存。一个 zip、填一次用户名就能用。",
-  "cover": "/wordpress/plugins/rssok/assets/img/cover.jpg",
+  "cover": "/wordpress/plugins/rssok/assets/img/cover.webp",
   "link": "/wordpress/plugins/rssok/",
   "requires": null
 }

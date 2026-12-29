@@ -137,7 +137,7 @@ aiera-openrepo/
 
 - **导航官网入口**：桌面端 `.site-menu` 在「安装」与「安装步骤」之间新增 `官网 ↗`，指向 `https://aierasite.com/`（`_blank` + `noopener noreferrer`），左侧 1px 分隔线、青柠文字；1440 / 1280 / 1024 / 961 四个视口均可见且不溢出。≤960px 时菜单内改为整行「访问 AI Era Site 官网」，390 视口展开菜单后可见（336px 宽），文案随断点切换。
 - **plugin.json**：键名与 `aiera-autopost/plugin.json` 完全一致（含 `requires` 四个子键）；`/wordpress/plugins/aiera-openrepo/`、`/wordpress/plugins/aiera-openrepo/assets/img/overview.webp`、`/wordpress/plugins/butler/` 三条站内路径在官网根目录均存在；`tagline` 28 字、`description` 157 字。目录名已统一为插件标识 `aiera-openrepo`，`link` / `cover` 同步指向 `/wordpress/plugins/aiera-openrepo/`。
-- **封面与元信息**：`assets/img/overview.webp` 为 1440×960 WebP（84,770 字节），页面内加载成功；`<link rel="alternate">` 指向 `plugin.json`；`og:image`、`twitter:image` 与 JSON-LD `SoftwareApplication.image` 均为运行时按当前路径补全的绝对地址。
+- **封面与元信息**：`assets/img/overview.webp` 为 1440×960 WebP（第七轮已换成线上页面实拍版，81,142 字节），页面内加载成功；`<link rel="alternate">` 指向 `plugin.json`；`og:image`、`twitter:image` 与 JSON-LD `SoftwareApplication.image` 均为运行时按当前路径补全的绝对地址。
 - 1440 与 390 复测无横向溢出、无控制台报错与警告。
 
 ### 第五轮增补验证（核心卖点前置 / 去小字）
@@ -155,3 +155,9 @@ aiera-openrepo/
 - **sitemap**：`sitemap.xml` 新增 `https://aierasite.com/wordpress/plugins/aiera-openrepo/`（lastmod 2026-12-27，monthly，0.8），共 5 条 URL。
 - **实测**：本地 9452 静态服务 + Chrome headless 实测，静态与运行时 JSON-LD 均可解析，运行时 6 类节点齐全、FAQ 4 条与页面文案逐字一致、面包屑 3 级、`og:image` 为当前域名下的绝对地址且返回 200 `image/webp`、页面仅 1 个 H1、无重复 JSON-LD、字体加载成功、无横向溢出、无控制台报错与警告。
 - 本轮未改动页面可见 UI 与文案，只改 `index.html` 头部元信息与 `js/app.js` 的 `initMeta()`。
+
+### 第七轮增补验证（封面换为线上页面实拍）
+
+- 旧封面是早期版本页面的手绘 mock（三行标题「看到好项目，粘个地址就能发。」+ 「演示数据」小标 + v0.1.15 徽标），与现行页面不一致。
+- 现用 Chrome 无头浏览器打开线上 `https://aierasite.com/wordpress/plugins/aiera-openrepo/` 实拍：以 1500×1000（3:2）视口渲染、首屏滚到顶部，隐藏自定义光标圆点，按 0.96 整屏缩放输出 1440×960 WebP（quality 90，81,142 字节）；页面上的顶栏、WordPress 开源项目收录插件徽标、两行主标题、导语、Butler 链接、两个按钮、收录终端、三栏数据与底部青柠标语带全部完整入画，无裁字。
+- 文件已覆盖到 `assets/img/overview.webp`，文件名与 `plugin.json` 的 `cover`、`og:image`、JSON-LD 引用路径不变；线上需重新上传该文件后生效。

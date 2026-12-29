@@ -15,7 +15,7 @@ rssok/
 ├── assets/
 │   ├── favicon.svg         青柠方块 + 阅读列表图标
 │   ├── fonts/archivo-latin-var.woff2   与 openrepo 同款可变字体（复制）
-│   └── img/                6 张真实截图（从插件 docs/images 只读复制）+ cover.jpg（封面图，1280×720，由 card-dark.png 缩放生成）
+│   └── img/                6 张真实截图（从插件 docs/images 只读复制）+ cover.webp（封面图，1440×960 WebP，介绍页首屏 1440×960 视口实拍）
 └── README.md
 ```
 
@@ -47,7 +47,7 @@ rssok/
 | `short_name` | 列表里用的短名 | `RSSOK` |
 | `tagline` | 一句话介绍 | `RSS内容聚合插件，免维护免部署，轻松查看自己感兴趣的订阅源。` |
 | `description` | 插件描述 | 见文件，事实与页面文案同源 |
-| `cover` | 封面图（站内绝对路径） | `/wordpress/plugins/rssok/assets/img/cover.jpg` |
+| `cover` | 封面图（站内绝对路径） | `/wordpress/plugins/rssok/assets/img/cover.webp` |
 | `link` | 介绍页链接 | `/wordpress/plugins/rssok/` |
 | `requires` | 依赖的主插件；不依赖留空 | `null`（RSSOK 独立运行，无主插件依赖；需要依赖时写成 `aiera-autopost` 那种 `{ id, name, link, min_version }` 对象） |
 
@@ -69,7 +69,7 @@ rssok/
 | 要改的东西 | 位置 |
 | --- | --- |
 | 标题 / 描述 / 关键词（均 ≤120 字，关键词英文逗号分隔） | `index.html` `<head>` 内 `title`、`description`、`keywords` 与 og/twitter |
-| 分享图 / 结构化数据 / canonical / 收录 | 分享图用 `assets/img/cover.jpg`（同时是 `og:image`、`twitter:image` 与 JSON-LD 的 `image`）；JSON-LD 在 `index.html` 的 `<script type="application/ld+json">`；站点地图 `D:\wwwroot\test.aierasite.com\sitemap.xml` 的 rssok 条目（换生产域名时要同步 JSON-LD / canonical / og:image 里的 `https://aierasite.com`） |
+| 分享图 / 结构化数据 / canonical / 收录 | 分享图用 `assets/img/cover.webp`（同时是 `og:image`、`twitter:image` 与 JSON-LD 的 `image`）；JSON-LD 在 `index.html` 的 `<script type="application/ld+json">`；站点地图 `D:\wwwroot\test.aierasite.com\sitemap.xml` 的 rssok 条目（换生产域名时要同步 JSON-LD / canonical / og:image 里的 `https://aierasite.com`） |
 | 文案 | `index.html` 对应区块 |
 | 品牌色 / 8 色板 / 暗色 token | `css/styles.css` 顶部 `:root` |
 | 预览窗演示源与文章 | `js/app.js` 的 `PALETTE`、`DEMO`（每类 `feeds` 数组，`a` 里每条 `标题\|MM-DD`） |
@@ -77,7 +77,7 @@ rssok/
 | GitHub 下载提示文案 | `js/app.js` 的 `initGithubDownload`（`toast.textContent`）与 `index.html` 底部 `#toast` |
 | 页脚版权（起始年 / 归属方） | `index.html` 页脚 `.footer-bottom`（`data-year-start` 起始年，`data-year` 运行时取当前年） |
 | 截图 | 替换 `assets/img/` 同名文件（`card-light.png`、`card-dark.png`、`latest.png`、`latest-mobile.png`、`admin-settings.png`、`favorites.png`） |
-| 插件元信息（官网列表用） | `plugin.json` 的 `name` / `tagline` / `description` / `cover` / `link` / `requires`；换封面就替换 `assets/img/cover.jpg` |
+| 插件元信息（官网列表用） | `plugin.json` 的 `name` / `tagline` / `description` / `cover` / `link` / `requires`；换封面就替换 `assets/img/cover.webp` |
 | 导航栏「首页」按钮 | `index.html` `.site-menu` 里的 `li.menu-home > a.nav-home`（地址 `https://aierasite.com/`），样式在 `css/styles.css` 的 `.menu-home` / `a.nav-home` 三段（桌面、on-dark、≤880px） |
 
 ## 数据与素材来源
@@ -105,6 +105,8 @@ rssok/
 > 2026-12-27 维护目录迁移：官网目录由 `C:\Users\Administrator\Desktop\网站官网\` 迁到 `D:\wwwroot\test.aierasite.com\`，插件页维护位置改为 `D:\wwwroot\test.aierasite.com\wordpress\plugins\rssok\`，后续修改以该目录为准（内容与迁移前桌面版一致，无页面改动）。
 
 > 2026-12-27 调整（第七轮，双版本 + 挂 GitHub 链接）：页面改为 WordPress / Typecho 双版本介绍。① 首屏状态胶囊改为 `WordPress / Typecho 插件`，简介改为「装进 WordPress 或 Typecho…」；首屏、收尾、页脚「相关」都挂上两个仓库链接——WordPress 版 `https://github.com/codesbuff/rssok-wordpress`、Typecho 版 `https://github.com/codesbuff/rssok-typecho`（原「从 GitHub 下载」提示按钮与「去 GitHub 仓库」按钮改为这两个链接，点击新标签打开）；② 三步说明第 3 步、安装区四步、运行要求芯片、页脚品牌语、FAQ 口径改为双版本（安装步骤 01 给出两个仓库 Releases 的 zip 名 `rssok-1.3.3.zip` / `RSSOK-Typecho-1.2.5.zip`，并给 `.install-steps a` 补了链接样式）；③ SEO 同步：`title` `RSSOK｜WordPress / Typecho RSS 内容聚合插件，免维护免部署`（43 字），`description` 94 字，`keywords` 100 字 10 个词（加 `Typecho RSS插件`、`Typecho插件`），og/twitter/JSON-LD 同步双版本并给 SoftwareApplication 加 `sameAs` 两个仓库、`operatingSystem` 写 `WordPress 7.1+ / Typecho 1.3+ / PHP 7.4 – 8.5`；④ 实测 1440 / 390 无横向溢出，单条 JSON-LD 合法，0 报错。
+
+> 2026-12-29 调整（封面统一 1440×960 + WebP）：`assets/img/cover.webp` 为介绍页首屏在 1440×960 视口下的真实截图，WebP 质量 0.9、约 94 KB：页头、三行标题、简介、三个按钮、右侧前台预览窗和四格关键数字全部完整入画、无裁切（旧的 `card-dark.png` 版 `cover.jpg` 已删除）；`plugin.json` 的 `cover` 改为 `/wordpress/plugins/rssok/assets/img/cover.webp`；`index.html` 的 `og:image` / `twitter:image` / JSON-LD `image`·`screenshot`·`ImageObject.url`·`contentUrl` 全部指向 `cover.webp`，`og:image:type` 改为 `image/webp`，`og:image:width/height` 与 JSON-LD `ImageObject` 宽高为 1440 / 960，分享图 alt 与 caption 为「RSSOK 插件介绍页首屏：RSS 内容聚合插件，支持 WordPress 与 Typecho」。
 
 > 2026-12-27 调整（第六轮，SEO）：① `title` 改为 `RSSOK｜WordPress RSS 内容聚合插件，免维护免部署`；`description` 改为面向站长的直白一句（品类 + 填用户名得到什么 + 免维护不碰主题）；`keywords` 换为 `RSSOK,WordPress RSS插件,RSS聚合插件,RSS内容聚合插件,RSS阅读页,公开收藏夹,WordPress插件,AI Era Site`；三项均 ≤120 字、关键词英文逗号分隔。② `canonical` 与 `og:url` 静态写入生产地址 `https://aierasite.com/wordpress/plugins/rssok/`；`og:site_name` 由 `RSSOK!` 改为 `AI Era Site`；补齐 `og:image` / `twitter:image`（`cover.jpg`，1280×720，带宽高、类型与 alt）与 `twitter:card=summary_large_image`；`robots` 加 `max-snippet:-1`，加 `applicable-device=pc,mobile`。③ 把原先由 JS 动态注入的 `SoftwareApplication` 改为静态 `<script type="application/ld+json">`，扩展为 `@graph`（WebPage / WebSite / SoftwareApplication 含 featureList、offers、author、publisher / BreadcrumbList / Organization / ImageObject），同时删除 `js/app.js` 里的动态注入，避免重复。④ 站点根 `sitemap.xml` 补上 rssok 条目（lastmod 2026-12-27）。页面 UI 与文案未动。
 
