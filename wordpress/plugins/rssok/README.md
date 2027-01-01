@@ -21,9 +21,9 @@ rssok/
 
 全部资源走**相对路径**，页面里不写死本页域名：
 
-- `canonical`、`og:url`、`og:image`、`twitter:image` 与 `JSON-LD`（WebPage / WebSite / SoftwareApplication / BreadcrumbList / Organization / ImageObject）都写死在静态 `<head>` 里，生产地址为 `https://aierasite.com/wordpress/plugins/rssok/`，不执行 JS 的爬虫也能读到；`js/app.js` 的 `initMeta` 只在运行时按当前访问地址修正 `canonical` / `og:url`（换域名部署时可自动跟随），并写入页脚动态年份；
-- 站内跳转只用 `#hash` 锚点；
-- 外链只有 `https://aierasite.com/`（导航栏「首页」按钮与页脚版权行）、`rss.xxmd.com`、`github.com/codesbuff/rssok-wordpress`（WordPress 版仓库）与 `github.com/codesbuff/rssok-typecho`（Typecho 版仓库）；两个仓库的 Releases 页只在「安装与问答 → 01 下载 zip」里链接（产品本身地址，不是本页域名）。
+- `canonical`、`og:url`、`og:image`、`twitter:image` 与 `JSON-LD`（WebPage / WebSite / SoftwareApplication / BreadcrumbList / Organization / ImageObject）在静态 `<head>` 里一律用站内根路径（`/wordpress/plugins/rssok/…`、`/`），**不写死任何域名**；`js/app.js` 的 `initMeta` 运行时按当前访问地址的 `location.origin + pathname` 补全成绝对地址（canonical / og:url 用当前 URL，og:image / twitter:image 与 JSON-LD 里所有以 `/` 开头的路径前补 origin），并写入页脚动态年份；换域名无需改代码；
+- 站内跳转只用 `#hash` 锚点与根路径（首页 `/`）；
+- 外链只有 `rss.xxmd.com`（RSSOK 平台，第三方服务）、`github.com/codesbuff/rssok-wordpress`（WordPress 版仓库）与 `github.com/codesbuff/rssok-typecho`（Typecho 版仓库）；两个仓库的 Releases 页只在「安装与问答 → 01 下载 zip」里链接（产品本身地址，不是本页域名）。
 - `<link rel="alternate" type="application/json" href="plugin.json" title="RSSOK 插件信息">` 声明本页对应的插件元信息文件，与 `aiera-autopost` 的写法一致。
 
 ## 页面结构
@@ -53,10 +53,10 @@ rssok/
 
 ## 交互与无障碍
 
-- 导航：桌面菜单末尾（「安装与问答」之后、「装进站里」按钮之前）是「首页 ↗」按钮，指向 `https://aierasite.com/`，新标签打开；移动端 Popover 菜单里同一入口变成整行按钮样式，深色区页头自动反色。
+- 导航：桌面菜单末尾（「安装与问答」之后、「装进站里」按钮之前）是「首页 ↗」按钮，指向站内根路径 `/`，新标签打开；移动端 Popover 菜单里同一入口变成整行按钮样式，深色区页头自动反色。
 - 预览窗：切分类（4 类 × 6 个站 × 10 篇文章，演示数据）、AJAX 加载更多（每次 +2 张，加载完隐藏按钮）、日/夜切换。
 - GitHub 下载：首屏与收尾的「从 GitHub 下载」是普通按钮（不发请求、不跳转），点击弹出底部轻提示「GitHub 下载正在准备中，稍后就能拿到发布包」，约 2.6 秒自动收起，连续点按会重置计时。
-- 页脚版权：`Copyright © 2026 - {当前年} AI Era Site. All Rights Reserved. AI Era Site 版权所有`，结束年份由 `[data-year]` 运行时写入，`AI Era Site` 链到 `https://aierasite.com/`。
+- 页脚版权：`Copyright © 2026 - {当前年} AI Era Site. All Rights Reserved. AI Era Site 版权所有`，结束年份由 `[data-year]` 运行时写入，`AI Era Site` 链到站内根路径 `/`。
 - `#flip`：滚动进度写 `--flip-p`（0→1），`clip-path: circle()` 揭开暗色截图；点右上角按钮平滑滚到翻转终点/起点，`prefers-reduced-motion` 下改为直接切换。
 - `#shots`：4 个截图 tab，支持方向键；长截图在框内滚动；手机端截图放在固定高度的手机外壳里，手机外框不动、截图在屏幕内滚动（切换 tab 时回到顶部）。
 - 键盘：tab 列表 roving tabindex（方向键/Home/End）；`:focus-visible` 浅色区用深橄榄色环，暗色区用青柠环。
@@ -69,7 +69,7 @@ rssok/
 | 要改的东西 | 位置 |
 | --- | --- |
 | 标题 / 描述 / 关键词（均 ≤120 字，关键词英文逗号分隔） | `index.html` `<head>` 内 `title`、`description`、`keywords` 与 og/twitter |
-| 分享图 / 结构化数据 / canonical / 收录 | 分享图用 `assets/img/cover.webp`（同时是 `og:image`、`twitter:image` 与 JSON-LD 的 `image`）；JSON-LD 在 `index.html` 的 `<script type="application/ld+json">`；站点地图 `D:\wwwroot\test.aierasite.com\sitemap.xml` 的 rssok 条目（换生产域名时要同步 JSON-LD / canonical / og:image 里的 `https://aierasite.com`） |
+| 分享图 / 结构化数据 / canonical / 收录 | 分享图用 `assets/img/cover.webp`（同时是 `og:image`、`twitter:image` 与 JSON-LD 的 `image`）；JSON-LD 在 `index.html` 的 `<script type="application/ld+json">`；页面内站内地址一律根路径，运行时由 `initMeta` 补全为当前域名，换域名不用改页面；站点根 `sitemap.xml` 属于站点级文件（sitemap 协议要求绝对地址），换生产域名时需同步更新 |
 | 文案 | `index.html` 对应区块 |
 | 品牌色 / 8 色板 / 暗色 token | `css/styles.css` 顶部 `:root` |
 | 预览窗演示源与文章 | `js/app.js` 的 `PALETTE`、`DEMO`（每类 `feeds` 数组，`a` 里每条 `标题\|MM-DD`） |
@@ -78,7 +78,7 @@ rssok/
 | 页脚版权（起始年 / 归属方） | `index.html` 页脚 `.footer-bottom`（`data-year-start` 起始年，`data-year` 运行时取当前年） |
 | 截图 | 替换 `assets/img/` 同名文件（`card-light.png`、`card-dark.png`、`latest.png`、`latest-mobile.png`、`admin-settings.png`、`favorites.png`） |
 | 插件元信息（官网列表用） | `plugin.json` 的 `name` / `tagline` / `description` / `cover` / `link` / `requires`；换封面就替换 `assets/img/cover.webp` |
-| 导航栏「首页」按钮 | `index.html` `.site-menu` 里的 `li.menu-home > a.nav-home`（地址 `https://aierasite.com/`），样式在 `css/styles.css` 的 `.menu-home` / `a.nav-home` 三段（桌面、on-dark、≤880px） |
+| 导航栏「首页」按钮 | `index.html` `.site-menu` 里的 `li.menu-home > a.nav-home`（地址 `/`），样式在 `css/styles.css` 的 `.menu-home` / `a.nav-home` 三段（桌面、on-dark、≤880px） |
 
 ## 数据与素材来源
 
@@ -117,3 +117,10 @@ rssok/
 > 2026-12-27 调整（第三轮）：① 去掉滚动标语带（跑马灯）整段及对应 CSS/JS；② 背景由暖瓷白改为冷调中性灰 `#F2F4F7` + 纯白卡片，暗色段改为近黑 `#0B0F14`，手机截图底色与浏览器框同步改冷；③ 精简小字：删除 kicker、预览说明条、hero 备注与第二段小字、步骤要点列表 / 副标题、截图提示语与底部说明、关键数字小字、页脚元信息与口号，只留核心介绍；④ 首屏与收尾新增「从 GitHub 下载」按钮（当前为普通按钮，点击底部 toast 提示正在准备中）；⑤ 页脚简化为品牌 + 本页 + 相关三列，版权行统一为 `Copyright © 2026 - {当前年} AI Era Site. All Rights Reserved. AI Era Site 版权所有`（AI Era Site 链接 `https://aierasite.com/`）。同轮用 `check5.mjs` 复测：HTTP 下 ISSUES 为空、1440/390 无横向溢出、旧元素全部为 0、两处下载按钮均只弹 toast 不跳转、3 秒后自动收起、页脚版权与动态年份正确、手机外壳仍定高内滚。
 
 > 2026-12-27 调整（第二轮）：去掉「03 功能细节 / 轻一点，稳一点。」整段及其导航、章节轨、页脚入口，原「04 安装与问答」改为 03；手机端预览改为固定外壳 + 屏幕内滚动；移除自定义光标。
+
+> 2026-12-31 调整（交互强化，参考 LeiBox 组件思路自研重写）：参考 LeiBox（`github.com/leishifu666/LeiBox`，其 COPYRIGHT.md 声明「仅供学习使用」且部分条目来源许可未核实，因此未搬运其源码与素材，仅借鉴交互思路，用本页原有 CSS/JS 独立实现）补了 6 处轻量交互，未改布局、文案与 SEO，首屏静态画面不变（`cover.webp` 无需重拍）：① 桌面导航悬停 / 键盘聚焦时的弹性滑动高亮胶囊（`.site-nav .nav-pill`，JS 于 `initNav`，浅色页头与 `.on-dark` 反色适配）；② 步骤编号与截图编号切换时的数字滚轮（`.step-no` / `.shot-no` 内 `.roll`，`initSteps` / `initShots`）；③ 步骤切换时文案与示意图轻弹入场（`initSteps` 的 `setStep`）；④ 截图切换时新图按方向轻弹进入（`initShots` 的 `activate`）；⑤ 细指针设备悬停时卡片边框 1.5px 青柠走光束（`.reader` / `.steps-layout` / `.shot-frame` / `.flip-frame` 的 `::after` + `@property --beam-angle`，触屏与 `prefers-reduced-motion` 不启用）；⑥ FAQ 展开高度弹性过渡（`::details-content` + `interpolate-size: allow-keywords`，不支持的浏览器保持原样）、移动端菜单弹入（`@starting-style`）与按钮按压回弹。`check9.mjs` 实测：1440 / 390 无横向溢出，胶囊与链接左缘宽度贴合（744 / 99 = 744 / 99）、暗色页头胶囊反色、悬停光束 opacity=1、步骤切换 2 个动画 + 3 个滚轮节点、FAQ 展开、截图切换方向动画、移动端菜单正常，0 报错 0 网络失败。
+
+> 2027-01-01 调整（清理小字介绍，重心回到视觉）：删掉 5 处独立成行的说明性小字——① 页头品牌右侧「插件」小胶囊（`.brand-sub`）；② 首屏状态胶囊整条 `WordPress / Typecho 插件 / 免维护 · 免部署`（与 H1 品类行和正文重复，`.status-pill` / `.live-dot` / `@keyframes pulse` 一并删除）；③ 三个区块大标题下的导语（`.section-lede` ×3）；④ 暗色翻转区截图左下角状态小标 `浅色 · 默认 / 暗色 · 夜间模式`（`.flip-badge`，`initFlip` 不再写它，状态由翻转画面本身表达）；⑤ 页脚品牌下的介绍小字 `给 WordPress 和 Typecho 用的 RSS 内容聚合插件。`。保留的均为必要信息：H1 品类行与简介、关键数字标签、三步与安装四步正文、运行要求芯片、FAQ、预览窗「演示数据」标注与模拟界面内文字、步骤/截图编号、章节轨与页脚导航、版权行。首屏去掉胶囊后重拍 `assets/img/cover.webp`（1440×960，93.8 KB）。`check9.mjs` 复测：1440/390 无横向溢出，胶囊/光束/步骤/FAQ/截图切换/移动端菜单全部正常，0 报错 0 网络失败。
+
+> 2027-01-01 调整（页面不再写死域名）：`index.html` 里所有本站地址改为站内根路径——`canonical` `/wordpress/plugins/rssok/`、`og:url` 同、`og:image` 与 `twitter:image` `/wordpress/plugins/rssok/assets/img/cover.webp`、JSON-LD 中所有 `@id` / `url` / `item` / `image` / `screenshot` / `contentUrl` 改为 `/…` 与 `/`；导航「首页」与页脚 `AI Era Site` 链接改为 `/`；`js/app.js` 的 `initMeta` 在 `http(s)` 下按 `location.origin + pathname` 把 canonical / og:url / og:image / twitter:image 与 JSON-LD 内所有以 `/` 开头的字符串补成当前域名绝对地址（`file://` 下不改写、不报错），换域名或换部署路径都不用改代码。保留的外链仅为第三方（`rss.xxmd.com` 平台、两个 GitHub 仓库、schema.org / gnu 许可地址）。`check11.mjs` 实测：静态 HTML 无 `aierasite.com` 残留，`127.0.0.1:8132` 下运行时 canonical / og:url / og:image / twitter:image 与 JSON-LD 全部自动变为 `http://127.0.0.1:8132/...`、无残留根路径、JSON-LD 合法、0 报错；`check9.mjs` 交互回归全部通过。站点根 `sitemap.xml` / `robots.txt` 属站点级文件（sitemap 协议要求绝对地址），未改动，换域名时需同步。
+> 2027-01-01 调整（SEO 信息重写，围绕搜索排名与点击率）：`<title>` 改为「RSSOK｜WordPress / Typecho RSS 内容聚合插件，免部署，填个用户名就有订阅阅读页」（53 字），品牌 + 核心关键词前置，后接「免部署 / 填用户名就有」点击钩子；`description` 改为 106 字：「WordPress / Typecho RSS 聚合插件：不用自建 RSS 服务，填一个 RSSOK 用户名，公开收藏夹就变成站内的卡片阅读页和最新文章页。独立模板不挑主题，日夜间配色，缓存 6 小时，免费开源。」，覆盖「WordPress / Typecho RSS 聚合插件」「公开收藏夹」「阅读页」「最新文章页」「免费开源」等搜索意图；`keywords` 改为 10 个词 110 字（英文逗号分隔，去掉了无检索量的 AI Era Site / 公开收藏夹，补入 WordPress RSS聚合插件、Typecho RSS聚合插件、RSS阅读页插件、RSS订阅聚合、RSS内容聚合、WordPress RSS阅读、Typecho RSS阅读、RSS聚合页、免部署RSS插件 等长尾词）；`og:title` / `og:description` / `twitter:title` / `twitter:description`、JSON-LD 的 `WebPage.name` / `WebPage.description` 与 `SoftwareApplication.description` 同步为同一口径。三者均 ≤120 字。`check11.mjs` 复测：JSON-LD 6 节点合法、页面静态无 aierasite.com、运行时元数据按当前域名补全、无横向溢出、0 报错。

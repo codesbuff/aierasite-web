@@ -45,13 +45,38 @@
     var searchEl = document.getElementById('catSearch');
     var clearEl = document.getElementById('catClear');
 
+    // 筛选按钮组（非 tabs，不虚构 tabpanel），筛选结果容器用 aria-busy 表达忙碌，单例 status 只播报简短计数
+    if (filtersEl) filtersEl.setAttribute('role', 'group');
+    grid.removeAttribute('aria-live');
+    grid.setAttribute('aria-busy', 'true');
+
+    var statusEl = document.getElementById('catStatus');
+    if (!statusEl) {
+      statusEl = document.createElement('p');
+      statusEl.id = 'catStatus';
+      statusEl.className = 'sr-only';
+      statusEl.setAttribute('role', 'status');
+      statusEl.setAttribute('aria-atomic', 'true');
+      document.body.appendChild(statusEl);
+    }
+
     var items = [];
     var groups = [];
     var state = { group: 'all', q: '' };
     var filterBtns = [];
     var failed = false;
+    var lastCount = 0, announceTimer = 0;
+
+    function scheduleAnnounce() {
+      clearTimeout(announceTimer);
+      var n = lastCount;
+      announceTimer = setTimeout(function () {
+        statusEl.textContent = tr('cat.resultCount', { n: n });
+      }, 550);
+    }
 
     grid.innerHTML = Catalog.skeletons(4);
+    grid.setAttribute('aria-busy', 'true');
 
     function buildGroups() {
       var depNames = [];
@@ -88,15 +113,15 @@
       filtersEl.hidden = false;
       filtersEl.innerHTML = groups.map(function (g) {
         var n = items.filter(g.test).length;
-        return '<button type="button" class="filter" role="tab" data-group="' + g.key + '" aria-selected="' + (g.key === state.group ? 'true' : 'false') + '">'
+        return '<button type="button" class="filter" data-group="' + esc(g.key) + '" aria-pressed="' + (g.key === state.group ? 'true' : 'false') + '">'
           + esc(g.label) + '<b>' + n + '</b></button>';
       }).join('');
       filterBtns = Array.prototype.slice.call(filtersEl.querySelectorAll('.filter'));
       filterBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
           state.group = btn.getAttribute('data-group');
-          filterBtns.forEach(function (b) { b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
-          apply();
+          filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          apply(true);
         });
       });
     }
@@ -106,30 +131,35 @@
       state.q = '';
       if (searchEl) searchEl.value = '';
       filterBtns.forEach(function (b) {
-        b.setAttribute('aria-selected', b.getAttribute('data-group') === 'all' ? 'true' : 'false');
+        b.setAttribute('aria-pressed', b.getAttribute('data-group') === 'all' ? 'true' : 'false');
       });
     }
 
     function renderError() {
       grid.hidden = false;
+      grid.setAttribute('aria-busy', 'false');
       grid.innerHTML = '<div class="state"><h3>' + esc(tr('cat.errorTitle')) + '</h3><p>' + esc(tr('cat.errorDesc')) + '</p></div>';
     }
 
-    function apply() {
+    function apply(announce) {
+      grid.setAttribute('aria-busy', 'true');
       var g = groups.filter(function (x) { return x.key === state.group; })[0] || groups[0];
       var q = state.q.trim().toLowerCase();
       var list = items.filter(function (it) {
-        if (!g.test(it)) return false;
+        if (g && !g.test(it)) return false;
         if (!q) return true;
         var loc = Catalog.localizeItem(it);
         var hay = [loc.name, loc.shortName, loc.tagline, loc.description].join(' ').toLowerCase();
         return hay.indexOf(q) > -1;
       });
+      lastCount = list.length;
 
       if (!list.length) {
         grid.innerHTML = '';
         grid.hidden = true;
+        grid.setAttribute('aria-busy', 'false');
         if (noMatch) noMatch.hidden = false;
+        if (announce) scheduleAnnounce();
         return;
       }
       if (noMatch) noMatch.hidden = true;
@@ -139,6 +169,8 @@
       }).join('');
       UI.reveal(grid);
       UI.bindSpotlight();
+      grid.setAttribute('aria-busy', 'false');
+      if (announce) scheduleAnnounce();
     }
 
     ready.then(function () {
@@ -153,6 +185,7 @@
       if (!items.length) {
         grid.innerHTML = '';
         grid.hidden = true;
+        grid.setAttribute('aria-busy', 'false');
         if (emptyBox) emptyBox.hidden = false;
         return;
       }
@@ -168,26 +201,26 @@
           clearTimeout(timer);
           timer = setTimeout(function () {
             state.q = searchEl.value || '';
-            apply();
-          }, 110);
+            apply(true);
+          }, 120);
         });
       }
       if (clearEl) {
         clearEl.addEventListener('click', function () {
           resetState();
-          apply();
+          apply(true);
           if (searchEl) searchEl.focus();
         });
       }
 
-      apply();
+      apply(false);
 
       if (I18n) {
         I18n.onChange(function () {
           buildGroups();
           if (groups.every(function (x) { return x.key !== state.group; })) state.group = 'all';
           buildFilters();
-          apply();
+          apply(false);
         });
       }
     }).catch(function () {
@@ -196,4 +229,5 @@
       if (I18n) I18n.onChange(function () { if (failed) renderError(); });
     });
   }
+
 })();

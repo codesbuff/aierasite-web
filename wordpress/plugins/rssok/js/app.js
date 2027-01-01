@@ -20,16 +20,46 @@
   }
 
   /* ==================================================================
-     1. 文档元信息：canonical / og:url / 年份（静态 head 已带生产地址与 JSON-LD；
-        运行时按当前访问地址修正 canonical/og:url，换域名部署不写死）
+     1. 文档元信息：页面内不写死域名。静态 head 用站内相对路径，
+        运行时按当前访问域名补全 canonical / og:url / og:image / twitter:image / JSON-LD
      ================================================================== */
   (function initMeta() {
     var canonical = document.getElementById('canonical-link');
     var ogUrl = document.getElementById('og-url');
     try {
-      var url = window.location.href.split('#')[0].split('?')[0];
-      if (canonical) canonical.setAttribute('href', url);
-      if (ogUrl) ogUrl.setAttribute('content', url);
+      var http = /^https?:$/.test(window.location.protocol);
+      var origin = http ? window.location.origin : '';
+      var pageUrl = http ? origin + window.location.pathname : window.location.pathname;
+      if (canonical) canonical.setAttribute('href', pageUrl);
+      if (ogUrl) ogUrl.setAttribute('content', pageUrl);
+
+      if (http) {
+        var abs = function (u) {
+          return typeof u === 'string' && u.charAt(0) === '/' && u.charAt(1) !== '/' ? origin + u : u;
+        };
+        Array.prototype.forEach.call(document.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]'), function (m) {
+          m.setAttribute('content', abs(m.getAttribute('content')));
+        });
+        var ld = document.querySelector('script[type="application/ld+json"]');
+        if (ld && ld.textContent) {
+          try {
+            var walk = function (v) {
+              if (Array.isArray(v)) {
+                for (var i = 0; i < v.length; i++) v[i] = walk(v[i]);
+                return v;
+              }
+              if (v && typeof v === 'object') {
+                for (var k in v) {
+                  if (Object.prototype.hasOwnProperty.call(v, k)) v[k] = walk(v[k]);
+                }
+                return v;
+              }
+              return abs(v);
+            };
+            ld.textContent = JSON.stringify(walk(JSON.parse(ld.textContent)));
+          } catch (e) {}
+        }
+      }
     } catch (e) {}
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-year]'), function (el) {
@@ -67,6 +97,69 @@
       }
     });
     sync();
+
+    // 桌面导航高亮胶囊：在链接间弹性滑走，跟随悬停 / 键盘聚焦
+    var nav = document.querySelector('.site-nav');
+    var pill = document.createElement('span');
+    if (nav) {
+      pill.className = 'nav-pill';
+      pill.setAttribute('aria-hidden', 'true');
+      nav.appendChild(pill);
+    }
+    var pillLink = null;
+    var navLinks = Array.prototype.slice.call(menu.querySelectorAll('a[data-nav-link]:not(.nav-home)'));
+    function placePill(link) {
+      var nr = nav.getBoundingClientRect();
+      var lr = link.getBoundingClientRect();
+      pill.style.setProperty('--pill-x', (lr.left - nr.left).toFixed(1) + 'px');
+      pill.style.setProperty('--pill-y', (lr.top - nr.top).toFixed(1) + 'px');
+      pill.style.width = lr.width.toFixed(1) + 'px';
+      pill.style.height = lr.height.toFixed(1) + 'px';
+    }
+    function movePill(link) {
+      if (!nav || window.innerWidth <= 880) return;
+      if (!link) {
+        nav.classList.remove('has-pill');
+        pillLink = null;
+        return;
+      }
+      if (link === pillLink) return;
+      var showing = nav.classList.contains('has-pill');
+      pillLink = link;
+      if (!showing) {
+        // 首次出现：先定位再淡入，不从左上角滑过来
+        pill.style.transition = 'none';
+        placePill(link);
+        void pill.offsetWidth;
+        pill.style.transition = '';
+        nav.classList.add('has-pill');
+      } else {
+        placePill(link);
+      }
+    }
+    if (nav) {
+      navLinks.forEach(function (a) {
+        a.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') movePill(a); });
+        a.addEventListener('focus', function () { movePill(a); });
+      });
+      Array.prototype.forEach.call(menu.querySelectorAll('.menu-home, .menu-cta'), function (el) {
+        el.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') movePill(null); });
+      });
+      menu.addEventListener('pointerleave', function () { movePill(null); });
+      menu.addEventListener('focusout', function (e) {
+        if (!menu.contains(e.relatedTarget)) movePill(null);
+      });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth <= 880) {
+          nav.classList.remove('has-pill');
+          pillLink = null;
+        } else if (pillLink) {
+          var keep = pillLink;
+          pillLink = null;
+          movePill(keep);
+        }
+      });
+    }
   })();
 
   /* ==================================================================
@@ -586,10 +679,32 @@
     var DURATION = 6500;
     var current = 0, pinned = false, paused = false, inView = false, elapsed = 0;
     var last = performance.now(), raf = null;
+    var firstPaint = true;
+
+    // 编号滚轮：把数字包一层内层 span，切换时滚动进入
+    function wrapRoll(el) {
+      if (!el) return;
+      var span = document.createElement('span');
+      span.className = 'roll';
+      while (el.firstChild) span.appendChild(el.firstChild);
+      el.appendChild(span);
+    }
+    function rollIn(el) {
+      if (reduceMotion || !el || !el.animate) return;
+      var span = el.querySelector('.roll');
+      if (!span) return;
+      span.animate(
+        [{ transform: 'translateY(105%)' }, { transform: 'translateY(0)' }],
+        { duration: 420, easing: 'cubic-bezier(0.2, 1.1, 0.3, 1)' }
+      );
+    }
+    steps.forEach(function (btn) { wrapRoll(btn.querySelector('.step-no')); });
 
     function setStep(index, focusTab) {
       current = (index + steps.length) % steps.length;
       elapsed = 0;
+      var animate = !firstPaint;
+      firstPaint = false;
       steps.forEach(function (btn, i) {
         var on = i === current;
         btn.classList.toggle('is-active', on);
@@ -605,6 +720,22 @@
       steps.forEach(function (btn) {
         if (btn !== steps[current]) btn.style.setProperty('--step-t', '0');
       });
+      if (animate && !reduceMotion) {
+        rollIn(steps[current].querySelector('.step-no'));
+        var panel = panels[current];
+        if (panel && panel.animate) {
+          var copy = panel.querySelector('.step-copy');
+          var visual = panel.querySelector('.step-visual');
+          if (copy) copy.animate(
+            [{ opacity: 0, transform: 'translate3d(-14px, 0, 0)' }, { opacity: 1, transform: 'none' }],
+            { duration: 420, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+          );
+          if (visual) visual.animate(
+            [{ opacity: 0, transform: 'translate3d(0, 16px, 0) scale(0.975) rotate(-0.6deg)' }, { opacity: 1, transform: 'none' }],
+            { duration: 480, easing: 'cubic-bezier(0.2, 1.15, 0.3, 1)' }
+          );
+        }
+      }
     }
 
     steps.forEach(function (btn, i) {
@@ -675,7 +806,6 @@
     var flip = document.getElementById('flip');
     if (!flip) return;
     var btn = document.getElementById('flip-btn');
-    var badge = document.getElementById('flip-badge');
     var manualDark = false;
     var ticking = false;
 
@@ -693,7 +823,6 @@
       var dark = p > 0.5;
       flip.classList.toggle('is-dark', dark);
       if (btn) btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-      if (badge) badge.textContent = dark ? '暗色 · 夜间模式' : '浅色 · 默认';
     }
 
     function requestUpdate() {
@@ -742,6 +871,29 @@
       fav: { url: 'rss.xxmd.com / favorites' }
     };
 
+    // 编号滚轮 + 记录当前激活序号，用于切换方向
+    var prevIndex = 0;
+    tabs.forEach(function (tab, i) {
+      var no = tab.querySelector('.shot-no');
+      if (no) {
+        var span = document.createElement('span');
+        span.className = 'roll';
+        while (no.firstChild) span.appendChild(no.firstChild);
+        no.appendChild(span);
+      }
+      if (tab.classList.contains('is-active')) prevIndex = i;
+    });
+
+    function rollShot(el) {
+      if (reduceMotion || !el || !el.animate) return;
+      var span = el.querySelector('.roll');
+      if (!span) return;
+      span.animate(
+        [{ transform: 'translateY(105%)' }, { transform: 'translateY(0)' }],
+        { duration: 400, easing: 'cubic-bezier(0.2, 1.1, 0.3, 1)' }
+      );
+    }
+
     tabs.forEach(function (tab, idx) {
       tab.tabIndex = idx === 0 ? 0 : -1;
       tab.addEventListener('click', function () { activate(idx); });
@@ -757,6 +909,9 @@
 
     function activate(index) {
       var key = tabs[index].getAttribute('data-shot');
+      var changed = index !== prevIndex;
+      var dir = index > prevIndex ? 1 : -1;
+      prevIndex = index;
       tabs.forEach(function (t, i) {
         var on = i === index;
         t.classList.toggle('is-active', on);
@@ -771,8 +926,17 @@
           p.scrollTop = 0;
           var screenEl = p.querySelector('.phone-screen');
           if (screenEl) screenEl.scrollTop = 0;
+          if (changed && !reduceMotion && p.animate) {
+            // 新截图从切换方向轻弹进来（旧图直接移出，不堆叠）
+            p.animate(
+              [{ opacity: 0, transform: 'translate3d(0,' + (20 * dir) + 'px,0) rotate(' + (0.5 * dir) + 'deg) scale(0.985)' },
+               { opacity: 1, transform: 'none' }],
+              { duration: 500, easing: 'cubic-bezier(0.2, 1.12, 0.3, 1)' }
+            );
+          }
         }
       });
+      if (changed) rollShot(tabs[index].querySelector('.shot-no'));
       var meta = META[key] || META.latest;
       if (urlEl) urlEl.textContent = meta.url;
     }

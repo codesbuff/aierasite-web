@@ -2,6 +2,12 @@
   'use strict';
   var root = document.documentElement;
   root.classList.add('js');
+  var copyYearRange = document.getElementById('copyYearRange');
+  if (copyYearRange) {
+    var startYear = 2026;
+    var nowYear = new Date().getFullYear();
+    copyYearRange.textContent = nowYear > startYear ? startYear + ' - ' + nowYear : String(startYear);
+  }
   var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
   var journeyMQ = window.matchMedia('(min-width: 780px)');
   var motionKit = window.YosemiteMotion;
@@ -724,15 +730,17 @@
     if (v.charAt(0) === '/') return sitePrefix + v;
     return spUrl(folder + '/' + v.replace(/^\.\//, '').replace(/^\/+/, ''));
   }
+  function isButlerRequirement(x) {
+    if (typeof x === 'string') return x === 'ai-era-site-blog-butler' || x === 'aierasite';
+    return !!(x && (x.id === 'ai-era-site-blog-butler' || x.id === 'aierasite'));
+  }
   function requiresButler(meta) {
-    if (!meta || meta.id === 'aierasite') return false;
+    if (!meta || meta.id === 'ai-era-site-blog-butler' || meta.id === 'aierasite') return false;
     var req = meta.requires;
     if (!req) return false;
-    if (typeof req === 'string') return req === 'aierasite';
-    if (Array.isArray(req)) {
-      return req.some(function (x) { return x === 'aierasite' || (x && x.id === 'aierasite'); });
-    }
-    return req.id === 'aierasite';
+    if (typeof req === 'string') return isButlerRequirement(req);
+    if (Array.isArray(req)) return req.some(isButlerRequirement);
+    return isButlerRequirement(req);
   }
   function spStateNode(text, cls) {
     var p = document.createElement('p');
@@ -1234,6 +1242,178 @@
     });
   }
 
+  /* ---------- Thinking Orb: AI 状态粒子球（参考 LeiBox thinking-orbs 思路，原生 Canvas 实现） ---------- */
+  function initPromptOrb() {
+    var canvas = document.getElementById('spOrb');
+    var card = document.getElementById('spPromptBox');
+    if (!canvas || !card || !canvas.getContext) return;
+    var ctx;
+    try { ctx = canvas.getContext('2d'); } catch (e) { return; }
+    if (!ctx) return;
+
+    var w = 32, h = 32, dpr = 1;
+    var particles = [];
+    var N = 64;
+    for (var i = 0; i < N; i++) {
+      var y = 1 - (i / (N - 1)) * 2;
+      var rr = Math.sqrt(Math.max(0, 1 - y * y));
+      var th = i * 2.399963229728653;
+      particles.push({
+        x: Math.cos(th) * rr,
+        y: y,
+        z: Math.sin(th) * rr,
+        r: 0.72 + ((i * 37) % 10) / 10 * 0.62,
+        c: i % 3
+      });
+    }
+    var basePalette = [[125, 156, 255], [185, 140, 255], [91, 214, 255]];
+    var donePalette = [[47, 224, 168], [110, 240, 200], [125, 156, 255]];
+    var failPalette = [[255, 122, 122], [255, 170, 140], [185, 140, 255]];
+    var spin = 0.72, ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+    var doneUntil = 0, failUntil = 0;
+    var raf = 0, last = 0, visible = false;
+
+    function nowMs() {
+      return (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+    }
+    function resize() {
+      var rect = canvas.getBoundingClientRect();
+      var cw = Math.round(rect.width) || 32;
+      w = cw;
+      h = Math.round(rect.height) || cw;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var pw = Math.max(1, Math.round(w * dpr));
+      var ph = Math.max(1, Math.round(h * dpr));
+      if (canvas.width !== pw || canvas.height !== ph) {
+        canvas.width = pw;
+        canvas.height = ph;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function paint(now) {
+      var state = now < doneUntil ? 'done' : (now < failUntil ? 'fail' : 'idle');
+      var pal = state === 'done' ? donePalette : (state === 'fail' ? failPalette : basePalette);
+      var cx = w / 2, cy = h / 2;
+      var glow = state === 'done' ? 'rgba(47,224,168,.26)' : (state === 'fail' ? 'rgba(255,120,120,.22)' : 'rgba(91,140,255,.2)');
+      ctx.clearRect(0, 0, w, h);
+      var grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, w * 0.5);
+      grad.addColorStop(0, glow);
+      grad.addColorStop(0.55, state === 'idle' ? 'rgba(64,102,255,.07)' : 'rgba(64,102,255,.04)');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, w * 0.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      var doneT = now < doneUntil ? Math.max(0, Math.min(1, (doneUntil - now) / 760)) : 0;
+      var expand = 1 + 0.12 * Math.sin(doneT * Math.PI);
+      var rotY = spin + ptr.x * 0.55;
+      var rotX = -0.28 + Math.sin(spin * 0.55) * 0.16 + ptr.y * 0.38;
+      var cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      var cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      var R = w * 0.33 * expand;
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        var x1 = p.x * cosY - p.z * sinY;
+        var z1 = p.x * sinY + p.z * cosY;
+        var y2 = p.y * cosX - z1 * sinX;
+        var z2 = p.y * sinX + z1 * cosX;
+        var persp = 1 / (1.95 - z2 * 0.58);
+        var depth = (z2 + 1) / 2;
+        var px = cx + x1 * R * persp;
+        var py = cy + y2 * R * persp;
+        var rad = p.r * (0.58 + depth * 0.62) * (w / 32);
+        var alpha = 0.18 + depth * 0.78;
+        var col = pal[p.c % pal.length];
+        ctx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + alpha.toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(px, py, Math.max(0.35, rad), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    function renderStatic() {
+      resize();
+      ptr.x = 0; ptr.y = 0;
+      paint(0);
+    }
+    function frame(now) {
+      raf = 0;
+      if (reduceMQ.matches || !visible || document.hidden) return;
+      if (!last) last = now;
+      var dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+      last = now;
+      var activeDone = now < doneUntil;
+      var activeFail = now < failUntil;
+      var speed = activeDone ? 1.7 : (activeFail ? 1.05 : 0.52);
+      spin += dt * speed;
+      ptr.x += (ptr.tx - ptr.x) * 0.08;
+      ptr.y += (ptr.ty - ptr.y) * 0.08;
+      paint(now);
+      raf = window.requestAnimationFrame(frame);
+    }
+    function start() {
+      if (raf || reduceMQ.matches || !visible || document.hidden) return;
+      last = 0;
+      raf = window.requestAnimationFrame(frame);
+    }
+    function stop() {
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+    }
+
+    resize();
+    if (reduceMQ.matches) {
+      renderStatic();
+    } else if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        visible = !!(entries[0] && entries[0].isIntersecting);
+        if (visible) start(); else stop();
+      }, { threshold: 0.05 });
+      io.observe(card);
+    } else {
+      visible = true;
+      start();
+    }
+
+    card.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      var r = card.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      var ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      ptr.tx = Math.max(-1, Math.min(1, nx)) * 0.6;
+      ptr.ty = Math.max(-1, Math.min(1, ny)) * 0.45;
+    });
+    card.addEventListener('pointerleave', function () { ptr.tx = 0; ptr.ty = 0; });
+    card.addEventListener('pointercancel', function () { ptr.tx = 0; ptr.ty = 0; });
+
+    var spCopyBtn = document.getElementById('spCopy');
+    if (spCopyBtn && 'MutationObserver' in window) {
+      new MutationObserver(function () {
+        var t = nowMs();
+        if (spCopyBtn.classList.contains('is-copied')) { doneUntil = t + 760; failUntil = 0; start(); }
+        else if (spCopyBtn.classList.contains('is-failed')) { failUntil = t + 820; doneUntil = 0; start(); }
+      }).observe(spCopyBtn, { attributes: true, attributeFilter: ['class'] });
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop();
+      else if (reduceMQ.matches) renderStatic();
+      else start();
+    });
+    if (reduceMQ.addEventListener) {
+      reduceMQ.addEventListener('change', function () {
+        if (reduceMQ.matches) { stop(); renderStatic(); }
+        else start();
+      });
+    }
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(function () {
+        if (reduceMQ.matches) renderStatic();
+        else if (!raf) { resize(); paint(nowMs()); }
+      }).observe(canvas);
+    }
+  }
+
   function initMotion() {
     if (!motionKit || !animeLib || reduceMQ.matches) {
       root.classList.remove('motion-pending');
@@ -1250,5 +1430,6 @@
     initMagnetic();
     initHeroFx();
   }
+  initPromptOrb();
   initMotion();
 })();

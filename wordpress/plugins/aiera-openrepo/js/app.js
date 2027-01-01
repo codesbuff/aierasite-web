@@ -31,9 +31,11 @@
     if (year) year.textContent = String(new Date().getFullYear());
 
     // 页面文案（与 <title> / meta description 保持一致）
-    var pageTitle = 'WordPress 开源项目一键获取插件｜OpenRepo by AI Era Site';
-    var pageDesc = 'WordPress 开源项目收录插件：贴一个 GitHub、GitLab、Gitee 等 5 个平台的仓库地址，自动抓回项目简介、Star、语言、README、配图和 SEO，存成草稿，检查一下就能发。';
-    var orgId = 'https://aierasite.com/#organization';
+    var pageTitle = 'WordPress 开源项目插件：粘个 GitHub 地址，自动生成项目文章-OpenRepo';
+    var pageDesc = 'WordPress 站长做开源项目库：贴 GitHub、GitLab、Gitee 等 5 个平台仓库地址，自动抓简介、Star、语言、README、配图，AI 写好摘要和 SEO 存草稿；自带目录模板、24 套配色和定时刷新。';
+    var kwMeta = document.querySelector('meta[name="keywords"]');
+    var pageKeywords = kwMeta ? kwMeta.getAttribute('content') : '';
+    var orgId = siteRoot + '#organization';
 
     // FAQ 直接从页面上的 <details class="faq-item"> 读取，改问答时不用再改结构化数据
     var faqEntities = Array.prototype.slice.call(document.querySelectorAll('.faq-item')).map(function (item) {
@@ -53,7 +55,7 @@
           '@type': 'Organization',
           '@id': orgId,
           'name': 'AI Era Site',
-          'url': 'https://aierasite.com/'
+          'url': siteRoot
         },
         {
           '@type': 'WebSite',
@@ -91,9 +93,10 @@
           'isAccessibleForFree': true,
           'license': 'https://www.gnu.org/licenses/gpl-2.0-or-later.html',
           'description': pageDesc,
+          'keywords': pageKeywords,
           'author': { '@id': orgId },
           'publisher': { '@id': orgId },
-          'softwareRequirements': 'Butler by AI Era Site 2.2.0+',
+          'softwareRequirements': 'AI Era Site Blog Butler 2.2.0+',
           'featureList': [
             '粘贴 GitHub、GitLab、Gitee、GitCode、Bitbucket 仓库地址，自动抓取项目资料',
             '抓取项目简介、Star、Fork、语言占比、许可证、最新版本和更新日志',
@@ -137,8 +140,10 @@
   (function initScrollUi() {
     var header = document.querySelector('.site-header');
     var backTop = document.querySelector('.back-top');
+    var dock = document.querySelector('[data-quick-dock]');
     var rail = document.querySelector('[data-section-rail]');
     var railLinks = rail ? Array.prototype.slice.call(rail.querySelectorAll('.rail-link')) : [];
+    var lastSection = '';
     var sections = [
       { id: 'top', el: document.getElementById('top') },
       { id: 'pipeline', el: document.getElementById('pipeline') },
@@ -162,7 +167,9 @@
         root.style.setProperty('--scroll-progress', p.toFixed(4));
         if (rail) rail.style.setProperty('--rail-progress', p.toFixed(4));
         if (header) header.classList.toggle('is-scrolled', y > 12);
-        if (backTop) backTop.classList.toggle('is-visible', y > window.innerHeight * 0.55);
+        var showTop = y > window.innerHeight * 0.55;
+        if (backTop) backTop.classList.toggle('is-visible', showTop);
+        if (dock) dock.classList.toggle('is-visible', showTop);
 
         // 当前章节
         var probe = y + window.innerHeight * 0.32;
@@ -177,6 +184,10 @@
           if (a.getAttribute('data-rail') === current) a.setAttribute('aria-current', 'true');
           else a.removeAttribute('aria-current');
         });
+        if (current !== lastSection) {
+          lastSection = current;
+          document.dispatchEvent(new CustomEvent('aor:section', { detail: { id: current } }));
+        }
       });
     }
 
@@ -273,6 +284,7 @@
     if (!form || !input) return;
 
     var row = form.querySelector('.demo-row');
+    var terminal = document.getElementById('demo');
     var runBtn = document.getElementById('demo-run');
     var runBtnLabel = runBtn.querySelector('span');
     var phaseEl = document.getElementById('demo-phase');
@@ -407,6 +419,7 @@
       runId += 1;
       var id = runId;
       running = true;
+      if (terminal) terminal.classList.add('is-running');
       runBtn.disabled = true;
       runBtnLabel.textContent = '正在收录…';
       resultEl.hidden = true;
@@ -488,9 +501,10 @@
         setProgress(100);
         phaseEl.textContent = '收录完成，已存为草稿';
         resultTitle.textContent = full;
-        resultSub.textContent = '资料、README、' + imgCount + ' 张图片和 SEO 都处理好了，去后台看一眼再发布';
+        resultSub.textContent = '资料、README、' + imgCount + ' 张图片和 SEO 都处理好了';
         resultEl.hidden = false;
         running = false;
+        if (terminal) terminal.classList.remove('is-running');
         runBtn.disabled = false;
         runBtnLabel.textContent = defaultBtnText;
       }, elapsed, id);
@@ -771,8 +785,8 @@
     root.classList.add('has-cursor');
 
     var tx = -100, ty = -100, rx = -100, ry = -100, visible = false, raf = null;
-    var hoverSel = 'a, button, summary, .swatch, .feat, .corr-card, .pipe-step, input';
-    var lightSel = '.section-pipeline, .section-front, .section-install, .final-cta, .kinetic-band';
+    var hoverSel = 'a, button, summary, .swatch, .feat, .corr-card, .pipe-step, .ticker-strip, input';
+    var lightSel = '.section-pipeline, .section-front, .section-install, .final-cta';
 
     function loop() {
       rx += (tx - rx) * 0.22;
@@ -920,16 +934,26 @@
     });
   })();
 
-  /* 8.6 标语带：平时匀速走，滚动时加速、反向或减速，滚得越快变化越明显 */
-  (function initMarquee() {
+  /* 8.6 能力索引条：平时匀速慢走；滚动联动加速/反向；鼠标悬停减速并提亮所指项；按住可拖动，松手带惯性 */
+  (function initTicker() {
     var band = document.getElementById('kinetic');
-    if (!band || reduceMotion) return;
-    var tracks = Array.prototype.slice.call(band.querySelectorAll('[data-marquee]'));
-    if (!tracks.length) return;
-    band.classList.add('js-marquee');
+    if (!band) return;
+    var track = band.querySelector('[data-ticker]');
+    if (!track) return;
+    if (reduceMotion) return; // 减少动效时保持静态首段
+    band.classList.add('is-live');
 
-    var offA = 0, offB = 0, lastT = performance.now(), lastScroll = window.scrollY || 0;
+    var BASE = 42, SLOW = 7;
+    var off = 0, vel = BASE, hover = false, dragging = false;
+    var lastX = 0, lastMoveT = 0, flick = 0;
+    var lastT = performance.now(), lastScroll = window.scrollY || 0;
     var inView = false, raf = null;
+
+    function render() {
+      var loop = (track.scrollWidth / 2) || 1;
+      var x = ((off % loop) + loop) % loop;
+      track.style.transform = 'translate3d(' + (-x).toFixed(2) + 'px,0,0)';
+    }
 
     function frame(now) {
       var dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
@@ -938,31 +962,67 @@
       var ds = sy - lastScroll;
       lastScroll = sy;
 
-      offA += dt * 72 + ds * 0.6;
-      offB += -dt * 48 + ds * 1.15;
-
-      tracks.forEach(function (tr) {
-        var loop = (tr.scrollWidth / 2) || 1;
-        var off = tr.getAttribute('data-marquee') === 'a' ? offA : offB;
-        var x = ((off % loop) + loop) % loop;
-        tr.style.transform = 'translate3d(' + (-x).toFixed(2) + 'px,0,0)';
-      });
+      var target = dragging ? 0 : (hover ? SLOW : BASE);
+      vel += (target - vel) * (1 - Math.exp(-dt * 6));
+      if (!dragging && flick) {
+        off += flick * dt;
+        flick *= Math.exp(-dt * 2.6);
+        if (Math.abs(flick) < 2) flick = 0;
+      }
+      off += vel * dt + ds * 0.85;
+      render();
       raf = inView ? requestAnimationFrame(frame) : null;
     }
+
+    function kick() {
+      if (inView && !raf) {
+        lastT = performance.now();
+        lastScroll = window.scrollY || 0;
+        raf = requestAnimationFrame(frame);
+      }
+    }
+
+    band.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'touch') hover = true;
+    });
+    band.addEventListener('pointerleave', function () { hover = false; });
+
+    band.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch' || e.button !== 0) return;
+      dragging = true; vel = 0; flick = 0;
+      lastX = e.clientX; lastMoveT = performance.now();
+      band.classList.add('is-drag');
+      if (band.setPointerCapture) { try { band.setPointerCapture(e.pointerId); } catch (err) {} }
+      e.preventDefault();
+    });
+    band.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var now = performance.now();
+      var dx = e.clientX - lastX;
+      lastX = e.clientX;
+      off -= dx;
+      var dt = Math.max(0.008, (now - lastMoveT) / 1000);
+      lastMoveT = now;
+      flick = Math.max(-1600, Math.min(1600, -dx / dt));
+      render();
+    });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      band.classList.remove('is-drag');
+    }
+    band.addEventListener('pointerup', endDrag);
+    band.addEventListener('pointercancel', endDrag);
 
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
         inView = entries[0].isIntersecting;
-        if (inView && !raf) {
-          lastT = performance.now();
-          lastScroll = window.scrollY || 0;
-          raf = requestAnimationFrame(frame);
-        }
+        if (inView) kick();
       }, { rootMargin: '12% 0px' });
       io.observe(band);
     } else {
       inView = true;
-      raf = requestAnimationFrame(frame);
+      kick();
     }
   })();
 
@@ -1182,28 +1242,544 @@
     }
   })();
 
-  /* 8.11 GitHub 下载：仓库尚未开放，所有下载按钮统一弹底部提示 */
+  /* 8.11 底部轻提示（下载提示 / 复制链接共用） */
+  var toastEl = document.getElementById('toast');
+  var toastText = toastEl ? toastEl.querySelector('.toast-text') : null;
+  var toastTimer = null;
+  function notify(msg) {
+    if (!toastEl) return;
+    if (toastText) toastText.textContent = msg;
+    toastEl.classList.add('is-on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); toastTimer = null; }, 3200);
+  }
+
+  /* 8.12 GitHub 下载：仓库尚未开放，所有下载按钮统一弹底部提示 */
   (function initDownload() {
     var triggers = Array.prototype.slice.call(document.querySelectorAll('[data-download-github]'));
-    var toast = document.getElementById('toast');
-    if (!triggers.length || !toast) return;
-    var textEl = toast.querySelector('.toast-text');
-    var timer = null;
-
-    function showToast(msg) {
-      if (textEl) textEl.textContent = msg;
-      toast.classList.add('is-on');
-      if (timer) clearTimeout(timer);
-      timer = setTimeout(function () { toast.classList.remove('is-on'); timer = null; }, 3200);
-    }
-
+    if (!triggers.length) return;
     triggers.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        showToast('GitHub 仓库正在准备中，正式开放下载后会放在这里。');
+        notify('GitHub 仓库正在准备中，正式开放下载后会放在这里。');
         btn.classList.remove('is-bump');
         void btn.offsetWidth;
         btn.classList.add('is-bump');
       });
+    });
+  })();
+
+  /* ------------------------------------------------------------------
+     9. LeiBox 强化层（流光描边 / 导航流体胶囊 / 逐行扫色 / 点阵 / 字符雨 / 黏球快捷坞）
+     ------------------------------------------------------------------ */
+
+  /* 9.1 流光描边：离开视口就停，演示运行时提速 */
+  (function initBeams() {
+    var clips = Array.prototype.slice.call(document.querySelectorAll('.beam-clip'));
+    if (!clips.length || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle('is-paused', !entry.isIntersecting);
+      });
+    }, { rootMargin: '60px 0px' });
+    clips.forEach(function (clip) { io.observe(clip); });
+  })();
+
+  /* 9.2 导航流体胶囊：桌面端跟随指针，移开后回到当前章节 */
+  (function initNavPill() {
+    var menu = document.getElementById('site-menu');
+    var pill = menu ? menu.querySelector('.nav-pill') : null;
+    if (!menu || !pill) return;
+    var links = Array.prototype.slice.call(menu.querySelectorAll('a[data-nav-link]:not(.btn)'));
+    if (!links.length) return;
+
+    var mqDesktop = window.matchMedia ? window.matchMedia('(min-width: 961px)') : { matches: true };
+    var mqFine = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : { matches: true };
+    var hoverLink = null;
+    var activeId = 'top';
+    var last = '';
+
+    function enabled() { return mqDesktop.matches && mqFine.matches; }
+
+    function place(link) {
+      if (!link || !enabled() || link.offsetParent === null) { pill.classList.remove('is-on'); return; }
+      var mr = menu.getBoundingClientRect();
+      var r = link.getBoundingClientRect();
+      if (!r.width || !r.height) { pill.classList.remove('is-on'); return; }
+      var key = [r.left - mr.left, r.top - mr.top, r.width, r.height].map(function (n) { return n.toFixed(1); }).join(',');
+      if (key !== last) {
+        last = key;
+        pill.style.width = r.width.toFixed(1) + 'px';
+        pill.style.height = r.height.toFixed(1) + 'px';
+        pill.style.transform = 'translate3d(' + (r.left - mr.left).toFixed(1) + 'px,' + (r.top - mr.top).toFixed(1) + 'px,0)';
+      }
+      pill.classList.add('is-on');
+    }
+
+    function activeLink() {
+      for (var i = 0; i < links.length; i++) {
+        if (links[i].getAttribute('href') === '#' + activeId) return links[i];
+      }
+      return null;
+    }
+
+    function sync() {
+      if (!enabled()) { pill.classList.remove('is-on'); last = ''; return; }
+      var link = hoverLink || activeLink();
+      if (link) place(link);
+      else { pill.classList.remove('is-on'); last = ''; }
+    }
+
+    links.forEach(function (link) {
+      link.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'touch') return;
+        hoverLink = link;
+        sync();
+      });
+      link.addEventListener('focus', function () { hoverLink = link; sync(); });
+      link.addEventListener('blur', function () { if (hoverLink === link) hoverLink = null; sync(); });
+    });
+    menu.addEventListener('pointerleave', function () { hoverLink = null; sync(); });
+
+    document.addEventListener('aor:section', function (e) {
+      activeId = e.detail && e.detail.id ? e.detail.id : activeId;
+      links.forEach(function (link) {
+        if (link.getAttribute('href') === '#' + activeId) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      sync();
+    });
+
+    function onResize() { last = ''; sync(); }
+    window.addEventListener('resize', onResize);
+    if (mqDesktop.addEventListener) mqDesktop.addEventListener('change', onResize);
+    else if (mqDesktop.addListener) mqDesktop.addListener(onResize);
+    if (mqFine.addEventListener) mqFine.addEventListener('change', onResize);
+    else if (mqFine.addListener) mqFine.addListener(onResize);
+
+    var cur = document.querySelector('.rail-link[aria-current="true"]');
+    if (cur) activeId = cur.getAttribute('data-rail') || 'top';
+    sync();
+  })();
+
+  /* 9.3 收尾标题逐行扫色：章节进入视口时由左到右填满 */
+  (function initTypeSweep() {
+    var title = document.querySelector('.sweep-title');
+    var lines = title ? Array.prototype.slice.call(title.querySelectorAll('[data-sweep-line]')) : [];
+    var sec = document.getElementById('final');
+    if (!title || !lines.length || !sec) return;
+    title.classList.add('is-sweep-ready');
+    if (reduceMotion) {
+      lines.forEach(function (line) { line.style.setProperty('--sweep', '1'); });
+      return;
+    }
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var vh = window.innerHeight || 1;
+      var r = sec.getBoundingClientRect();
+      var p = (vh * 0.86 - r.top) / (vh * 0.46);
+      p = Math.max(0, Math.min(1, p));
+      lines.forEach(function (line, i) {
+        var start = i * 0.28;
+        var span = 0.72;
+        var t = Math.max(0, Math.min(1, (p - start) / span));
+        var eased = 1 - Math.pow(1 - t, 2.2);
+        line.style.setProperty('--sweep', eased.toFixed(4));
+      });
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  })();
+
+  /* 9.4 准备中 AI 点阵：下载卡右侧，双焦点呼吸 + 跟随指针 */
+  (function initDownloadDots() {
+    var card = document.querySelector('[data-dl-card]');
+    var canvas = document.getElementById('dl-dots');
+    if (!card || !canvas) return;
+    var ctx = canvas.getContext ? canvas.getContext('2d') : null;
+    if (!ctx) return;
+
+    var w = 0, h = 0, dpr = 1, gap = 17, cols = 0, rows = 0, dots = [];
+    var tx = null, ty = null, cx = 0, cy = 0;
+    var inView = false, raf = null, lastDraw = 0, t0 = performance.now();
+
+    function build() {
+      var rect = canvas.getBoundingClientRect();
+      w = Math.round(rect.width);
+      h = Math.round(rect.height);
+      if (!w || !h) { dots = []; return; }
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.floor(w / gap) + 1;
+      rows = Math.floor(h / gap) + 1;
+      dots = [];
+      var ox = (w - (cols - 1) * gap) / 2;
+      var oy = (h - (rows - 1) * gap) / 2;
+      for (var r = 0; r < rows; r++) {
+        for (var c = 0; c < cols; c++) {
+          dots.push({ x: ox + c * gap, y: oy + r * gap, s: 0 });
+        }
+      }
+      if (cx === 0 && cy === 0) { cx = w * 0.58; cy = h * 0.5; }
+    }
+
+    function draw(now) {
+      if (!dots.length) return;
+      var t = (now - t0) / 1000;
+      var radius = Math.max(72, gap * 4.8);
+      var ax = w * (0.5 + 0.3 * Math.sin(t * 0.55));
+      var ay = h * (0.5 + 0.32 * Math.cos(t * 0.72));
+      var aw = 0.62 + 0.38 * Math.sin(t * 1.15);
+      var bx = w * (0.5 + 0.32 * Math.cos(t * 0.5));
+      var by = h * (0.5 + 0.34 * Math.sin(t * 0.66));
+
+      if (!reduceMotion) {
+        if (tx !== null) {
+          cx += (tx - cx) * 0.16;
+          cy += (ty - cy) * 0.16;
+        } else {
+          cx += (bx - cx) * 0.06;
+          cy += (by - cy) * 0.06;
+        }
+      }
+      var orbs = [
+        { x: ax, y: ay, w: aw },
+        { x: tx !== null && !reduceMotion ? cx : bx, y: tx !== null && !reduceMotion ? cy : by, w: 1 }
+      ];
+
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i];
+        var inten = 0;
+        for (var k = 0; k < orbs.length; k++) {
+          var ddx = orbs[k].x - d.x;
+          var ddy = orbs[k].y - d.y;
+          var dist = Math.sqrt(ddx * ddx + ddy * ddy);
+          if (dist < radius) {
+            inten += Math.pow(1 - dist / radius, 1.55) * orbs[k].w;
+          }
+        }
+        if (inten > 1) inten = 1;
+        d.s += (inten - d.s) * (reduceMotion ? 1 : 0.24);
+        var rr = 1.3 + d.s * 2.5;
+        var cr = Math.round(241 + (199 - 241) * d.s);
+        var cg = Math.round(242 + (241 - 242) * d.s);
+        var cb = Math.round(238 + (53 - 238) * d.s);
+        var al = 0.2 + d.s * 0.78;
+        ctx.fillStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + al.toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, rr, 0, 6.2832);
+        ctx.fill();
+      }
+    }
+
+    function frame(now) {
+      raf = null;
+      if (!inView || reduceMotion) return;
+      if (now - lastDraw >= 30) {
+        lastDraw = now;
+        draw(now);
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function start() {
+      if (!inView || reduceMotion || raf) return;
+      raf = requestAnimationFrame(frame);
+    }
+    function stop() {
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+    }
+
+    function onResize() {
+      build();
+      if (reduceMotion) draw(t0 + 1000);
+      else if (inView) start();
+    }
+
+    card.addEventListener('pointermove', function (e) {
+      if (reduceMotion || e.pointerType === 'touch') return;
+      var r = canvas.getBoundingClientRect();
+      if (!r.width) return;
+      tx = e.clientX - r.left;
+      ty = e.clientY - r.top;
+    });
+    card.addEventListener('pointerleave', function () { tx = null; ty = null; });
+
+    build();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        if (inView) {
+          if (reduceMotion) draw(t0 + 1000);
+          else start();
+        } else stop();
+      }, { threshold: 0.05 }).observe(canvas);
+    } else {
+      inView = true;
+      if (reduceMotion) draw(t0 + 1000);
+      else start();
+    }
+    window.addEventListener('resize', onResize);
+  })();
+
+  /* 9.5 收尾字符雨：墨黑字符从青柠底上落下，指针扫过向两边推开 */
+  (function initFinalGlyphs() {
+    var sec = document.getElementById('final');
+    var canvas = document.getElementById('final-glyphs');
+    if (!sec || !canvas) return;
+    var ctx = canvas.getContext ? canvas.getContext('2d') : null;
+    if (!ctx) return;
+
+    var CHARS = 'OPENREPO!AIERASITE·01<>/{}[]#:_*+=%';
+    var PHRASES = [
+      'AI Era Site Blog Butler',
+      'AI Era Site',
+      'OpenRepo by AI Era Site',
+      'AI Era Site',
+      'OpenRepo!',
+      'AI Era Site Blog Butler'
+    ];
+    var FONT_CHAR = '600 14px "Archivo", ui-monospace, Consolas, monospace';
+    var FONT_PHRASE = '700 13px "Archivo", "PingFang SC", "Microsoft YaHei", sans-serif';
+    var colW = 26, rowH = 22, w = 0, h = 0, dpr = 1, cols = 0, rows = 0;
+    var streams = [];
+    var px = null, py = null, energy = 0;
+    var inView = false, raf = null, lastDraw = 0, t0 = performance.now();
+
+    function rnd(seed) {
+      var x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+      return x - Math.floor(x);
+    }
+
+    function build() {
+      var rect = canvas.getBoundingClientRect();
+      w = Math.round(rect.width);
+      h = Math.round(rect.height);
+      if (!w || !h) { streams = []; return; }
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.ceil(w / colW) + 1;
+      rows = Math.ceil(h / rowH) + 1;
+      streams = [];
+      // 每 5～7 列穿插一条竖排词组，其余列保持单字符流；短语自己滚动，单词整段从上往下读
+      var nextPhrase = 1;
+      var phraseNo = 0;
+      for (var c = 0; c < cols; c++) {
+        var isPhrase = cols >= 9 && c === nextPhrase;
+        if (isPhrase) {
+          var seq = ' · ' + PHRASES[phraseNo % PHRASES.length];
+          phraseNo += 1;
+          nextPhrase = c + 5 + Math.floor(rnd(c * 3.1 + 0.7) * 3);
+          streams.push({
+            y: rnd(c + 1) * rows * 1.4 - rows * 0.2,
+            speed: 0.85 + rnd(c + 2.3) * 0.85,
+            trail: seq.length,
+            phase: rnd(c + 7.7) * 10,
+            seq: seq,
+            font: FONT_PHRASE
+          });
+        } else {
+          streams.push({
+            y: rnd(c + 1) * rows * 1.6 - rows * 0.3,
+            speed: 2.1 + rnd(c + 2.3) * 3.2,
+            trail: 5 + Math.floor(rnd(c + 5.1) * 6),
+            phase: rnd(c + 7.7) * 10,
+            seq: '',
+            font: FONT_CHAR
+          });
+        }
+      }
+    }
+
+    function draw(now) {
+      if (!streams.length) return;
+      var t = (now - t0) / 1000;
+      ctx.clearRect(0, 0, w, h);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      energy *= 0.92;
+      var pushR = 118;
+      var lastFont = '';
+      for (var c = 0; c < cols; c++) {
+        var s = streams[c];
+        var total = rows + s.trail;
+        var head = (s.y + t * s.speed) % total;
+        if (head < 0) head += total;
+        head -= s.trail;
+        var x = c * colW + colW / 2;
+        var seqLen = s.seq ? s.seq.length : 0;
+        if (s.font !== lastFont) { ctx.font = s.font; lastFont = s.font; }
+        for (var k = 0; k < s.trail; k++) {
+          var row = Math.floor(head) - k;
+          if (row < 0 || row >= rows) continue;
+          var fade = 1 - k / s.trail;
+          var ch;
+          if (seqLen) {
+            ch = s.seq.charAt(((seqLen - 1 - k) % seqLen + seqLen) % seqLen);
+          } else {
+            ch = CHARS.charAt(Math.floor(rnd(c * 13.7 + row * 3.3 + Math.floor(t * 2.2 + s.phase)) * CHARS.length));
+          }
+          var gx = x;
+          var gy = row * rowH + rowH / 2;
+          var a = seqLen ? (k === 0 ? 0.42 : 0.16 + 0.1 * fade) : (k === 0 ? 0.36 : 0.15 * fade);
+          if (px !== null) {
+            var dx = gx - px;
+            var dy = gy - py;
+            var dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < pushR) {
+              var push = (1 - dist / pushR) * (15 + energy * 16);
+              if (dist > 0.01) { gx += (dx / dist) * push; gy += (dy / dist) * push; }
+              a += (1 - dist / pushR) * 0.36;
+            }
+          }
+          ctx.fillStyle = 'rgba(12, 15, 13, ' + Math.min(0.82, a).toFixed(3) + ')';
+          ctx.fillText(ch, gx, gy);
+        }
+      }
+    }
+
+    function frame(now) {
+      raf = null;
+      if (!inView || reduceMotion) return;
+      if (now - lastDraw >= 30) {
+        lastDraw = now;
+        draw(now);
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function start() {
+      if (!inView || reduceMotion || raf) return;
+      raf = requestAnimationFrame(frame);
+    }
+
+    function reveal() {
+      if (reduceMotion) {
+        draw(t0 + 900);
+        sec.classList.add('is-glyphs-ready');
+        return;
+      }
+      sec.classList.add('is-glyphs-ready');
+      start();
+    }
+
+    sec.addEventListener('pointermove', function (e) {
+      if (reduceMotion || e.pointerType === 'touch') return;
+      var r = canvas.getBoundingClientRect();
+      if (!r.width) return;
+      var nx = e.clientX - r.left;
+      var ny = e.clientY - r.top;
+      if (px !== null) {
+        var dx = nx - px, dy = ny - py;
+        energy = Math.min(1.6, energy + Math.sqrt(dx * dx + dy * dy) / 150);
+      }
+      px = nx;
+      py = ny;
+    });
+    sec.addEventListener('pointerleave', function () { px = null; py = null; });
+
+    build();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        if (inView) reveal();
+        else if (raf) { cancelAnimationFrame(raf); raf = null; }
+      }, { threshold: 0.06 }).observe(sec);
+    } else {
+      inView = true;
+      reveal();
+    }
+    window.addEventListener('resize', function () {
+      build();
+      if (!inView) return;
+      if (reduceMotion) draw(t0 + 900);
+      else start();
+    });
+  })();
+
+  /* 9.6 黏球快捷坞：悬停或键盘聚焦展开，复制链接走轻提示 */
+  (function initQuickDock() {
+    var dock = document.querySelector('[data-quick-dock]');
+    if (!dock) return;
+    var copyBtn = dock.querySelector('[data-copy-link]');
+
+    function dismiss() { dock.classList.add('is-dismissed'); }
+    function undismiss() { dock.classList.remove('is-dismissed'); }
+
+    Array.prototype.slice.call(dock.querySelectorAll('.dock-sat')).forEach(function (el) {
+      if (el.tagName === 'A') {
+        el.addEventListener('click', function (e) {
+          // 鼠标点完先收起，等指针离开或重新移到回到顶部按钮再展开；键盘操作保持原有焦点流程
+          if (!e || e.detail > 0) {
+            dock.classList.add('is-dismissed');
+            if (el.blur) el.blur();
+          }
+        });
+      }
+    });
+    dock.addEventListener('pointerenter', function () {
+      if (dock.classList.contains('is-dismissed')) undismiss();
+    });
+    dock.addEventListener('pointerleave', undismiss);
+    dock.addEventListener('focusout', function (e) {
+      if (dock.contains(e.relatedTarget)) return;
+      if (dock.classList.contains('is-dismissed')) return;
+      undismiss();
+    });
+    dock.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.activeElement && dock.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
+    });
+
+    if (!copyBtn) return;
+    var label = copyBtn.textContent;
+    var labelTimer = null;
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    copyBtn.addEventListener('click', function (e) {
+      var url = location.href.split('#')[0];
+      function done(ok) {
+        if (ok) {
+          notify('本页链接已复制，可以发给朋友了。');
+          copyBtn.textContent = '已复制';
+          copyBtn.classList.add('is-done');
+        } else {
+          notify('复制没成功，手动复制地址栏的链接吧。');
+        }
+        if (labelTimer) clearTimeout(labelTimer);
+        labelTimer = setTimeout(function () {
+          copyBtn.textContent = label;
+          copyBtn.classList.remove('is-done');
+          labelTimer = null;
+        }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(fallbackCopy(url)); });
+      } else {
+        done(fallbackCopy(url));
+      }
+      // 鼠标点完收起，键盘操作保留焦点
+      if (e && e.detail > 0 && copyBtn.blur) copyBtn.blur();
     });
   })();
 })();

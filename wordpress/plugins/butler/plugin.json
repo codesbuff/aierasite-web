@@ -1,7 +1,7 @@
 {
   "id": "aierasite",
-  "name": "Butler by AI Era Site",
-  "short_name": "Butler",
+  "name": "AI Era Site Blog Butler",
+  "short_name": "Blog Butler",
   "tagline": "WordPress 博客 AI 插件：接 31 个模型写文章、审评论、做 SEO，按你的口吻回读者。",
   "description": "给个人博客用的 WordPress AI 插件。填好模型 API Key，就能用 13 家服务商的 31 个模型生成 SEO 标题、关键词和描述，在编辑器里改错别字、去掉 AI 腔；评论先审核，再按你的口吻只回复正常评论；主模型欠费或报错时按优先级自动换下一家。站点地图、SMTP 通知和前端提速也都包了，免费开源，后台支持 7 种语言。",
   "cover": "/wordpress/plugins/butler/assets/img/cover.webp",

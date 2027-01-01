@@ -642,54 +642,62 @@ button { font: inherit; }
 }
 .stat > span { display: block; font-size: 12.5px; line-height: 1.55; color: rgba(241, 242, 238, 0.5); }
 
-/* ---------- Kinetic band ---------- */
-.kinetic-band {
-  background: var(--acid);
-  color: var(--acid-ink);
-  border-block: 1px solid var(--ink);
-  padding: 20px 0 16px;
+/* ---------- 平台字带（单行大字，实心 / 描边交替；替代原双行标语带） ---------- */
+.ticker-strip {
+  position: relative;
   overflow: hidden;
+  background: var(--ink-2);
+  color: var(--on-ink);
+  border-block: 1px solid var(--ink-line);
   user-select: none;
+  cursor: grab;
 }
-.kinetic-row { display: flex; overflow: hidden; white-space: nowrap; }
-.kinetic-track {
+.ticker-strip.is-drag { cursor: grabbing; }
+.ticker-viewport {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(18px, 2.2vw, 30px) 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 clamp(30px, 7vw, 120px), #000 calc(100% - clamp(30px, 7vw, 120px)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 clamp(30px, 7vw, 120px), #000 calc(100% - clamp(30px, 7vw, 120px)), transparent 100%);
+}
+.ticker-track {
   display: inline-flex;
   align-items: center;
-  gap: 30px;
-  padding-right: 30px;
-  flex: none;
-  animation: marquee 34s linear infinite;
+  white-space: nowrap;
   will-change: transform;
 }
-.kinetic-row-a .kinetic-track {
+.ticker-set { display: inline-flex; align-items: center; flex: none; }
+.tk-plat {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(12px, 1.15vw, 18px);
+  padding: 2px clamp(22px, 2.6vw, 44px);
   font-family: var(--font-display);
   font-weight: 900;
-  font-stretch: 108%;
-  font-size: clamp(28px, 4.6vw, 62px);
+  font-stretch: 106%;
+  font-size: clamp(26px, 3.1vw, 44px);
   letter-spacing: -0.03em;
   line-height: 1;
+  color: var(--on-ink);
+  transition: color 0.25s var(--ease-soft), -webkit-text-stroke-color 0.25s var(--ease-soft);
 }
-.kinetic-row-b { margin-top: 10px; }
-.kinetic-row-b .kinetic-track {
-  animation-direction: reverse;
-  animation-duration: 42s;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(13px, 1.6vw, 20px);
-  letter-spacing: 0.1em;
-}
-.kinetic-sep {
-  display: inline-block;
+.tk-plat::before {
+  content: "";
   flex: none;
-  width: 0.34em;
-  height: 0.34em;
-  background: currentColor;
-  transform: rotate(45deg);
+  width: 0.2em;
+  height: 0.2em;
+  border-radius: 3px;
+  background: var(--acid);
+  transition: transform 0.3s var(--ease-out), background-color 0.25s var(--ease-soft);
 }
-.kinetic-row-b .kinetic-sep { width: 0.5em; height: 0.5em; }
-@keyframes marquee {
-  to { transform: translateX(-50%); }
+.tk-plat--ghost {
+  color: transparent;
+  -webkit-text-stroke: 1.3px rgba(241, 242, 238, 0.44);
 }
+.tk-plat--ghost::before { background: rgba(241, 242, 238, 0.3); }
+.tk-plat:hover { color: var(--acid); }
+.tk-plat--ghost:hover { -webkit-text-stroke-color: var(--acid); }
+.tk-plat:hover::before { background: var(--acid); transform: scale(1.55) rotate(45deg); }
 
 /* ---------- Sections shared ---------- */
 .section { position: relative; padding: clamp(72px, 9vw, 124px) 0; }
@@ -973,14 +981,6 @@ code {
   font-size: 11px;
   color: rgba(241, 242, 238, 0.82);
 }
-.meta-foot {
-  margin: 10px 0 0;
-  padding-top: 10px;
-  border-top: 1px dashed rgba(241, 242, 238, 0.14);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: rgba(241, 242, 238, 0.4);
-}
 
 .draft-card { display: flex; gap: 12px; padding: 14px 16px; border-bottom: 1px solid rgba(241, 242, 238, 0.1); }
 .draft-cover {
@@ -1029,7 +1029,7 @@ code {
   color: var(--on-ink);
 }
 .pledge-main {
-  margin: 0 0 10px;
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(23px, 3.4vw, 46px);
@@ -1037,7 +1037,6 @@ code {
   letter-spacing: -0.03em;
 }
 .pledge-main i { font-style: normal; color: var(--acid); margin-inline: 0.18em; }
-.pledge-sub { margin: 0; font-size: 14px; color: rgba(241, 242, 238, 0.6); }
 
 /* ==========================================================================
    Features — Bento
@@ -1978,8 +1977,8 @@ html.has-cursor .cursor-dot.is-visible { opacity: 1; }
 .hero-stats { opacity: calc(1 - var(--hero-p, 0) * 0.5); }
 .hero-title mark { will-change: transform; }
 
-/* ---- 标语带改为 JS 驱动（滚动加减速 / 反向） ---- */
-.kinetic-band.js-marquee .kinetic-track { animation: none; will-change: transform; }
+/* ---- 能力索引条：JS 驱动后接管位移（滚动联动 / 悬停减速 / 拖拽） ---- */
+.ticker-strip.is-live .ticker-track { will-change: transform; }
 
 /* ---- 六步流程：自动轮播计时线 ---- */
 .pipe-step { overflow: hidden; }
@@ -2071,7 +2070,7 @@ html.has-cursor .cursor-dot.is-visible { opacity: 1; }
 }
 .corridor-head {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
   gap: 12px 36px;
 }
@@ -2086,13 +2085,6 @@ html.has-cursor .cursor-dot.is-visible { opacity: 1; }
   letter-spacing: -0.04em;
   color: var(--on-ink);
   text-wrap: balance;
-}
-.corridor-desc {
-  margin: 0;
-  max-width: 27em;
-  font-size: 13px;
-  line-height: 1.72;
-  color: var(--on-ink-muted);
 }
 .corridor-count {
   display: flex;
@@ -2236,7 +2228,6 @@ html.has-cursor .cursor-dot.is-visible { opacity: 1; }
     gap: 18px;
   }
   .corridor-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
-  .corridor-desc { grid-column: 1 / -1; grid-row: 2; max-width: none; }
   .corridor-view {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -2256,7 +2247,7 @@ html.has-cursor .cursor-dot.is-visible { opacity: 1; }
   .hero-copy, .hero-stage, .hero-grid-lines { transform: none !important; }
   .hero-stats { opacity: 1 !important; }
   .final-mark { transform: none !important; }
-  .kinetic-band .kinetic-track { transform: none !important; }
+  .ticker-strip .ticker-track { transform: none !important; }
   .cursor-ring, .cursor-dot { display: none !important; }
   .btn[data-magnetic] { transform: none !important; }
 }
@@ -2269,7 +2260,7 @@ html.has-cursor .cursor-dot.is-visible { opacity: 1; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  .kinetic-track { animation: none; }
+  .ticker-track { transform: none !important; }
   .hero-title .line > span { animation: none; }
   html.js [data-reveal] { opacity: 1; transform: none; }
   .live-dot, .ed-caret::after { animation: none; }
@@ -2500,4 +2491,296 @@ html.has-cursor .cursor-dot.is-visible { opacity: 1; }
   .site-menu a.nav-home-link::before { display: none; }
   .site-menu .nav-home-desktop { display: none; }
   .site-menu .nav-home-mobile { display: inline; }
+}
+
+/* ==========================================================================
+   LeiBox 强化层（原生重写，无外部依赖）
+   1) 流光描边 border-beam：演示终端 + GitHub 下载卡
+   2) 导航流体胶囊 nav-pill：桌面端跟随指针 / 回到当前章节
+   3) 收尾标题逐行扫色 type-color-sweep：滚动驱动
+   4) 准备中 AI 点阵 ai-generating：下载卡右侧，跟随指针
+   5) 收尾字符雨 glyph-rain：随指针避让
+   6) 黏球快捷坞 metaball-menu：回到顶部 / 流程 / 安装 / 复制链接
+   ========================================================================== */
+
+/* 1) 流光描边 */
+.beam-clip {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.beam-spin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 230%;
+  aspect-ratio: 1;
+  background: conic-gradient(from 0deg,
+    rgba(199, 241, 53, 0) 0deg,
+    rgba(199, 241, 53, 0) 248deg,
+    rgba(199, 241, 53, 0.38) 308deg,
+    rgba(199, 241, 53, 0.95) 342deg,
+    #F5FFD6 351deg,
+    rgba(199, 241, 53, 0) 360deg);
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: beam-orbit 8s linear infinite;
+  will-change: transform;
+}
+@keyframes beam-orbit {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.beam-clip.is-paused .beam-spin { animation-play-state: paused; }
+.terminal .beam-spin { opacity: 0.85; }
+.terminal.is-running .beam-spin { opacity: 1; animation-duration: 2.6s; }
+.download-card .beam-clip { z-index: 3; }
+.download-card .beam-spin { animation-duration: 10s; }
+
+/* 2) 导航流体胶囊（仅桌面端） */
+.nav-pill-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  pointer-events: none;
+}
+.nav-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 60px;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(199, 241, 53, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(199, 241, 53, 0.32);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1.18, 0.32, 1),
+    width 0.34s cubic-bezier(0.22, 1.18, 0.32, 1),
+    height 0.34s cubic-bezier(0.22, 1.18, 0.32, 1),
+    opacity 0.22s ease;
+  will-change: transform, width;
+}
+.nav-pill.is-on { opacity: 1; }
+@media (min-width: 961px) {
+  .site-menu { position: relative; }
+  .site-menu a[data-nav-link]:not(.btn) { position: relative; z-index: 1; }
+  .site-menu a[data-nav-link]:not(.btn):hover { background: transparent; color: var(--on-ink); }
+  .site-menu a[data-nav-link][aria-current="location"] { color: var(--on-ink); }
+}
+
+/* 3) 收尾标题逐行扫色 */
+.sweep-title .sweep-line { display: block; }
+.sweep-title.is-sweep-ready .sweep-line {
+  --sweep: 1;
+  color: transparent;
+  background-image: linear-gradient(90deg,
+    var(--acid-ink) 0 calc(var(--sweep) * 100%),
+    rgba(12, 15, 13, 0.24) calc(var(--sweep) * 100%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 4) 准备中 AI 点阵 */
+.download-card { isolation: isolate; }
+.download-card::after { display: none; }
+.dl-dots {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 0;
+  width: min(500px, 48%);
+  height: auto;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 24%);
+}
+@media (max-width: 900px) {
+  .dl-dots { display: none; }
+}
+
+/* 5) 收尾字符雨 */
+.final-glyphs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.final-cta.is-glyphs-ready .final-glyphs { opacity: 1; }
+.final-mark { z-index: 1; }
+
+/* 6) 黏球快捷坞：接管原来的回到顶部按钮 */
+.quick-dock {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 85;
+  width: 46px;
+  height: 46px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px) scale(0.92);
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-soft), transform 0.35s var(--ease-out), visibility 0s linear 0.3s;
+}
+.quick-dock.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+  transition: opacity 0.3s var(--ease-soft), transform 0.35s var(--ease-out), visibility 0s;
+}
+.quick-dock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+}
+.quick-dock.is-visible:hover::before { inset: -54px -16px -16px -196px; }
+.quick-dock .back-top {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  z-index: 3;
+  opacity: 1;
+  transform: none;
+  pointer-events: inherit;
+}
+.quick-dock .back-top.is-visible { opacity: 1; transform: none; }
+.quick-dock .back-top:active { transform: scale(0.94); }
+.dock-goo {
+  position: absolute;
+  right: 23px;
+  bottom: 23px;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.dock-blob {
+  transform: translate(0, 0) scale(0.4);
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transition: transform 0.52s cubic-bezier(0.22, 1.35, 0.36, 1), opacity 0.28s ease;
+}
+.dock-sat {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(199, 241, 53, 0.36);
+  border-radius: 50%;
+  background: #0E120F;
+  color: var(--on-ink);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(0, 0) scale(0.35);
+  transition:
+    transform 0.52s cubic-bezier(0.22, 1.35, 0.36, 1),
+    opacity 0.28s ease,
+    color 0.2s,
+    border-color 0.2s;
+}
+.dock-sat::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 9px);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(12, 15, 13, 0.94);
+  border: 1px solid var(--ink-line);
+  color: var(--on-ink);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.25s var(--ease-out);
+}
+.dock-sat:hover, .dock-sat:focus-visible { border-color: var(--acid); color: var(--acid); }
+.dock-sat:hover::after, .dock-sat:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+.quick-dock.is-visible:focus-within .dock-sat {
+  transform: translate(var(--dx), var(--dy)) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+.quick-dock.is-visible:focus-within .dock-blob {
+  transform: translate(var(--dx), var(--dy)) scale(1);
+  opacity: 1;
+}
+.quick-dock.is-visible:focus-within .dock-goo { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .quick-dock.is-visible:hover .dock-sat {
+    transform: translate(var(--dx), var(--dy)) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .quick-dock.is-visible:hover .dock-blob {
+    transform: translate(var(--dx), var(--dy)) scale(1);
+    opacity: 1;
+  }
+  .quick-dock.is-visible:hover .dock-goo { opacity: 1; }
+}
+@media (hover: none) {
+  .dock-goo, .dock-sat { display: none; }
+  .quick-dock::before { display: none; }
+}
+/* 点过卫星按钮后先收起，指针离开或焦点移走再恢复 */
+.quick-dock.is-visible.is-dismissed .dock-sat {
+  transform: translate(0, 0) scale(0.35);
+  opacity: 0;
+  pointer-events: none;
+}
+.quick-dock.is-visible.is-dismissed .dock-blob {
+  transform: translate(0, 0) scale(0.4);
+  opacity: 0;
+}
+.quick-dock.is-visible.is-dismissed .dock-goo { opacity: 0; }
+.quick-dock.is-visible.is-dismissed::before { inset: 0; }
+.dock-sat.is-done { border-color: var(--acid); color: var(--acid); }
+
+/* 减弱动效：保留静态流光弧与完整扫色文字 */
+@media (prefers-reduced-motion: reduce) {
+  .beam-spin {
+    animation: none !important;
+    transform: translate(-50%, -50%) rotate(318deg) !important;
+  }
+  .quick-dock .back-top { transition: none; }
+  .dock-sat, .dock-blob { transition: none; }
 }

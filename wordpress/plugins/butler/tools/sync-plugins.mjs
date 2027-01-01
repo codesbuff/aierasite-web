@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Scan wordpress/plugins/ folders that contain a valid plugin.json and write
- * wordpress/plugins/plugins.json so the static Butler page can discover add-ons.
+ * wordpress/plugins/plugins.json so the static Blog Butler page can discover add-ons.
  *
  * Usage (from anywhere):
  *   node wordpress/plugins/butler/tools/sync-plugins.mjs

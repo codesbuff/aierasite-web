@@ -3,12 +3,12 @@
   "name": "Auto Publisher by AI Era Site",
   "short_name": "Auto Publisher",
   "tagline": "WordPress 智能采集器插件，AI 加持从抓取到定时发布全流程。",
-  "description": "WordPress 智能采集器插件，AI 加持整条采集流程：贴一个列表页网址，自动抓新文章、去广告抽正文、照站长口吻伪原创、图片入库，排在原文前 6–72 小时定时发出。免写规则、免配代理，模型、SEO、封面走主插件 Butler by AI Era Site。",
+  "description": "WordPress 智能采集器插件，AI 加持整条采集流程：贴一个列表页网址，自动抓新文章、去广告抽正文、照站长口吻伪原创、图片入库，排在原文前 6–72 小时定时发出。免写规则、免配代理，模型、SEO、封面走主插件 AI Era Site Blog Butler。",
   "cover": "/wordpress/plugins/aiera-autopost/assets/img/cover.webp",
   "link": "/wordpress/plugins/aiera-autopost/",
   "requires": {
     "id": "aierasite",
-    "name": "Butler by AI Era Site",
+    "name": "AI Era Site Blog Butler",
     "link": "/wordpress/plugins/butler/",
     "min_version": "2.2.0"
   }
