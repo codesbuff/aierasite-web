@@ -738,11 +738,11 @@
     return spUrl(folder + '/' + v.replace(/^\.\//, '').replace(/^\/+/, ''));
   }
   function isButlerRequirement(x) {
-    if (typeof x === 'string') return x === 'ai-era-site-blog-butler' || x === 'aierasite';
-    return !!(x && (x.id === 'ai-era-site-blog-butler' || x.id === 'aierasite'));
+    if (typeof x === 'string') return x === 'castellan' || x === 'aierasite';
+    return !!(x && (x.id === 'castellan' || x.id === 'aierasite'));
   }
   function requiresButler(meta) {
-    if (!meta || meta.id === 'ai-era-site-blog-butler' || meta.id === 'aierasite') return false;
+    if (!meta || meta.id === 'castellan' || meta.id === 'aierasite') return false;
     var req = meta.requires;
     if (!req) return false;
     if (typeof req === 'string') return isButlerRequirement(req);
