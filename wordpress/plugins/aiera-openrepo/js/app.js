@@ -96,7 +96,7 @@
           'keywords': pageKeywords,
           'author': { '@id': orgId },
           'publisher': { '@id': orgId },
-          'softwareRequirements': 'Castellan – AI Blog Butler 2.2.0+',
+          'softwareRequirements': 'Castellan 2.2.0+',
           'featureList': [
             '粘贴 GitHub、GitLab、Gitee、GitCode、Bitbucket 仓库地址，自动抓取项目资料',
             '抓取项目简介、Star、Fork、语言占比、许可证、最新版本和更新日志',
@@ -1536,12 +1536,12 @@
 
     var CHARS = 'OPENREPO!AIERASITE·01<>/{}[]#:_*+=%';
     var PHRASES = [
-      'Castellan – AI Blog Butler',
+      'Castellan',
       'AI Era Site',
       'OpenRepo by AI Era Site',
       'AI Era Site',
       'OpenRepo!',
-      'Castellan – AI Blog Butler'
+      'Castellan'
     ];
     var FONT_CHAR = '600 14px "Archivo", ui-monospace, Consolas, monospace';
     var FONT_PHRASE = '700 13px "Archivo", "PingFang SC", "Microsoft YaHei", sans-serif';

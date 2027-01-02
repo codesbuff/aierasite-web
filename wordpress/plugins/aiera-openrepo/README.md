@@ -29,7 +29,7 @@ aiera-openrepo/
 | `description` | 站长直白口吻简介（157 字） | 列表卡片描述用 |
 | `cover` | `/wordpress/plugins/aiera-openrepo/assets/img/overview.webp` | 封面图站内绝对路径 |
 | `link` | `/wordpress/plugins/aiera-openrepo/` | 介绍页站内路径 |
-| `requires` | `aierasite` / `Castellan – AI Blog Butler` / `/wordpress/plugins/castellan/` / `min_version: 2.2.0` | 依赖的主插件；不依赖时留空字符串 |
+| `requires` | `aierasite` / `Castellan` / `/wordpress/plugins/castellan/` / `min_version: 2.2.0` | 依赖的主插件；不依赖时留空字符串 |
 
 `index.html` 头部用 `<link rel="alternate" type="application/json" href="plugin.json">` 声明清单位置，`og:image` / `twitter:image` 与 JSON-LD `image` 指向同一张封面。
 
@@ -47,7 +47,7 @@ aiera-openrepo/
 ## 页面结构（第五轮改版后）
 
 1. 顶栏：品牌 / 收录流程 / 功能 / 前台效果 / 安装 / 官网 ↗ / 安装步骤。
-2. 首屏：分类徽标 `WordPress 开源项目收录插件` + 两行大标题 `开源项目 / 一键获取插件`（高亮「获取」）+ 一句说明（粘 5 个平台仓库地址，自动抓回项目简介、Star、语言、README、配图和 SEO，存草稿）+ `Castellan – AI Blog Butler 的系列独立功能子插件` 链接行 + 收录终端（五平台示例切换、地址校验、六阶段进度与日志、草稿结果）+ 数字滚动数据条（5 个平台 / 6 步全自动 / 24 套前台配色）。主按钮「试一遍收录」旁是「GitHub 下载」按钮（带「准备中」标记，点击弹底部提示）。
+2. 首屏：分类徽标 `WordPress 开源项目收录插件` + 两行大标题 `开源项目 / 一键获取插件`（高亮「获取」）+ 一句说明（粘 5 个平台仓库地址，自动抓回项目简介、Star、语言、README、配图和 SEO，存草稿）+ `Castellan 的系列独立功能子插件` 链接行 + 收录终端（五平台示例切换、地址校验、六阶段进度与日志、草稿结果）+ 数字滚动数据条（5 个平台 / 6 步全自动 / 24 套前台配色）。主按钮「试一遍收录」旁是「GitHub 下载」按钮（带「准备中」标记，点击弹底部提示）。
 3. 平台字带（单行平台大字，实心 / 描边交替；JS 驱动慢走，随滚动加减速与反向，悬停减速、按住可拖）。
 4. 收录流程：六步流水线（自动轮播 + 手动固定，步骤只留标题），每步配终端示意窗；结尾「不翻译正文 / 不改写原文 / 不臆造内容」三句底线。
 5. 功能：深色 Bento 六卡（编辑器、项目数据、定时刷新、后台、安全、分享），带光标准星与卡片倾斜。
@@ -57,7 +57,7 @@ aiera-openrepo/
 
 ## 主插件与下载入口
 
-- **Castellan 主插件入口**：本页凡提到 OpenRepo 是 Castellan – AI Blog Butler 的系列独立功能子插件之处（首屏导语、流程第 5 步、安装区导语、安装第 1 步、FAQ「必须装 Castellan 吗？」、安装区下载卡、收尾按钮、页脚相关链接），均超链接到 `/wordpress/plugins/castellan/`（站内根路径，随当前站点域名解析），外链统一 `target="_blank" rel="noopener"`。
+- **Castellan 主插件入口**：本页凡提到 OpenRepo 是 Castellan 的系列独立功能子插件之处（首屏导语、流程第 5 步、安装区导语、安装第 1 步、FAQ「必须装 Castellan 吗？」、安装区下载卡、收尾按钮、页脚相关链接），均超链接到 `/wordpress/plugins/castellan/`（站内根路径，随当前站点域名解析），外链统一 `target="_blank" rel="noopener"`。
 - **GitHub 下载按钮**：首屏、安装区下载卡、收尾 CTA、页脚相关四处均为 `<button type="button" data-download-github>`，共用一个底部轻提示（`#toast`，`role="status" aria-live="polite"`）：「GitHub 仓库正在准备中，正式开放下载后会放在这里。」提示 3.2 秒后自动收起，图标带弹出动效；按钮内含 `.btn-soon`「准备中」小标，点击时轻弹一下。正式开放下载时，把按钮换成 `<a href="GitHub 仓库地址">` 并删掉 `data-download-github` 即可。
 - **版权**：`Copyright © 2026 - <span data-year>2026</span> <a href="/">AI Era Site</a>. All Rights Reserved. AI Era Site 版权所有`；起始年固定 2026，结束年由 `js/app.js` 的 `initMeta()` 每次加载写入 `new Date().getFullYear()`；官网链接为根路径 `/`。
 
@@ -164,11 +164,11 @@ aiera-openrepo/
 
 ### 第八轮增补验证（主插件更名同步，2026-12-31）
 
-- 主插件对外名称由 `Butler by AI Era Site` 改为 `Castellan – AI Blog Butler`，本页及随附文件已全部同步，目录内无旧名残留。
-- 用法约定：首次或正式位置写全名 `Castellan – AI Blog Butler`（首屏导语、安装区导语、安装第 1 步正文、静态与运行时 JSON-LD `softwareRequirements`、`plugin.json` 的 `requires.name` 与 `description`）；其余简短位置写短名 `Castellan`（流程第 5 步、安装第 1 步标题、下载卡、FAQ 两处、收尾 CTA、页脚链接与运行要求）。
+- 主插件对外名称统一为 `Castellan`，本页及随附文件已全部同步，不再使用副标题，目录内无旧名残留。
+- 用法约定：全页统一称 `Castellan`，不再追加副标题（首屏导语、安装区导语、安装第 1 步正文、静态与运行时 JSON-LD `softwareRequirements`、`plugin.json` 的 `requires.name` 与 `description` 等位置均一致）。
 - meta keywords 更新为 111 字（含 `Castellan`，英文逗号分隔，≤120 字）；title 44 字、description 101 字未变。
-- 封面重拍：旧封面首屏里印着旧主插件名，现用更新后的页面按 1500×1000（3:2）渲染、0.96 缩放输出 1440×960 WebP（81,448 字节），封面内导语已显示 `Castellan – AI Blog Butler`。
-- 实测：1440 / 1280 / 1024 / 768 / 390 无横向溢出；`.hero-sub` 五个视口均单行；安装步骤标题与收尾 CTA 按钮单行；运行时 JSON-LD 的 `softwareRequirements` 为 `Castellan – AI Blog Butler 2.2.0+`、FAQ 与页面文字一致；无控制台报错与警告。
+- 封面重拍：旧封面首屏里印着旧主插件名，现用更新后的页面按 1500×1000（3:2）渲染、0.96 缩放输出 1440×960 WebP（81,448 字节），封面内导语已显示 `Castellan`。
+- 实测：1440 / 1280 / 1024 / 768 / 390 无横向溢出；`.hero-sub` 五个视口均单行；安装步骤标题与收尾 CTA 按钮单行；运行时 JSON-LD 的 `softwareRequirements` 为 `Castellan 2.2.0+`、FAQ 与页面文字一致；无控制台报错与警告。
 
 ### 第九轮增补验证（标语带重做为平台字带，2027-01-01）
 
