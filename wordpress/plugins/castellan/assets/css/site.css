@@ -303,8 +303,8 @@ mark{background:var(--blue);color:#fff;padding:.02em .14em;border-radius:.16em;-
 .marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:9vw;z-index:2;pointer-events:none}
 .marquee::before{left:0;background:linear-gradient(90deg,var(--bg2) 10%,rgba(8,11,17,0))}
 .marquee::after{right:0;background:linear-gradient(270deg,var(--bg2) 10%,rgba(8,11,17,0))}
-.mq-track{display:flex;width:max-content;animation:mq 62s linear infinite}
-.marquee.rev .mq-track{animation-direction:reverse;animation-duration:66s}
+.mq-track{display:flex;width:max-content;animation:mq 72s linear infinite}
+.marquee.rev .mq-track{animation-direction:reverse;animation-duration:88s}
 .marquee:hover .mq-track{animation-play-state:paused}
 @keyframes mq{to{transform:translate3d(-50%,0,0)}}
 .mq-group{display:flex;gap:10px;padding-right:10px}

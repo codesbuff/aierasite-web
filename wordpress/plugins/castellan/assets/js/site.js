@@ -138,14 +138,21 @@
     if (persist !== false) { try { localStorage.setItem(LANG_STORE, code); } catch (e) {} }
     langHooks.forEach(function (fn) { fn(); });
   }
-  /* ---------- Marquee: duplicate group for seamless loop ---------- */
+  /* ---------- Marquee: repeat group for seamless loop on wide screens ---------- */
   [].slice.call(document.querySelectorAll('.marquee .mq-track')).forEach(function (track) {
     var g = track.querySelector('.mq-group');
     if (!g) return;
-    var c = g.cloneNode(true);
-    c.setAttribute('aria-hidden', 'true');
-    c.classList.add('mq-clone');
-    track.appendChild(c);
+    var total = 6;
+    var existing = track.querySelectorAll('.mq-group').length;
+    for (var i = existing; i < total; i++) {
+      var c = g.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      c.classList.add('mq-clone');
+      track.appendChild(c);
+    }
+    var marquee = track.closest('.marquee');
+    var baseDur = marquee && marquee.classList.contains('rev') ? 88 : 72;
+    track.style.animationDuration = (baseDur * (total / 2)) + 's';
   });
   collectI18n();
   var initialLang = 'zh-CN';
@@ -849,7 +856,7 @@
       return;
     }
     if (!spItems.length) {
-      spGrid.replaceChildren(spStateNode(uiText('spEmpty', null, '还没有依赖 Butler 的子插件。')));
+      spGrid.replaceChildren(spStateNode(uiText('spEmpty', null, '还没有依赖 Castellan 的子插件。')));
       return;
     }
     var frag = document.createDocumentFragment();

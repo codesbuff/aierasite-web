@@ -149,7 +149,7 @@
    * ============================================================ */
   var PLUGIN_IDS = ['aierasite', 'aierasite', 'aierasite', 'aierasite', 'aierasite'];
   var FALLBACK = {
-    aierasite: { name: 'Blog Butler', link: base + 'wordpress/plugins/butler/' },
+    aierasite: { name: 'Castellan', link: base + 'wordpress/plugins/castellan/' },
     'aiera-openrepo': { name: 'OpenRepo', link: base + 'wordpress/plugins/aiera-openrepo/' },
     'aiera-autopost': { name: 'Auto Publisher', link: base + 'wordpress/plugins/aiera-autopost/' },
     rssok: { name: 'RSSOK', link: base + 'wordpress/plugins/rssok/' }

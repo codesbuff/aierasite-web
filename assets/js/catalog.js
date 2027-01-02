@@ -12,7 +12,7 @@
       short: '插件',
       sub: '装进 WordPress 就能用',
       kind: 'WordPress 插件',
-      desc: '装进 WordPress 就能用的自研插件。有的独立可用，有的装在主插件 Blog Butler 上扩展功能。',
+      desc: '装进 WordPress 就能用的自研插件。有的独立可用，有的装在主插件 Castellan 上扩展功能。',
       dir: 'wordpress/plugins/',
       manifest: 'plugins.json',
       field: 'plugins',
@@ -268,11 +268,12 @@
     });
   }
 
-  /** 依赖插件简称：AI Era Site Blog Butler -> Blog Butler */
+  /** 依赖插件简称：Castellan – AI Blog Butler -> Castellan */
   function depLabel(req) {
     if (!req) return '';
     var n = String(req.name || req.id || '').trim();
     if (/^AI Era Site\s+/i.test(n)) n = n.replace(/^AI Era Site\s+/i, '');
+    if (/^Castellan\b/i.test(n)) n = 'Castellan';
     if (/\s+by\s+/i.test(n)) n = n.split(/\s+by\s+/i)[0];
     return n.trim() || '主插件';
   }

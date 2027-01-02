@@ -11,11 +11,11 @@
       },
       "aiera-openrepo": {
         "tagline": "開源專案一鍵擷取外掛，輸入專案倉庫網址就能取得完整資訊。",
-        "description": "WordPress 開源專案收錄外掛：貼上 GitHub、GitLab、Gitee、GitCode、Bitbucket 倉庫網址，自動抓回專案簡介、Star、語言、README 和配圖，AI 寫好摘要和 SEO 存成草稿；內建目錄範本、24 套配色和定時更新，需搭配主外掛 AI Era Site Blog Butler。"
+        "description": "WordPress 開源專案收錄外掛：貼上 GitHub、GitLab、Gitee、GitCode、Bitbucket 倉庫網址，自動抓回專案簡介、Star、語言、README 和配圖，AI 寫好摘要和 SEO 存成草稿；內建目錄範本、24 套配色和定時更新，需搭配主外掛 Castellan – AI Blog Butler。"
       },
       "aiera-autopost": {
         "tagline": "WordPress 智慧採集器外掛，AI 加持從擷取到定時發佈的完整流程。",
-        "description": "WordPress 智慧採集器外掛，AI 加持整條採集流程：貼上一個列表頁網址，自動抓新文章、去廣告抽正文、照站長口吻改寫、圖片入庫，排在原文前 6–72 小時定時發佈。免寫規則、免設代理，模型、SEO、封面交由主外掛 AI Era Site Blog Butler 處理。"
+        "description": "WordPress 智慧採集器外掛，AI 加持整條採集流程：貼上一個列表頁網址，自動抓新文章、去廣告抽正文、照站長口吻改寫、圖片入庫，排在原文前 6–72 小時定時發佈。免寫規則、免設代理，模型、SEO、封面交由主外掛 Castellan – AI Blog Butler 處理。"
       }
     }
   },
@@ -31,11 +31,11 @@
       },
       "aiera-openrepo": {
         "tagline": "One-click open-source repo importer — paste a repository URL and get all the details.",
-        "description": "WordPress plugin for indexing open-source projects: paste a GitHub, GitLab, Gitee, GitCode or Bitbucket repository URL and it pulls the summary, stars, language, README and images, then AI writes the excerpt and SEO and saves a draft. Ships with a directory template, 24 color schemes and scheduled refresh. Requires the main plugin AI Era Site Blog Butler."
+        "description": "WordPress plugin for indexing open-source projects: paste a GitHub, GitLab, Gitee, GitCode or Bitbucket repository URL and it pulls the summary, stars, language, README and images, then AI writes the excerpt and SEO and saves a draft. Ships with a directory template, 24 color schemes and scheduled refresh. Requires the main plugin Castellan – AI Blog Butler."
       },
       "aiera-autopost": {
         "tagline": "Smart WordPress scraper plugin — AI runs the whole flow from fetch to scheduled publish.",
-        "description": "A smart WordPress scraper with AI across the whole pipeline: paste a list-page URL and it finds new articles, strips ads and extracts the body, rewrites in your voice, stores images locally and schedules each post 6–72 hours ahead of the source. No rules to write, no proxies to configure; models, SEO and covers come from the main plugin AI Era Site Blog Butler."
+        "description": "A smart WordPress scraper with AI across the whole pipeline: paste a list-page URL and it finds new articles, strips ads and extracts the body, rewrites in your voice, stores images locally and schedules each post 6–72 hours ahead of the source. No rules to write, no proxies to configure; models, SEO and covers come from the main plugin Castellan – AI Blog Butler."
       }
     }
   },
@@ -51,11 +51,11 @@
       },
       "aiera-openrepo": {
         "tagline": "オープンソースプロジェクトをワンクリック取得。リポジトリ URL を貼るだけで情報が揃う。",
-        "description": "WordPress 用のオープンソース収録プラグイン。GitHub、GitLab、Gitee、GitCode、Bitbucket のリポジトリ URL を貼ると、概要・スター数・言語・README・画像を自動取得し、AI が要約と SEO を書いて下書き保存します。ディレクトリ用テンプレート、24 色のカラースキーム、定期更新付き。メインプラグイン AI Era Site Blog Butler が必要です。"
+        "description": "WordPress 用のオープンソース収録プラグイン。GitHub、GitLab、Gitee、GitCode、Bitbucket のリポジトリ URL を貼ると、概要・スター数・言語・README・画像を自動取得し、AI が要約と SEO を書いて下書き保存します。ディレクトリ用テンプレート、24 色のカラースキーム、定期更新付き。メインプラグイン Castellan – AI Blog Butler が必要です。"
       },
       "aiera-autopost": {
         "tagline": "WordPress 向け AI 収集プラグイン。取得から予約投稿まで全工程を AI が支援。",
-        "description": "AI を活かした WordPress の収集プラグイン。一覧ページの URL を貼るだけで、新着記事を検出し、広告を除いて本文を抽出、あなたの口調で書き直し、画像をサイトに保存して、元記事より 6〜72 時間早く予約投稿します。ルール記述もプロキシ設定も不要。モデル・SEO・カバー画像はメインプラグイン AI Era Site Blog Butler を利用します。"
+        "description": "AI を活かした WordPress の収集プラグイン。一覧ページの URL を貼るだけで、新着記事を検出し、広告を除いて本文を抽出、あなたの口調で書き直し、画像をサイトに保存して、元記事より 6〜72 時間早く予約投稿します。ルール記述もプロキシ設定も不要。モデル・SEO・カバー画像はメインプラグイン Castellan – AI Blog Butler を利用します。"
       }
     }
   },
@@ -71,11 +71,11 @@
       },
       "aiera-openrepo": {
         "tagline": "오픈소스 프로젝트 원클릭 수집 플러그인. 저장소 주소만 넣으면 정보를 한 번에.",
-        "description": "WordPress 오픈소스 프로젝트 수집 플러그인입니다. GitHub, GitLab, Gitee, GitCode, Bitbucket 저장소 주소를 붙여넣으면 프로젝트 소개, 스타, 언어, README, 이미지를 자동으로 가져오고 AI가 요약과 SEO를 써서 초안으로 저장합니다. 디렉터리 템플릿, 24가지 색상 구성, 정기 갱신을 내장했으며 메인 플러그인 AI Era Site Blog Butler가 필요합니다."
+        "description": "WordPress 오픈소스 프로젝트 수집 플러그인입니다. GitHub, GitLab, Gitee, GitCode, Bitbucket 저장소 주소를 붙여넣으면 프로젝트 소개, 스타, 언어, README, 이미지를 자동으로 가져오고 AI가 요약과 SEO를 써서 초안으로 저장합니다. 디렉터리 템플릿, 24가지 색상 구성, 정기 갱신을 내장했으며 메인 플러그인 Castellan – AI Blog Butler가 필요합니다."
       },
       "aiera-autopost": {
         "tagline": "WordPress 스마트 수집 플러그인. 수집부터 예약 발행까지 AI가 전 과정을 돕습니다.",
-        "description": "AI가 전체 수집 과정을 돕는 WordPress 스마트 수집 플러그인입니다. 목록 페이지 주소를 붙여넣으면 새 글을 찾아 광고를 걷어내고 본문을 추출하며, 운영자 말투로 재작성하고 이미지를 사이트에 저장한 뒤 원문보다 6~72시간 앞서 예약 발행합니다. 규칙 작성도 프록시 설정도 필요 없고, 모델·SEO·커버는 메인 플러그인 AI Era Site Blog Butler를 사용합니다."
+        "description": "AI가 전체 수집 과정을 돕는 WordPress 스마트 수집 플러그인입니다. 목록 페이지 주소를 붙여넣으면 새 글을 찾아 광고를 걷어내고 본문을 추출하며, 운영자 말투로 재작성하고 이미지를 사이트에 저장한 뒤 원문보다 6~72시간 앞서 예약 발행합니다. 규칙 작성도 프록시 설정도 필요 없고, 모델·SEO·커버는 메인 플러그인 Castellan – AI Blog Butler를 사용합니다."
       }
     }
   },
@@ -91,11 +91,11 @@
       },
       "aiera-openrepo": {
         "tagline": "Open-Source-Import per Klick – Repository-URL einfügen und alle Infos erhalten.",
-        "description": "WordPress-Plugin zum Sammeln von Open-Source-Projekten: GitHub-, GitLab-, Gitee-, GitCode- oder Bitbucket-URL einfügen und es holt Beschreibung, Stars, Sprache, README und Bilder, die KI schreibt Zusammenfassung und SEO und speichert einen Entwurf. Mit Verzeichnis-Template, 24 Farbschemata und geplanter Aktualisierung. Benötigt das Haupt-Plugin AI Era Site Blog Butler."
+        "description": "WordPress-Plugin zum Sammeln von Open-Source-Projekten: GitHub-, GitLab-, Gitee-, GitCode- oder Bitbucket-URL einfügen und es holt Beschreibung, Stars, Sprache, README und Bilder, die KI schreibt Zusammenfassung und SEO und speichert einen Entwurf. Mit Verzeichnis-Template, 24 Farbschemata und geplanter Aktualisierung. Benötigt das Haupt-Plugin Castellan – AI Blog Butler."
       },
       "aiera-autopost": {
         "tagline": "Intelligentes WordPress-Sammel-Plugin – KI begleitet den ganzen Weg bis zur geplanten Veröffentlichung.",
-        "description": "Ein intelligentes WordPress-Sammel-Plugin mit KI für die ganze Kette: Listen-URL einfügen, neue Artikel erkennen, Werbung entfernen und den Text extrahieren, in deinem Ton umschreiben, Bilder lokal speichern und 6–72 Stunden vor der Quelle einplanen. Keine Regeln, keine Proxys; Modelle, SEO und Cover kommen vom Haupt-Plugin AI Era Site Blog Butler."
+        "description": "Ein intelligentes WordPress-Sammel-Plugin mit KI für die ganze Kette: Listen-URL einfügen, neue Artikel erkennen, Werbung entfernen und den Text extrahieren, in deinem Ton umschreiben, Bilder lokal speichern und 6–72 Stunden vor der Quelle einplanen. Keine Regeln, keine Proxys; Modelle, SEO und Cover kommen vom Haupt-Plugin Castellan – AI Blog Butler."
       }
     }
   },
@@ -111,11 +111,11 @@
       },
       "aiera-openrepo": {
         "tagline": "Import de projets open source en un clic : collez une URL de dépôt et obtenez toutes les infos.",
-        "description": "Plugin WordPress pour indexer des projets open source : collez une URL GitHub, GitLab, Gitee, GitCode ou Bitbucket et il récupère résumé, étoiles, langage, README et images ; l’IA rédige le chapô et le SEO puis enregistre un brouillon. Livré avec un modèle de répertoire, 24 palettes et une actualisation planifiée. Nécessite le plugin principal AI Era Site Blog Butler."
+        "description": "Plugin WordPress pour indexer des projets open source : collez une URL GitHub, GitLab, Gitee, GitCode ou Bitbucket et il récupère résumé, étoiles, langage, README et images ; l’IA rédige le chapô et le SEO puis enregistre un brouillon. Livré avec un modèle de répertoire, 24 palettes et une actualisation planifiée. Nécessite le plugin principal Castellan – AI Blog Butler."
       },
       "aiera-autopost": {
         "tagline": "Plugin WordPress de collecte intelligente : l’IA gère tout, de la récupération à la publication programmée.",
-        "description": "Un plugin de collecte WordPress dopé à l’IA : collez l’URL d’une page de liste, il repère les nouveaux articles, retire les pubs, extrait le corps, réécrit dans votre style, stocke les images et programme chaque publication 6 à 72 heures avant la source. Aucune règle à écrire, aucun proxy à configurer ; modèles, SEO et couvertures viennent du plugin principal AI Era Site Blog Butler."
+        "description": "Un plugin de collecte WordPress dopé à l’IA : collez l’URL d’une page de liste, il repère les nouveaux articles, retire les pubs, extrait le corps, réécrit dans votre style, stocke les images et programme chaque publication 6 à 72 heures avant la source. Aucune règle à écrire, aucun proxy à configurer ; modèles, SEO et couvertures viennent du plugin principal Castellan – AI Blog Butler."
       }
     }
   }

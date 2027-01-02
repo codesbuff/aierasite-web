@@ -55,7 +55,7 @@
         "keywords": "WordPress 开源项目插件,WordPress 采集 GitHub 项目,GitHub 项目自动生成文章,开源项目导航站,WordPress 自动写摘要 SEO,Gitee 项目采集,WordPress 开源软件目录,OpenRepo",
         "isAccessibleForFree": true,
         "license": "https://www.gnu.org/licenses/gpl-2.0-or-later.html",
-        "softwareRequirements": "AI Era Site Blog Butler 2.2.0+",
+        "softwareRequirements": "Castellan – AI Blog Butler 2.2.0+",
         "author": { "@id": "/#organization" },
         "publisher": { "@id": "/#organization" },
         "featureList": [
@@ -79,8 +79,8 @@
           },
           {
             "@type": "Question",
-            "name": "必须装 Blog Butler 吗？",
-            "acceptedAnswer": { "@type": "Answer", "text": "后台收录需要。任务队列和模型调用都走 Blog Butler，只装 OpenRepo 没法在后台收录项目；已经发布出来的项目页面不受影响。" }
+            "name": "必须装 Castellan 吗？",
+            "acceptedAnswer": { "@type": "Answer", "text": "后台收录需要。任务队列和模型调用都走 Castellan，只装 OpenRepo 没法在后台收录项目；已经发布出来的项目页面不受影响。" }
           },
           {
             "@type": "Question",
@@ -90,7 +90,7 @@
           {
             "@type": "Question",
             "name": "抓取和 AI 会把数据发到哪里？",
-            "acceptedAnswer": { "@type": "Answer", "text": "只有你新增或刷新项目时，插件才会去对应平台的 API，以及 README 里引用的图片地址拿数据；开 AI 摘要时，会把项目简介和 README 节选交给 Blog Butler 里配置的模型服务。评论、Issue 和贡献者信息不会收集。" }
+            "acceptedAnswer": { "@type": "Answer", "text": "只有你新增或刷新项目时，插件才会去对应平台的 API，以及 README 里引用的图片地址拿数据；开 AI 摘要时，会把项目简介和 README 节选交给 Castellan 里配置的模型服务。评论、Issue 和贡献者信息不会收集。" }
           }
         ]
       }
@@ -157,7 +157,7 @@
             <span class="line"><span>一键<mark>获取</mark>插件</span></span>
           </h1>
           <p class="hero-lede">粘一个 GitHub、GitLab、Gitee、GitCode、Bitbucket 仓库地址，项目简介、Star、语言、README、配图和 SEO 自动抓回来，存成草稿，检查一下就能发。</p>
-          <p class="hero-sub"><a class="text-link" href="/wordpress/plugins/butler/" target="_blank" rel="noopener">AI Era Site Blog Butler</a> 的系列独立功能子插件。</p>
+          <p class="hero-sub"><a class="text-link" href="/wordpress/plugins/castellan/" target="_blank" rel="noopener">Castellan – AI Blog Butler</a> 的系列独立功能子插件。</p>
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg" href="#pipeline" data-jump-demo data-magnetic>
               试一遍收录
@@ -422,7 +422,7 @@
             <article class="pipe-panel" id="pipe-panel-4" role="tabpanel" aria-labelledby="pipe-tab-4" data-panel="4" hidden>
               <div class="pipe-panel-copy">
                 <h3>摘要和 SEO 交给 AI，正文不动</h3>
-                <p>主插件 <a class="text-link" href="/wordpress/plugins/butler/" target="_blank" rel="noopener">Blog Butler</a> 配好模型后，一次写好一句中文摘要，以及 SEO 标题、描述、关键词。只读仓库简介和 README 节选，不替项目编功能。</p>
+                <p>主插件 <a class="text-link" href="/wordpress/plugins/castellan/" target="_blank" rel="noopener">Castellan</a> 配好模型后，一次写好一句中文摘要，以及 SEO 标题、描述、关键词。只读仓库简介和 README 节选，不替项目编功能。</p>
                 <ul class="check-list">
                   <li>AI 没配好或调用失败不影响收录，之后可以单独补</li>
                   <li>关键词按英文逗号分隔，方便直接填进 SEO 工具</li>
@@ -775,14 +775,14 @@
       <div class="container">
         <div class="section-head">
           <h2 id="install-title">四步装好，<br>然后粘第一个地址。</h2>
-          <p class="section-lede">OpenRepo 是 <a class="text-link" href="/wordpress/plugins/butler/" target="_blank" rel="noopener">AI Era Site Blog Butler</a> 的系列独立功能子插件，先装主插件，后台收录和任务队列都依赖它。已经发布出去的项目页面，不装主插件也能正常看。</p>
+          <p class="section-lede">OpenRepo 是 <a class="text-link" href="/wordpress/plugins/castellan/" target="_blank" rel="noopener">Castellan – AI Blog Butler</a> 的系列独立功能子插件，先装主插件，后台收录和任务队列都依赖它。已经发布出去的项目页面，不装主插件也能正常看。</p>
         </div>
 
         <ol class="install-steps">
           <li data-reveal>
             <span class="install-no">01</span>
-            <h3>先装主插件 Blog Butler</h3>
-            <p>安装并启用 <a class="text-link" href="/wordpress/plugins/butler/" target="_blank" rel="noopener">AI Era Site Blog Butler</a>（<code>ai-era-site-blog-butler</code>），版本 2.2.0 以上。</p>
+            <h3>先装主插件 Castellan</h3>
+            <p>安装并启用 <a class="text-link" href="/wordpress/plugins/castellan/" target="_blank" rel="noopener">Castellan – AI Blog Butler</a>（<code>ai-era-site-blog-butler</code>），版本 2.2.0 以上。</p>
           </li>
           <li data-reveal>
             <span class="install-no">02</span>
@@ -805,7 +805,7 @@
           <canvas class="dl-dots" id="dl-dots" aria-hidden="true"></canvas>
           <div class="download-copy">
             <h3>GitHub 仓库和安装包正在准备中</h3>
-            <p>还没正式开放，仓库公开后安装包和更新都会挂在这颗按钮上。想先装主插件，可以看 <a class="text-link" href="/wordpress/plugins/butler/" target="_blank" rel="noopener">Blog Butler 介绍页</a>。</p>
+            <p>还没正式开放，仓库公开后安装包和更新都会挂在这颗按钮上。想先装主插件，可以看 <a class="text-link" href="/wordpress/plugins/castellan/" target="_blank" rel="noopener">Castellan 介绍页</a>。</p>
           </div>
           <div class="download-actions">
             <button class="btn btn-accent btn-lg" type="button" data-download-github data-magnetic>
@@ -823,8 +823,8 @@
             <p>不会。仓库里有中文 README 就用中文，没有就原样显示英文或其他语言，也不会把繁体改成简体。只有一句摘要和 SEO 字段是 AI 写的中文。</p>
           </details>
           <details class="faq-item">
-            <summary>必须装 Blog Butler 吗？<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>后台收录需要。任务队列和模型调用都走 <a class="text-link" href="/wordpress/plugins/butler/" target="_blank" rel="noopener">Blog Butler</a>，只装 OpenRepo 没法在后台收录项目；已经发布出来的项目页面不受影响。</p>
+            <summary>必须装 Castellan 吗？<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>后台收录需要。任务队列和模型调用都走 <a class="text-link" href="/wordpress/plugins/castellan/" target="_blank" rel="noopener">Castellan</a>，只装 OpenRepo 没法在后台收录项目；已经发布出来的项目页面不受影响。</p>
           </details>
           <details class="faq-item">
             <summary>要准备各个平台的 Token 吗？<span class="faq-icon" aria-hidden="true"></span></summary>
@@ -832,7 +832,7 @@
           </details>
           <details class="faq-item">
             <summary>抓取和 AI 会把数据发到哪里？<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>只有你新增或刷新项目时，插件才会去对应平台的 API，以及 README 里引用的图片地址拿数据；开 AI 摘要时，会把项目简介和 README 节选交给 Blog Butler 里配置的模型服务。评论、Issue 和贡献者信息不会收集。</p>
+            <p>只有你新增或刷新项目时，插件才会去对应平台的 API，以及 README 里引用的图片地址拿数据；开 AI 摘要时，会把项目简介和 README 节选交给 Castellan 里配置的模型服务。评论、Issue 和贡献者信息不会收集。</p>
           </details>
         </div>
       </div>
@@ -847,7 +847,7 @@
             <span class="sweep-line" data-sweep-line>好项目不少，</span>
             <span class="sweep-line" data-sweep-line>别卡在整理这一步。</span>
           </h2>
-          <p>装好 Blog Butler 和 OpenRepo，看到值得推荐的项目，粘个地址，检查一下就能发。</p>
+          <p>装好 Castellan 和 OpenRepo，看到值得推荐的项目，粘个地址，检查一下就能发。</p>
         </div>
         <div class="final-actions">
           <button class="btn btn-dark btn-lg" type="button" data-download-github data-magnetic>
@@ -855,8 +855,8 @@
             GitHub 下载
             <span class="btn-soon">准备中</span>
           </button>
-          <a class="btn btn-outline-dark btn-lg" href="/wordpress/plugins/butler/" target="_blank" rel="noopener" data-magnetic>
-            看看主插件 Blog Butler
+          <a class="btn btn-outline-dark btn-lg" href="/wordpress/plugins/castellan/" target="_blank" rel="noopener" data-magnetic>
+            看看主插件 Castellan
             <svg class="icon icon-ext" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
@@ -886,7 +886,7 @@
         <h3>相关</h3>
         <ul>
           <li><a href="/" target="_blank" rel="noopener">AI Era Site</a></li>
-          <li><a href="/wordpress/plugins/butler/" target="_blank" rel="noopener">Blog Butler 插件介绍页</a></li>
+          <li><a href="/wordpress/plugins/castellan/" target="_blank" rel="noopener">Castellan 插件介绍页</a></li>
           <li><a href="/wordpress/plugins/" target="_blank" rel="noopener">WordPress 插件</a></li>
           <li><button class="footer-link-btn" type="button" data-download-github>GitHub 仓库（准备中）</button></li>
         </ul>
@@ -895,7 +895,7 @@
         <h3>运行要求</h3>
         <ul class="footer-plain">
           <li>WordPress 7.0+ / PHP 8.0+</li>
-          <li>Blog Butler 2.2.0+</li>
+          <li>Castellan 2.2.0+</li>
           <li>GPL-2.0-or-later</li>
         </ul>
       </div>

@@ -334,7 +334,7 @@
           "title": "不用到处去找插件",
           "mergeBtn": "收进一套",
           "splitBtn": "拆开看看",
-          "packTitle": "一个 Butler 就够",
+          "packTitle": "一个 Castellan 就够",
           "looseCount": "{n} 个小插件要装要管",
           "packCount": "1 个插件装下全部 {n} 项功能",
           "chipAria": "{name}：点击移入或移出工具箱",
@@ -524,7 +524,7 @@
         "short": "插件",
         "sub": "装进 WordPress 就能用",
         "kind": "WordPress 插件",
-        "desc": "装进 WordPress 就能用的自研插件。有的独立可用，有的装在主插件 Blog Butler 上扩展功能。"
+        "desc": "装进 WordPress 就能用的自研插件。有的独立可用，有的装在主插件 Castellan 上扩展功能。"
       },
       "themes": {
         "title": "WordPress 主题",
@@ -927,7 +927,7 @@
           "title": "不用到處去找外掛",
           "mergeBtn": "收進一套",
           "splitBtn": "拆開看看",
-          "packTitle": "一個 Butler 就夠",
+          "packTitle": "一個 Castellan 就夠",
           "looseCount": "{n} 個小外掛要裝要管",
           "packCount": "1 個外掛裝下全部 {n} 項功能",
           "chipAria": "{name}：點擊移入或移出工具箱",
@@ -1117,7 +1117,7 @@
         "short": "外掛",
         "sub": "裝進 WordPress 就能用",
         "kind": "WordPress 外掛",
-        "desc": "裝進 WordPress 就能用的自研外掛。有的獨立可用，有的裝在主外掛 Blog Butler 上擴充功能。"
+        "desc": "裝進 WordPress 就能用的自研外掛。有的獨立可用，有的裝在主外掛 Castellan 上擴充功能。"
       },
       "themes": {
         "title": "WordPress 佈景主題",
@@ -1520,7 +1520,7 @@
           "title": "Stop hunting for plugins",
           "mergeBtn": "Bundle into one",
           "splitBtn": "Unpack them",
-          "packTitle": "One Butler is enough",
+          "packTitle": "One Castellan is enough",
           "looseCount": "{n} tiny plugins to install and maintain",
           "packCount": "One plugin for all {n} features",
           "chipAria": "{name}: click to move in or out of the toolbox",
@@ -1710,7 +1710,7 @@
         "short": "Plugins",
         "sub": "Install on WordPress and go",
         "kind": "WordPress plugin",
-        "desc": "Self-built plugins that work as soon as you install them on WordPress. Some run standalone; others extend the main Blog Butler plugin."
+        "desc": "Self-built plugins that work as soon as you install them on WordPress. Some run standalone; others extend the main Castellan plugin."
       },
       "themes": {
         "title": "WordPress themes",
@@ -2113,7 +2113,7 @@
           "title": "プラグイン探しの旅は終わり",
           "mergeBtn": "まとめる",
           "splitBtn": "分ける",
-          "packTitle": "Butler ひとつで十分",
+          "packTitle": "Castellan ひとつで十分",
           "looseCount": "{n} 個の小さなプラグインを管理",
           "packCount": "1 つのプラグインで {n} 機能すべて",
           "chipAria": "{name}：クリックでツールボックスに入れる・出す",
@@ -2303,7 +2303,7 @@
         "short": "プラグイン",
         "sub": "WordPress に入れるだけ",
         "kind": "WordPress プラグイン",
-        "desc": "WordPress に入れるだけで使える自作プラグイン。単体で動くものと、メインプラグイン Blog Butler に載せて機能を広げるものがあります。"
+        "desc": "WordPress に入れるだけで使える自作プラグイン。単体で動くものと、メインプラグイン Castellan に載せて機能を広げるものがあります。"
       },
       "themes": {
         "title": "WordPress テーマ",
@@ -2706,7 +2706,7 @@
           "title": "플러그인 찾아다니지 마세요",
           "mergeBtn": "하나로 모으기",
           "splitBtn": "다시 나누기",
-          "packTitle": "Butler 하나면 충분",
+          "packTitle": "Castellan 하나면 충분",
           "looseCount": "설치하고 관리할 작은 플러그인 {n}개",
           "packCount": "플러그인 하나에 {n}가지 기능 모두",
           "chipAria": "{name}: 클릭해 도구 상자에 넣거나 빼기",
@@ -2896,7 +2896,7 @@
         "short": "플러그인",
         "sub": "WordPress에 설치하면 끝",
         "kind": "WordPress 플러그인",
-        "desc": "WordPress에 설치하면 바로 쓰는 자체 플러그인. 단독으로 쓰는 것과 메인 플러그인 Blog Butler 위에서 기능을 넓히는 것이 있습니다."
+        "desc": "WordPress에 설치하면 바로 쓰는 자체 플러그인. 단독으로 쓰는 것과 메인 플러그인 Castellan 위에서 기능을 넓히는 것이 있습니다."
       },
       "themes": {
         "title": "WordPress 테마",
@@ -3299,7 +3299,7 @@
           "title": "Schluss mit Plugin-Suche",
           "mergeBtn": "Zusammenführen",
           "splitBtn": "Aufteilen",
-          "packTitle": "Ein Butler genügt",
+          "packTitle": "Ein Castellan genügt",
           "looseCount": "{n} Einzel-Plugins installieren & pflegen",
           "packCount": "Ein Plugin für alle {n} Funktionen",
           "chipAria": "{name}: klicken zum Verschieben in die Toolbox",
@@ -3489,7 +3489,7 @@
         "short": "Plugins",
         "sub": "Auf WordPress installieren und los",
         "kind": "WordPress-Plugin",
-        "desc": "Eigene Plugins, die nach der Installation auf WordPress sofort laufen. Manche arbeiten allein, andere erweitern das Haupt-Plugin Blog Butler."
+        "desc": "Eigene Plugins, die nach der Installation auf WordPress sofort laufen. Manche arbeiten allein, andere erweitern das Haupt-Plugin Castellan."
       },
       "themes": {
         "title": "WordPress-Themes",
@@ -3892,7 +3892,7 @@
           "title": "Arrêtez de chercher des plugins",
           "mergeBtn": "Regrouper en un",
           "splitBtn": "Séparer",
-          "packTitle": "Un seul Butler suffit",
+          "packTitle": "Un seul Castellan suffit",
           "looseCount": "{n} petits plugins à installer et gérer",
           "packCount": "Une seule extension pour les {n} fonctions",
           "chipAria": "{name} : cliquer pour ajouter ou retirer de la boîte",
@@ -4082,7 +4082,7 @@
         "short": "Plugins",
         "sub": "Installez sur WordPress et c’est prêt",
         "kind": "Plugin WordPress",
-        "desc": "Plugins maison qui fonctionnent dès l’installation sur WordPress. Certains sont autonomes, d’autres étendent le plugin principal Blog Butler."
+        "desc": "Plugins maison qui fonctionnent dès l’installation sur WordPress. Certains sont autonomes, d’autres étendent le plugin principal Castellan."
       },
       "themes": {
         "title": "Thèmes WordPress",

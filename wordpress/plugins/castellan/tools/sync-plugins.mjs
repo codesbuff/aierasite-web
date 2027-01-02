@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
  * Scan wordpress/plugins/ folders that contain a valid plugin.json and write
- * wordpress/plugins/plugins.json so the static Blog Butler page can discover add-ons.
+ * wordpress/plugins/plugins.json so the static Castellan page can discover add-ons.
  *
  * Usage (from anywhere):
- *   node wordpress/plugins/butler/tools/sync-plugins.mjs
+ *   node wordpress/plugins/castellan/tools/sync-plugins.mjs
  */
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';

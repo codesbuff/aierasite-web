@@ -2,7 +2,7 @@
   "plugins": [
     "aiera-autopost",
     "aiera-openrepo",
-    "butler",
+    "castellan",
     "rssok"
   ]
 }

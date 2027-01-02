@@ -3,13 +3,13 @@
   "name": "OpenRepo by AI Era Site",
   "short_name": "OpenRepo",
   "tagline": "开源项目一键获取插件，输入项目仓库地址一键获取相应信息。",
-  "description": "WordPress 开源项目收录插件：贴 GitHub、GitLab、Gitee、GitCode、Bitbucket 仓库地址，自动抓回项目简介、Star、语言、README 和配图，AI 写好摘要和 SEO 存成草稿；自带目录模板、24 套配色和定时刷新，依赖主插件 AI Era Site Blog Butler。",
+  "description": "WordPress 开源项目收录插件：贴 GitHub、GitLab、Gitee、GitCode、Bitbucket 仓库地址，自动抓回项目简介、Star、语言、README 和配图，AI 写好摘要和 SEO 存成草稿；自带目录模板、24 套配色和定时刷新，依赖主插件 Castellan – AI Blog Butler。",
   "cover": "/wordpress/plugins/aiera-openrepo/assets/img/overview.webp",
   "link": "/wordpress/plugins/aiera-openrepo/",
   "requires": {
     "id": "aierasite",
-    "name": "AI Era Site Blog Butler",
-    "link": "/wordpress/plugins/butler/",
+    "name": "Castellan – AI Blog Butler",
+    "link": "/wordpress/plugins/castellan/",
     "min_version": "2.2.0"
   }
 }

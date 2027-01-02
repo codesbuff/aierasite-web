@@ -56,8 +56,8 @@
    ```json
    {
      "id": "插件唯一 id",
-     "name": "AI Era Site Blog Butler",
-     "short_name": "Blog Butler",
+     "name": "Castellan – AI Blog Butler",
+     "short_name": "Castellan",
      "tagline": "一句话卖点",
      "description": "两三句介绍",
      "cover": "/wordpress/plugins/<slug>/assets/img/cover.webp",
@@ -66,10 +66,10 @@
    }
    ```
 
-   依赖主插件时，`requires` 写成 `{ "id": "aierasite", "name": "AI Era Site Blog Butler", "link": "/wordpress/plugins/butler/", "min_version": "2.2.0" }`。
+   依赖主插件时，`requires` 写成 `{ "id": "aierasite", "name": "Castellan – AI Blog Butler", "link": "/wordpress/plugins/castellan/", "min_version": "2.2.0" }`。
    可选 `"order": 1`（数字越小越靠前）；默认独立可用的排在前面。
 
-2. 在 `wordpress/plugins/plugins.json` 的 `plugins` 数组里加一行 `<slug>`（或执行 `node wordpress/plugins/butler/tools/sync-plugins.mjs` 自动重写清单）。
+2. 在 `wordpress/plugins/plugins.json` 的 `plugins` 数组里加一行 `<slug>`（或执行 `node wordpress/plugins/castellan/tools/sync-plugins.mjs` 自动重写清单）。
 
 保存后，首页、`/wordpress/plugins/` 分类页、`/wordpress/` 专区的数量都会自动更新。
 
@@ -120,7 +120,7 @@ python -m http.server 8099 --directory D:\wwwroot\test.aierasite.com
 
 本仓库采用专有许可，保留所有权利。未经作者书面许可，禁止复制、修改、分发、商用、部署或用于 AI 训练。完整条款见 [LICENSE](LICENSE)。
 
-单独发布的 WordPress 插件（如 AI Era Site Blog Butler）沿用其各自的 GPL-2.0-or-later 许可。
+单独发布的 WordPress 插件（如 Castellan – AI Blog Butler）沿用其各自的 GPL-2.0-or-later 许可。
 
 首页对比台（`#cmp`）的弹簧拖拽物理机制改编自 LeiBox 仓库中以 MIT 许可开源的 `image-compare` 组件（原作者 Lorenzo Cabra，源自 Bencho），MIT 许可原文保留在 `assets/licenses/LeiBox-image-compare-MIT.txt`。
 
